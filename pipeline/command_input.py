@@ -39,7 +39,7 @@ _CONTROL_VERBS = {
         "execute", "artifact", "deny", "revoke", "cancel", "fetch", "search", "research",
     }),
     "persona": frozenset({"list", "current", "curretn", "use", "inspect", "assets"}),
-    "resident": frozenset({"status", "action"}),
+    "resident": frozenset({"status", "action", "routine"}),
     "routing": frozenset({"status", "probe"}),
     "route": frozenset({"status", "probe"}),
     "focus": frozenset({"mode"}),

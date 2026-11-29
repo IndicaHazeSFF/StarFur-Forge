@@ -24,6 +24,11 @@
 
 ## Core contracts and handoff
 
+- The apartment sends its bearer only to the fixed same-origin snapshot and Ambient Presence routes; redirects are refused. Only the separate authenticated direct-loopback POST may activate presence for the existing session and current persona selection. The selection ID is not authority; snapshot reads never activate or apply cues.
+- The public Murr sprite URL serves only the pinned bundled PNG. A manifest is not permission to publish custom art.
+- `pipeline/resident_routine.py` previews authored visual cues from supplied state and step only. It has no action, timing, persistence, permission or scheduler authority; explicit resident actions take precedence.
+- `resident routine preview` is a Core-owned read of an authored fixture, not activation or approval. It must not apply the cue or fall through to generation.
+
 - Core owns permissions, explicit commands, canonical memory/events, policy, validation and persistence. Providers, persona packages, latent state and diagnostic/proposal output are not authority. Keep assistant memory, project lore and adventure scopes separate; roleplay/adventure cannot silently rewrite real memory. Do not expose hidden reasoning or unrestricted private content. Ambiguous multiline Core control fails closed before commands, retrieval or generation; read-only diagnostics come from Core.
 - Preserve canonical relative POSIX sources and provenance, human-authored canon outside managed spans, and existing data formats. Use the canonical source helper; review chunk/index version bumps for semantic changes. Reindex/cleanup can be destructive or non-transactional: don't run implicitly. Failed/partial annotation is not successful; do not mark its manifest clean. Review detailed subsystem contracts with the affected source.
 - Each slice: maintain the operative roadmap milestone (complete only after required verification), concise changelog, and durable sprint evidence (exact paths/hashes, tests, sync/commit/push). Update this file for standing rule/authority or ownership changes, not routine outcomes; keep current implementation details in subsystem docs.

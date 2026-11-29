@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
 import re
+import secrets
 import time
 from pathlib import Path
 
@@ -34,6 +35,7 @@ from pipeline.persona_development import PersonaDevelopmentState
 from pipeline.persona_attention import select_persona_attention
 from pipeline.persona_runtime import PersonaRuntimeRegistry, PersonaRuntimeState
 from pipeline.resident_action import RESIDENT_ACTION_KINDS, ResidentAction
+from pipeline.resident_routine import preview_resident_routine
 from pipeline.persona_visibility import (
     SharedMemoryVisibilityPolicy,
     evaluate_shared_memory_scope_visibility,
@@ -352,6 +354,7 @@ class AssistantSession:
             else OllamaChatProvider(ollama)
         )
         self.chat = self.provider.complete  # Compatibility for callers inspecting this attribute.
+        self.resident_selection_id = secrets.token_hex(16)
         self._provider_name = getattr(self.provider, "name", type(self.provider).__name__)
         self._active_provider_id = normalize_provider_id(self._provider_name)
         if provider_registry is not None:
@@ -1472,6 +1475,7 @@ class AssistantSession:
         if package.persona_id == self.persona_state.persona_id:
             return f"Persona is already active: {package.persona_id}"
         self.persona = package.persona
+        self.resident_selection_id = secrets.token_hex(16)
         runtime = self.persona_runtime_registry.ensure(package.initial_state)
         self.persona_runtime_state = runtime
         self.persona_state = runtime.persona_state
@@ -1518,6 +1522,21 @@ class AssistantSession:
         return (
             f"Resident action set to: {action.kind}. It is restart-ephemeral presentation state only; "
             "it does not start work or change memory."
+        )
+
+    def resident_routine_preview(self, slot_text):
+        """Describe one authored fixture step; never apply the result."""
+        if slot_text not in {"0", "1", "2", "3"}:
+            return "Usage: resident routine preview <0|1|2|3>"
+        action = self.persona_runtime_state.resident_action
+        cue = preview_resident_routine(
+            action, slot=int(slot_text), enabled=True, quiet=False, foreground_busy=False,
+        )
+        label = cue.kind if cue is not None else "no cue"
+        return (
+            f"Resident routine preview for {action.persona_id} (slot {slot_text}): {label}. "
+            "Read-only fixture assumes presence enabled, quiet mode off and no foreground work. "
+            "Explicit actions still take precedence. No action changed and no timer was started."
         )
 
     def _set_roleplay_state(self, state, *, adventure_id=None):
@@ -4385,6 +4404,10 @@ class AssistantSession:
             return self.resident_action_status()
         if lowered == "resident action" or lowered.startswith("resident action "):
             return self.resident_action_set(text.strip()[len("resident action"):])
+        if lowered == "resident routine" or lowered.startswith("resident routine "):
+            parts = lowered.split()
+            slot = parts[3] if len(parts) == 4 and parts[2] == "preview" else ""
+            return self.resident_routine_preview(slot)
         if lowered == "resident" or lowered.startswith("resident "):
             return (
                 "Unknown or malformed resident command. Use resident status or "

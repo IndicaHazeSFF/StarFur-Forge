@@ -12,7 +12,7 @@ class CommandInputTests(unittest.TestCase):
         for control in (
             "context stats", "show me context diagnostics", "routing probe",
             "adventure turn commit", "tool execute TI-example", "tool grant TI-example",
-            "persona use nova", "model use another-model", "focus mode on",
+            "persona use nova", "model use another-model", "focus mode on", "resident routine preview 1",
             "proposal approve all", "approve all", "memory scope M-001 personal",
             "remember this: a fact", "forget: a fact", "roleplay begin story", "quit",
         ):

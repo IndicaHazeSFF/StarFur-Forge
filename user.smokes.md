@@ -1,5 +1,14 @@
 # Temporary operator smoke handoff
 
+**PASS (2026-11-29, Roger-confirmed): Ambient Presence toggle real-browser check.**
+
+Observed: the toggle worked; after turning it Off, it remained Off after page reload and authenticated reconnect. This does not independently test expiry or server restart.
+Use the updated loopback server with a disposable key. Restart only the prior smoke server if it is still running. Open `http://127.0.0.1:8001/starfur/apartment`, Connect with conversation blank, and leave refresh checked. Check that Ambient Presence begins Off. Turn it On: a fresh default-idle session should show Resting while the Resident action card stays idle. Turn it Off and reconnect: the resting cue is gone and the toggle still says Off. No model call needed.
+
+**PASS (2026-11-27, Roger-confirmed): H1 apartment session-switch browser acceptance.**
+Use the updated loopback StarFur apartment with a disposable API token and an
+existing local server (or launch `python3 starfur.py serve --host 127.0.0.1 --port 8001 --api-key apartment-smoke` if that port is free). No chat or provider probe is needed. Open `/starfur/apartment`, enter the token, and Connect with the conversation field blank. Once the cards populate, type a different conversation name but do not click Connect: old values should clear and stay cleared across at least one refresh interval. Clear the conversation and Connect to restore the default view. Change the token to a wrong value and Connect: the UI should report access refused and not resume polling. Reloading must not restore the StarFur tab's token from app storage. Stop a server started only for this test. Mock-browser and WSL API tests passed; this is the separate real-browser check. Prior checks below remain independent.
+
 **Current (2026-11-24): no operator smoke due.** C8al disposable WSL pidfd
 capability PASS; the separate managed approval is unused. The Fortnite recheck remains
 pending; your earlier disposable annotation workflow PASS still stands.

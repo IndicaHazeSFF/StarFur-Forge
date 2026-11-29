@@ -57,5 +57,34 @@ class ResidentActionCommandTests(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
+    def test_preview_is_persona_bound_deterministic_and_nonmutating(self):
+        session, calls = self._session()
+        initial = session.persona_runtime_state
+        for slot, cue in enumerate(("no cue", "resting", "no cue", "reading")):
+            with self.subTest(slot=slot):
+                output = session.respond(f"resident routine preview {slot}")
+                self.assertIn(f"murr (slot {slot}): {cue}.", output)
+                self.assertIn("No action changed and no timer was started.", output)
+        self.assertIs(session.persona_runtime_state, initial)
+        session.respond("resident action working")
+        explicit = session.persona_runtime_state
+        self.assertIn("murr (slot 1): no cue.", session.respond("resident routine preview 1"))
+        self.assertIs(session.persona_runtime_state, explicit)
+        session.respond("persona use nova")
+        self.assertIn("nova (slot 3): reading.", session.respond("resident routine preview 3"))
+        self.assertEqual(session.messages, [])
+        self.assertEqual(calls, [])
+
+    def test_invalid_and_mixed_routine_input_never_falls_through(self):
+        session, calls = self._session()
+        for text in ("resident routine", "resident routine preview 01", "resident routine preview 4",
+                     "resident routine preview １", "resident routine preview 1 extra", "resident routine on"):
+            with self.subTest(text=text):
+                self.assertIn("Usage: resident routine preview", session.respond(text))
+        self.assertIn("Mixed or multiline Core control input",
+                      session.respond("resident routine preview 1\nOrdinary chat."))
+        self.assertEqual(calls, [])
+
+
 if __name__ == "__main__":
     unittest.main()

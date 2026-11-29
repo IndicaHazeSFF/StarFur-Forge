@@ -247,6 +247,14 @@ def detect_command_help(query: str) -> CommandHelp | None:
             commands=("persona assets",),
             notes=("This is read-only package metadata; it does not expose paths or load asset files.",),
         )
+    if _contains_any(value, ("how do i preview resident routine", "how can i preview resident routine",
+                             "how do i preview the resident routine", "how can i preview the resident routine")):
+        return CommandHelp(
+            intent="resident_routine_preview",
+            title="To inspect one authored resident routine step, use:",
+            commands=("resident routine preview <0|1|2|3>",),
+            notes=("Read-only; it does not change actions, enable presence, or start a timer.",),
+        )
     if _contains_any(value, (
         "how do i change resident action", "how can i change resident action",
         "how do i change what murr is doing", "how can i change what murr is doing",

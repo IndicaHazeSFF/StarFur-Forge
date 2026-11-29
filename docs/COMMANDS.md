@@ -114,6 +114,14 @@ tests require no Ollama service/key/network and change no server settings:
 The tests verify framing/controls and application/store composition, not actual
 network isolation, cloud disablement, model bytes, speed or remote termination.
 
+The provider-free local-model-listing parser accepts only a previously obtained,
+bounded `/api/tags` JSON document for one exact configured model. It does not
+contact Ollama or inspect model files, and its declared digest/`gguf` result is
+not verified local-byte or local-execution evidence. Do not use `/api/show` for
+this boundary: it can include model templates and system prompts. Test only:
+
+    python3 -W error::ResourceWarning -m unittest discover -s tests -t . -p "test_document_job_model.py" -v
+
 This local-only command discloses candidate prose, unlike ordinary job status.
 Repeat the exact job ID to confirm disclosure to your terminal. Candidate text
 may quote private source content and can remain in terminal scrollback/logs
@@ -1663,11 +1671,22 @@ This is read-only and shows bounded state metadata plus derived behavior control
 
 Resident apartment activity:
 
+The public Murr placeholder is stock art only. A configured custom idle image cannot replace it; absent or changed stock art falls back to the generic visual.
+
+Open the bundled `/starfur/apartment` route on the StarFur server you want to view. The token is used only for that server's same-origin snapshot and explicit Ambient Presence toggle; redirects are refused. To change servers, open that server's apartment page.
+
+On direct loopback with a configured API key, use **Ambient Presence: Off** to opt into quiet authored visual cues. Click again for Off. It expires after 15 minutes and ends on persona switch, conversation eviction or server restart. Closing the tab stops polling but does not guarantee immediate revocation; use Off for that. No model, perception, memory writes or server timers.
+
+Click Connect after changing the token or conversation. An edit clears the previous view and stops refresh until reconnect; authentication refusal also stops polling. Refresh can be turned off while staying connected. Leaving the page clears the tab's token.
+
     resident status
     resident action <idle|resting|reading|working|waiting|chatting|adventuring>
     resident action clear
+    resident routine preview <0|1|2|3>
 
 This is an exact Core-owned, persona-local, restart-ephemeral presentation state. It does not start work, call a provider, change memory, or imply autonomous activity. `resident action clear` restores the Core default `idle` state. The apartment dashboard may show the action even when no matching authored animation is installed yet.
+
+`resident routine preview 1` previews resting and `resident routine preview 3` previews reading when the resident is at Core-default idle; slots 0 and 2 are silent. An explicit action suppresses cues. Preview assumes presence enabled, quiet mode off, and no foreground work for the fixture only. It does not enable Ambient Presence, change the displayed action, call a provider, or start a timer. Send the command as a separate message.
 
 ### External document annotation resilience
 

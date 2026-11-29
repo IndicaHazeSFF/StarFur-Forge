@@ -6,6 +6,7 @@ owner of persona, retrieval, policy, proposals, and session state.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
@@ -52,9 +53,14 @@ DOCUMENT_CONTEXT_PATH = "/v1/starfur/documents/context"
 DOCUMENT_ADVENTURE_IMPORT_PATH = "/v1/starfur/documents/adventure-import"
 PERSONA_RUNTIME_PATH = "/v1/starfur/persona-runtime"
 RESIDENT_SNAPSHOT_PATH = "/v1/starfur/resident-snapshot"
+_AMBIENT_PRESENCE_PATH = "/v1/starfur/ambient-presence"
 APARTMENT_DASHBOARD_PATH = "/starfur/apartment"
 _APARTMENT_DASHBOARD_FILE = Path(__file__).resolve().parents[1] / "presentation" / "apartment.html"
 MURR_IDLE_ASSET_PATH = "/starfur/assets/murr/Murr_S_Idle.png"
+_MAX_APARTMENT_PNG_BYTES = 4 * 1024 * 1024
+_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+_STOCK_MURR_PNG = _APARTMENT_DASHBOARD_FILE.parents[1] / "Assets" / "Murr" / "Murr_S_Idle.png"
+_STOCK_MURR_PNG_SHA256 = "7cc40f0ac448b22279112199217be700f12c5ab285c4c55a30cadc40252a3a92"
 MAX_DOCUMENT_REQUEST_BYTES = DEFAULT_MAX_DOCUMENT_BYTES * 6 + 64 * 1024
 
 
@@ -688,19 +694,22 @@ class _Handler(BaseHTTPRequestHandler):
                 self._send_json(500, {"error": {"message": "Apartment shell is unavailable.", "type": "server_error"}})
             return
         # This is one reviewed, fixed placeholder asset route, not a generic
-        # filesystem/static-file server. Future package assets require their
-        # own validated manifest and installation boundary.
+        # filesystem/static-file server. Only the reviewed bundled bytes are
+        # public here; a configured manifest is not permission to publish art.
         if parsed.path == MURR_IDLE_ASSET_PATH:
             if parsed.query:
                 self._send_json(400, {"error": {"message": "Apartment asset does not accept query parameters.", "type": "invalid_request_error"}})
                 return
             try:
-                asset_file = self.api.application.persona_asset_resolver.resolve("murr", "idle")
-                if asset_file is None:
-                    raise OSError("Murr idle asset is not installed.")
-                self._send_png(200, asset_file.read_bytes())
+                with _STOCK_MURR_PNG.open("rb") as stream:
+                    payload = stream.read(_MAX_APARTMENT_PNG_BYTES + 1)
+                if (len(payload) > _MAX_APARTMENT_PNG_BYTES or not payload.startswith(_PNG_SIGNATURE)
+                        or hashlib.sha256(payload).hexdigest() != _STOCK_MURR_PNG_SHA256):
+                    raise OSError("Bundled Murr idle asset is unavailable.")
             except OSError:
                 self._send_json(404, {"error": {"message": "Apartment placeholder asset is unavailable.", "type": "invalid_request_error"}})
+            else:
+                self._send_png(200, payload)
             return
         if not self._authorized():
             return
@@ -764,11 +773,65 @@ class _Handler(BaseHTTPRequestHandler):
         else:
             self._send_json(404, {"error": {"message": "Not found", "type": "invalid_request_error"}})
 
+    def _set_apartment_presence(self):
+        """A browser control, not a chat command or part of snapshot GET."""
+        self.close_connection = True
+        port = self.server.server_address[1]
+        allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        hosts = self.headers.get_all("Host", [])
+        origins = self.headers.get_all("Origin", [])
+        if (not self.api.api_key or self.client_address[0] != "127.0.0.1"
+                or len(hosts) != 1 or hosts[0] not in allowed_hosts
+                or origins != [f"http://{hosts[0]}"]):
+            self._send_json(403, {"error": {"message": "Ambient Presence requires the authenticated local apartment."}})
+            return
+        if (self.path != _AMBIENT_PRESENCE_PATH or self.headers.get_all("Transfer-Encoding")
+                or self.headers.get_all("Content-Type") != ["application/json"]
+                or len(self.headers.get_all("Content-Length", [])) != 1
+                or len(self.headers.get_all(CONVERSATION_HEADER, [])) > 1):
+            self._send_json(400, {"error": {"message": "Invalid Ambient Presence request."}})
+            return
+        try:
+            raw_length = self.headers["Content-Length"]
+            if not raw_length.isascii() or not raw_length.isdecimal() or len(raw_length) > 3:
+                raise ValueError
+            length = int(raw_length)
+            if not 1 <= length <= 128:
+                raise ValueError
+            self.connection.settimeout(2)
+            def unique_pairs(pairs):
+                value = dict(pairs)
+                if len(value) != len(pairs):
+                    raise ValueError
+                return value
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ValueError
+            payload = json.loads(raw, object_pairs_hook=unique_pairs)
+            if (type(payload) is not dict or set(payload) != {"enabled", "selection"}
+                    or type(payload["enabled"]) is not bool or type(payload["selection"]) is not str
+                    or len(payload["selection"]) != 32
+                    or any(ch not in "0123456789abcdef" for ch in payload["selection"])):
+                raise ValueError
+            result = self.api.application.set_ambient_presence(
+                conversation_id=self.headers.get(CONVERSATION_HEADER), **payload,
+            )
+        except ConversationNotFoundError:
+            self._send_json(404, {"error": {"message": "Conversation session was not found."}})
+            return
+        except (ValueError, OSError):
+            self._send_json(400, {"error": {"message": "Invalid or stale Ambient Presence request."}})
+            return
+        self._send_json(200, result)
+
     def do_POST(self):  # noqa: N802
         if not self._authorized():
             return
         parsed = urlsplit(self.path)
         path = parsed.path
+        if path == _AMBIENT_PRESENCE_PATH:
+            self._set_apartment_presence()
+            return
         query = parse_qs(parsed.query, keep_blank_values=True)
         if path not in {"/v1/chat/completions", DOCUMENT_PREPARE_PATH, DOCUMENT_ANNOTATE_PATH, DOCUMENT_REVIEW_PATH, DOCUMENT_CONTEXT_PATH, DOCUMENT_ADVENTURE_IMPORT_PATH}:
             self._send_json(404, {"error": {"message": "Not found", "type": "invalid_request_error"}})

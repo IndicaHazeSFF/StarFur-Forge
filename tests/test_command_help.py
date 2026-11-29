@@ -156,6 +156,11 @@ class CommandHelpTests(unittest.TestCase):
         self.assertIn("resident action <idle|resting|reading|working|waiting|chatting|adventuring>", rendered)
         self.assertIn("resident action clear", rendered)
 
+    def test_resident_routine_help_names_only_the_read_only_command(self):
+        payload = detect_command_help("How do I preview the resident routine?")
+        self.assertEqual(payload.intent, "resident_routine_preview")
+        self.assertEqual(payload.commands, ("resident routine preview <0|1|2|3>",))
+
     def test_focus_mode_help_is_exact_and_provider_free(self):
         payload = detect_command_help("How do I turn on focus mode?")
         self.assertIsNotNone(payload)

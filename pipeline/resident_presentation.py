@@ -12,6 +12,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from pipeline.resident_action import resident_action_kind
+from pipeline.resident_routine import ResidentRoutineCue
 
 
 _VISUAL_BY_ACTIVITY = {
@@ -79,7 +80,9 @@ class ResidentPresentationPlan:
             raise ValueError("presentation activity is invalid")
 
     @classmethod
-    def from_resident_snapshot(cls, snapshot: Mapping[str, object]) -> "ResidentPresentationPlan":
+    def from_resident_snapshot(
+        cls, snapshot: Mapping[str, object], *, cue: ResidentRoutineCue | None = None,
+    ) -> "ResidentPresentationPlan":
         """Build a generic asset-slot plan from a public snapshot payload."""
         if not isinstance(snapshot, Mapping):
             raise TypeError("resident snapshot must be a mapping")
@@ -99,6 +102,11 @@ class ResidentPresentationPlan:
             if activity == "idle" and action_kind in _VISUAL_BY_RESIDENT_ACTION
             else _VISUAL_BY_ACTIVITY[activity]
         )
+        if (type(cue) is ResidentRoutineCue and cue.persona_id == persona_id
+                and cue.kind in {"resting", "reading"} and action_kind == "idle"
+                and isinstance(resident_action, Mapping) and resident_action.get("source") == "core_default"
+                and activity in {"idle", "provider_unavailable"}):
+            visual_state = cue.kind
         return cls(persona_id=persona_id, activity=activity, visual_state=visual_state)
 
     def public_dict(self) -> dict[str, object]:

@@ -1,5 +1,38 @@
 # Exact accumulated remote-unbacked allowlist
 
+## Active cycle
+
+Previous 63-path cycle backed up at `15e55e0165f4dee8973f40d6756208a1e0994d86`. Active-cycle paths follow; see next.steps.md and session.files.md for counter and copy state.
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- pipeline/persona_assets.py
+- pipeline/resident_routine.py
+- tests/test_resident_routine.py
+- pipeline/assistant.py
+- pipeline/command_input.py
+- pipeline/command_help.py
+- tests/test_resident_action_commands.py
+- tests/test_command_input.py
+- tests/test_command_help.py
+- presentation/apartment.html
+- pipeline/api.py
+- tests/test_api.py
+- docs/COMMANDS.md
+- user.smokes.md
+- AGENTS.md
+- tests/test_persona_assets.py
+- starfur.context.md
+- CHANGELOG.md
+- ROADMAP.md
+
+- pipeline/application.py
+- pipeline/resident_presentation.py
+- tests/test_application.py
+
+## Closed cycle (historical paths, not pending)
+
 Copied from the pre-distillation handoff without dropping or reordering its 55
 paths; three new handoff artifacts appended. Includes paths already present
 in local-only WSL commits. This is neither a WSL copy queue nor instructions

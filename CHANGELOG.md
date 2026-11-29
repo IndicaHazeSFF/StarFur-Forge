@@ -1,3 +1,43 @@
+## 2026-11-29 - Verify the apartment Ambient Presence toggle in a browser
+
+- Roger confirmed the toggle works and explicitly turning it Off remains Off after page reload and authenticated reconnect. Documentation only.
+
+## 2026-11-28 - Add the apartment Ambient Presence toggle
+
+- A same-origin authenticated loopback toggle enables 15 minutes of authored visual cues for the exact conversation and persona selection. No background work or applied actions. 120 WSL tests and browser mock passed; operator smoke pending.
+
+## 2026-11-28 - Review the first Ambient Presence activation boundary
+
+- Proposed short, conversation-bound visual cues projected on snapshot reads, with explicit opt-in and no timer or state writes. Activation channel awaits approval; no runtime changes.
+
+## 2026-11-28 - Inspect authored routine steps from Assistant
+
+- `resident routine preview <0|1|2|3>` is a deterministic Core read for the active persona. The fixture never enables presence, applies a cue or starts a timer. Malformed or mixed input stays outside model generation. 100 WSL tests passed.
+
+## 2026-11-28 - Preview provider-free resident routine cues
+
+- A pure authored preview can suggest resting, reading, or silence at a caller-supplied step. Disabled, quiet, busy and explicit-action states suppress cues. No scheduler, wall clock, state writes or presentation wiring. 20 WSL tests passed.
+
+## 2026-11-27 - Keep apartment snapshots bound to the confirmed connection
+
+- Roger confirmed the real-browser session-switch smoke passed.
+
+- Editing the token or conversation clears the view, aborts pending requests and requires Connect again. Polls do not overlap; late responses cannot redraw a disconnected view. Auth refusal stops polling; leaving clears the token. 45 WSL API tests and an isolated mock-browser lifecycle check passed. Real-browser operator acceptance pending.
+
+## 2026-11-27 - Queue an optional experiment-memory benchmark
+
+- Roadmap only: evaluate TensorTrade offline as a test of evidence-based follow-up proposals. No live trading, integration or priority change.
+
+## 2026-11-27 - Keep persona asset declarations portable
+
+- The public Murr sprite now serves only the pinned bundled PNG. Configured art cannot replace it; mismatched stock bytes return a generic 404. WSL: 49 tests passed.
+
+- Bound the existing public Murr placeholder to a 4 MiB read and PNG signature check, with a generic 404 on refusal. WSL API and resolver suites: 49 passed. Public custom-art publication policy remains open.
+
+- The bundled apartment uses its own serving origin for the authenticated snapshot and refuses redirects. API contract: 44 WSL tests passed; mock browser request check passed.
+
+- Reject noninteger manifest versions, Windows-reserved path segments and case or file/directory conflicts. Shared exact references still work. No installer or public routes added; 18 WSL tests passed.
+
 ## 2026-11-26 - Bound resident action summaries
 
 - H1 follow-ups reject malformed visual actions, route traces, candidate counts and tool schema versions. Shared WSL regression: 74 passed.

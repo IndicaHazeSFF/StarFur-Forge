@@ -22,6 +22,10 @@ PRESENTATION_VISUAL_STATES = frozenset({
 _PERSONA_ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
 _PATH_SEGMENT_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _ALLOWED_EXTENSIONS = frozenset({".png", ".webp"})
+_RESERVED_WINDOWS_STEMS = frozenset({
+    "con", "prn", "aux", "nul",
+    *(f"{prefix}{number}" for prefix in ("com", "lpt") for number in range(1, 10)),
+})
 
 
 def _validate_persona_id(value: object) -> str:
@@ -36,6 +40,9 @@ def _validate_package_relative_path(value: object) -> str:
     parts = value.split("/")
     if any(not _PATH_SEGMENT_PATTERN.fullmatch(part) for part in parts):
         raise ValueError("persona asset reference contains an unsafe path segment")
+    if any(part.endswith(".") or part.partition(".")[0].casefold() in _RESERVED_WINDOWS_STEMS
+           for part in parts):
+        raise ValueError("persona asset reference contains a nonportable path segment")
     extension = "." + parts[-1].rsplit(".", 1)[-1].casefold() if "." in parts[-1] else ""
     if extension not in _ALLOWED_EXTENSIONS:
         raise ValueError("persona asset reference must use a supported image extension")
@@ -57,17 +64,25 @@ class PersonaAssetManifest:
 
     def __post_init__(self) -> None:
         persona_id = _validate_persona_id(self.persona_id)
-        if self.schema_version != PERSONA_ASSET_MANIFEST_VERSION:
+        if type(self.schema_version) is not int or self.schema_version != PERSONA_ASSET_MANIFEST_VERSION:
             raise ValueError("persona asset manifest schema_version is unsupported")
         if not isinstance(self.assets, Mapping):
             raise TypeError("persona asset manifest assets must be a mapping")
         normalized: dict[str, str] = {}
+        portable_entries: dict[str, tuple[str, bool]] = {}
         for visual_state, reference in self.assets.items():
             if not isinstance(visual_state, str) or visual_state not in PRESENTATION_VISUAL_STATES:
                 raise ValueError("persona asset manifest visual state is invalid")
             if visual_state in normalized:
                 raise ValueError("persona asset manifest repeats a visual state")
-            normalized[visual_state] = _validate_package_relative_path(reference)
+            reference = _validate_package_relative_path(reference)
+            parts = reference.split("/")
+            for depth in range(1, len(parts) + 1):
+                path = "/".join(parts[:depth])
+                entry = (path, depth == len(parts))
+                if portable_entries.setdefault(path.casefold(), entry) != entry:
+                    raise ValueError("persona asset references have a nonportable path collision")
+            normalized[visual_state] = reference
         object.__setattr__(self, "persona_id", persona_id)
         object.__setattr__(self, "assets", MappingProxyType(dict(sorted(normalized.items()))))
 

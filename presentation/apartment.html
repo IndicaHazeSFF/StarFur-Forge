@@ -43,21 +43,22 @@
   <main>
     <section class="panel">
       <strong>StarFur Apartment Prototype</strong>
-      <p class="hint">Read-only local view. The token stays only in this browser tab and is used only to request the resident snapshot.</p>
+      <p class="hint">Local resident view. The token stays in this tab and is sent only to this server.</p>
       <div class="connect">
-        <input id="endpoint" aria-label="API endpoint" value="" placeholder="API endpoint">
         <input id="token" aria-label="Local API token" type="password" placeholder="Local API token">
         <input id="conversation" aria-label="Conversation ID" placeholder="Conversation ID (default)">
         <button id="connect" type="button">Connect</button>
+        <button id="ambient-toggle" type="button" aria-pressed="false" disabled>Ambient Presence: Off</button>
         <label class="hint"><input id="refresh" type="checkbox" checked> Refresh every 2 seconds</label>
       </div>
       <div id="status" class="status">Enter the local token, then connect.</div>
+      <p id="ambient-status" class="hint" role="status">Optional visual cues; auto-expires after 15 minutes.</p>
     </section>
     <section class="panel apartment" aria-label="Read-only apartment scene">
       <div id="resident" class="resident" data-name="Resident" data-state="idle" aria-label="Resident placeholder"><img id="resident-art" src="/starfur/assets/murr/Murr_S_Idle.png" alt="Murr standing idle" onerror="this.dataset.failed='true'; this.hidden=true; this.closest('.resident').classList.add('generic')"></div>
       <div id="activity" class="activity" title="Read-only authored presentation cue">Idle</div>
     </section>
-    <section class="panel grid" aria-label="Resident runtime status">
+    <section id="runtime-status" class="panel grid" aria-label="Resident runtime status">
       <div class="card"><span class="label">Persona</span><span id="persona" class="value">—</span></div>
       <div class="card"><span class="label">Resident action</span><span id="resident-action" class="value">—</span></div>
       <div class="card"><span class="label">Provider / model</span><span id="provider" class="value">—</span></div>
@@ -77,12 +78,45 @@
   <script>
     (() => {
       const byId = (id) => document.getElementById(id);
-      const endpoint = byId('endpoint'); const token = byId('token'); const conversation = byId('conversation'); const status = byId('status');
+      const token = byId('token'); const conversation = byId('conversation'); const status = byId('status');
       const resident = byId('resident'); const residentArt = byId('resident-art'); const activity = byId('activity');
-      let timer = null; let pollSequence = 0; let activePoll = null;
-      endpoint.value = `${window.location.origin}/v1/starfur/resident-snapshot`;
+      const ambientToggle = byId('ambient-toggle'); const ambientStatus = byId('ambient-status');
+      let timer = null; let connection = null; let activePoll = null; let activeChange = null; let presence = null;
+      const updateToggle = (snapshot) => {
+        presence = snapshot && typeof snapshot.enabled === 'boolean'
+          && typeof snapshot.selection === 'string' && /^[a-f0-9]{32}$/.test(snapshot.selection)
+          ? snapshot : null;
+        const enabled = presence?.enabled === true;
+        ambientToggle.disabled = !presence || !!activeChange;
+        ambientToggle.setAttribute('aria-pressed', String(enabled));
+        ambientToggle.textContent = `Ambient Presence: ${enabled ? 'On' : 'Off'}`;
+      };
       const value = (element, text) => { element.textContent = text || '—'; };
       const bytes = (amount) => typeof amount === 'number' ? `${(amount / 1073741824).toFixed(1)} GiB` : 'unavailable';
+      const clearSnapshot = () => {
+        for (const card of byId('runtime-status').querySelectorAll('.value')) value(card);
+        resident.dataset.state = 'idle';
+        resident.dataset.name = 'Resident';
+        resident.classList.add('generic');
+        residentArt.hidden = true;
+        residentArt.alt = '';
+        resident.setAttribute('aria-label', 'Resident placeholder');
+        value(activity, 'Idle');
+        activity.title = 'Read-only apartment cue.';
+      };
+      const disconnect = (message) => {
+        connection = null;
+        clearInterval(timer);
+        timer = null;
+        if (activePoll) activePoll.abort();
+        activePoll = null;
+        if (activeChange) activeChange.abort();
+        activeChange = null;
+        updateToggle(null);
+        ambientStatus.textContent = 'Optional visual cues; auto-expires after 15 minutes.';
+        clearSnapshot();
+        status.textContent = message;
+      };
       const render = (data) => {
         const p = data.persona || {}; const provider = data.provider || {}; const adventure = data.adventure || {};
         const roleplay = data.roleplay || {}; const turn = data.adventure_turn || {}; const inbox = data.candidate_inbox || {}; const routing = data.routing || {}; const focus = data.focus_mode || {}; const sandbox = data.sandbox_execution || {}; const tools = data.tool_activity || {};
@@ -119,29 +153,101 @@
         value(byId('hardware'), `Disk ${bytes(storage.free_bytes)} free · GPU ${gpu.status || 'unavailable'}`);
       };
       const poll = async () => {
-        if (!token.value.trim()) return;
-        const sequence = ++pollSequence;
-        if (activePoll) activePoll.abort();
+        const bound = connection;
+        if (!bound || activePoll || activeChange) return;
+        const inputsMatch = () => token.value.trim() === bound.token
+          && conversation.value.trim() === bound.conversation;
+        if (!inputsMatch()) {
+          disconnect('Connection details changed. Click Connect to apply.');
+          return;
+        }
         const controller = new AbortController();
         activePoll = controller;
         try {
-          const headers = { Authorization: `Bearer ${token.value.trim()}` };
-          if (conversation.value.trim()) headers['X-StarFur-Conversation'] = conversation.value.trim();
-          const response = await fetch(endpoint.value, { headers, signal: controller.signal });
+          const headers = { Authorization: `Bearer ${bound.token}` };
+          if (bound.conversation) headers['X-StarFur-Conversation'] = bound.conversation;
+          const snapshotUrl = new URL('/v1/starfur/resident-snapshot', window.location.origin);
+          const response = await fetch(snapshotUrl, {
+            headers, signal: controller.signal, mode: 'same-origin', redirect: 'error', cache: 'no-store',
+          });
+          if (connection !== bound || activePoll !== controller) return;
+          if (response.status === 401 || response.status === 403) {
+            disconnect('Access refused. Check the local token and click Connect.');
+            return;
+          }
           if (!response.ok) throw new Error(`API returned ${response.status}`);
           const data = await response.json();
-          if (sequence !== pollSequence) return;
-          render(data); status.textContent = 'Connected. Read-only snapshot refreshed.';
+          if (connection !== bound || activePoll !== controller) return;
+          if (!inputsMatch()) {
+            disconnect('Connection details changed. Click Connect to apply.');
+            return;
+          }
+          render(data);
+          updateToggle(data.ambient_presence);
+          status.textContent = 'Connected. Resident snapshot refreshed.';
         } catch (error) {
-          if (error.name === 'AbortError' || sequence !== pollSequence) return;
+          if (error.name === 'AbortError' || connection !== bound || activePoll !== controller) return;
+          clearSnapshot();
+          updateToggle(null);
           status.textContent = `Not connected: ${error.message}`;
         } finally {
-          if (sequence === pollSequence && activePoll === controller) activePoll = null;
+          if (activePoll === controller) activePoll = null;
         }
       };
-      const schedule = () => { clearInterval(timer); timer = byId('refresh').checked ? setInterval(poll, 2000) : null; };
-      byId('connect').addEventListener('click', () => { poll(); schedule(); });
+      ambientToggle.addEventListener('click', async () => {
+        const bound = connection;
+        const current = presence;
+        if (!bound || !current || activeChange) return;
+        if (token.value.trim() !== bound.token || conversation.value.trim() !== bound.conversation) {
+          edit();
+          return;
+        }
+        if (activePoll) activePoll.abort();
+        activePoll = null;
+        const controller = new AbortController();
+        activeChange = controller;
+        updateToggle(current);
+        try {
+          const headers = { Authorization: `Bearer ${bound.token}`, 'Content-Type': 'application/json' };
+          if (bound.conversation) headers['X-StarFur-Conversation'] = bound.conversation;
+          const response = await fetch(new URL('/v1/starfur/ambient-presence', window.location.origin), {
+            method: 'POST', headers, signal: controller.signal, mode: 'same-origin', redirect: 'error',
+            body: JSON.stringify({ enabled: !current.enabled, selection: current.selection }),
+          });
+          if (connection !== bound || activeChange !== controller) return;
+          if (!response.ok) throw new Error('Ambient Presence change refused.');
+          ambientStatus.textContent = current.enabled ? 'Ambient Presence turned off.' : 'Ambient Presence enabled for up to 15 minutes.';
+        } catch (error) {
+          if (connection !== bound || activeChange !== controller) return;
+          ambientStatus.textContent = 'Could not confirm the change. Refreshing current state; no automatic retry.';
+        } finally {
+          if (connection === bound && activeChange === controller) {
+            activeChange = null;
+            updateToggle(null);
+            poll();
+          }
+        }
+      });
+      const schedule = () => {
+        clearInterval(timer);
+        timer = connection && byId('refresh').checked ? setInterval(poll, 2000) : null;
+      };
+      const edit = () => disconnect('Connection details changed. Click Connect to apply.');
+      token.addEventListener('input', edit);
+      conversation.addEventListener('input', edit);
+      byId('connect').addEventListener('click', () => {
+        const entered = token.value.trim();
+        disconnect(entered ? 'Connecting…' : 'Enter the local token, then connect.');
+        if (!entered) return;
+        connection = { token: entered, conversation: conversation.value.trim() };
+        poll();
+        schedule();
+      });
       byId('refresh').addEventListener('change', schedule);
+      window.addEventListener('pagehide', () => {
+        token.value = '';
+        disconnect('Enter the local token, then connect.');
+      });
     })();
   </script>
 </body>

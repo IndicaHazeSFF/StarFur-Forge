@@ -77,6 +77,8 @@ from pipeline.research_review import SessionResearchReviewStore
 from pipeline.research_selection import select_research_sources
 from pipeline.research_sources import build_research_source_packet
 from pipeline.resident_presentation import ResidentPresentationPlan
+from pipeline.resident_action import ResidentAction
+from pipeline.resident_routine import AmbientPresenceLease, preview_resident_routine
 from pipeline.resident_snapshot import ResidentSnapshot
 from pipeline.sandbox_execution_status import (
     DisabledSandboxExecutionStatusProvider,
@@ -130,6 +132,7 @@ class _SessionSlot:
     local_web_runtime: object | None = None
     local_web_search_runtime: object | None = None
     active_requests: int = 0
+    ambient_presence: AmbientPresenceLease | None = None
 
 
 class ConversationNotFoundError(LookupError):
@@ -1451,6 +1454,22 @@ class AssistantApplication:
                 "persona": public_dict(),
             }
 
+    def set_ambient_presence(self, *, conversation_id=None, selection, enabled):
+        """Change visual-only activation after the presentation boundary authorizes it."""
+        if type(enabled) is not bool or not isinstance(selection, str):
+            raise ValueError("Invalid Ambient Presence request.")
+        with self._locked_existing_tool_slot_for(conversation_id) as slot:
+            current = getattr(slot.session, "resident_selection_id", None)
+            if not current or selection != current:
+                raise ValueError("Resident selection changed. Reconnect and try again.")
+            now = time.monotonic_ns()
+            lease = slot.ambient_presence
+            if not enabled:
+                slot.ambient_presence = None
+            elif lease is None or lease.step(selection=current, now_ns=now) is None:
+                slot.ambient_presence = AmbientPresenceLease(current, now)
+            return {"enabled": enabled, "storage": "session_ephemeral"}
+
     def resident_snapshot(self, *, conversation_id=None):
         """Return a compact read-only resident/dashboard view for one session.
 
@@ -1556,7 +1575,23 @@ class AssistantApplication:
             # A plan contains generic stable asset slots only.  It is derived
             # from the same bounded public snapshot rather than from prompt
             # text, memory, raw provider output, or installed asset paths.
-            snapshot["presentation"] = ResidentPresentationPlan.from_resident_snapshot(snapshot).public_dict()
+            selection = getattr(session, "resident_selection_id", None)
+            action = getattr(runtime, "resident_action", None)
+            lease = slot.ambient_presence
+            step = lease.step(selection=selection, now_ns=time.monotonic_ns()) if lease else None
+            cue = None
+            if isinstance(selection, str) and type(action) is ResidentAction:
+                snapshot["ambient_presence"] = {
+                    "enabled": step is not None, "selection": selection, "storage": "session_ephemeral",
+                }
+                if step is not None:
+                    cue = preview_resident_routine(
+                        action, slot=step,
+                        enabled=True,
+                        quiet=snapshot["focus_mode"]["enabled"],
+                        foreground_busy=snapshot["activity"] not in {"idle", "provider_unavailable"},
+                    )
+            snapshot["presentation"] = ResidentPresentationPlan.from_resident_snapshot(snapshot, cue=cue).public_dict()
             return snapshot
 
     def bind_annotation_job_runtime(self):

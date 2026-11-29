@@ -16,6 +16,7 @@ from pipeline.application import AssistantApplication, ConversationNotFoundError
 from pipeline.document_intake import DocumentAnnotationExecution, prepare_document_text
 from pipeline.persona_registry import PersonaRegistry, load_persona_package
 from pipeline.provider_registry import ChatProviderRegistration, ChatProviderRegistry
+from pipeline.resident_action import ResidentAction
 from pipeline.research_disclosure import ResearchProviderTarget
 from pipeline.research_provider import LocalResearchClaimProvider, LocalResearchRelationshipProvider
 from pipeline.sandbox_execution_status import SandboxExecutionStatus
@@ -1013,6 +1014,46 @@ class AssistantApplicationTests(unittest.TestCase):
         self.assertEqual(snapshot["focus_mode"], {
             "enabled": True, "storage": "session_ephemeral",
         })
+        self.assertEqual(session.calls, [])
+
+    def test_ambient_presence_is_ephemeral_and_only_overlays_default_idle(self):
+        class Runtime:
+            resident_action = ResidentAction.idle("murr")
+
+            def public_dict(self):
+                return {"persona_id": "murr", "resident_action": self.resident_action.public_dict()}
+
+        session = FakeSession()
+        session.resident_selection_id = "a" * 32
+        runtime = session.persona_runtime_state = Runtime()
+        app = AssistantApplication(session)
+        selection = session.resident_selection_id
+        with patch("pipeline.application.time.monotonic_ns", return_value=10) as now:
+            self.assertFalse(app.resident_snapshot()["ambient_presence"]["enabled"])
+            with self.assertRaises(ConversationNotFoundError):
+                app.set_ambient_presence(conversation_id="missing", selection=selection, enabled=True)
+            app.set_ambient_presence(selection=selection, enabled=True)
+            visible = app.resident_snapshot()
+            self.assertEqual(visible["presentation"]["visual_state"], "resting")
+            self.assertEqual(visible["persona"]["resident_action"]["kind"], "idle")
+            session.focus_mode_enabled = True
+            self.assertNotEqual(app.resident_snapshot()["presentation"]["visual_state"], "resting")
+            session.focus_mode_enabled = False
+            runtime.resident_action = ResidentAction("murr", "working", "explicit_core")
+            self.assertEqual(app.resident_snapshot()["presentation"]["visual_state"], "working")
+            runtime.resident_action = ResidentAction.idle("murr")
+            now.return_value += 60_000_000_000
+            app.set_ambient_presence(selection=selection, enabled=True)
+            self.assertNotEqual(app.resident_snapshot()["presentation"]["visual_state"], "resting")
+            now.return_value = 10 + 15 * 60_000_000_000
+            self.assertFalse(app.resident_snapshot()["ambient_presence"]["enabled"])
+            app.set_ambient_presence(selection=selection, enabled=True)
+            session.resident_selection_id = "b" * 32
+            self.assertFalse(app.resident_snapshot()["ambient_presence"]["enabled"])
+            with self.assertRaises(ValueError):
+                app.set_ambient_presence(selection=selection, enabled=True)
+            session.resident_selection_id = "c" * 32
+            self.assertFalse(app.resident_snapshot()["ambient_presence"]["enabled"])
         self.assertEqual(session.calls, [])
 
     def test_resident_snapshot_uses_only_injected_passive_sandbox_status(self):

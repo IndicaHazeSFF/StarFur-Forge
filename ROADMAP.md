@@ -112,6 +112,8 @@ Add a small-model scaling benchmark that holds the surrounding StarFur architect
 
 **LATER / OPTIONAL — hybrid latent reasoning (HybridAgent).** Benchmark the [released HybridAgent 8B](https://huggingface.co/togethercomputer/HybridAgent-8B-Agentic) against a text-reasoning Qwen3 8B baseline before considering StarFur integration or custom training. This tests latent steps between generation passes, not recurrent layer depth. Use a reviewed standalone runner with latent mode verified, no live tools or private data, the same held-out synthetic history and retrieved context, and comparable quantization and hardware. Record runner differences, KV precision and CPU offload; measure time to a correct answer, time to first visible reply, structured proposal validity and peak VRAM/RAM. If the released model earns a meaningful win, consider a replaceable provider adapter and then a small supervised pilot on a pretrained checkpoint. Core still owns tool authority and durable memory; latent working state is neither. No dependency for annotation, the apartment or release.
 
+**LATER / OPTIONAL — TensorTrade experiment-memory benchmark.** After the sandbox and research-review workflow are ready, evaluate [TensorTrade](https://github.com/tensortrade-org/tensortrade) as a standalone, offline reinforcement-learning runner, not a Core dependency. Replay a pinned dataset and environment with fixed seeds, time-ordered training and held-out windows, explicit simulated fees, and a buy-and-hold baseline. Use StarFur's experiment ledger to record hypotheses, run settings, outcomes and reviewed failure explanations. Compare next-run proposals with and without access to that history: score whether Murr cites the right evidence, avoids repeating a known failure, and proposes a testable change. Report that separately from simulated strategy performance. Start with one fixture and one bounded run; no brokerage credentials, live feeds or orders, automatic deployment, or apartment/release dependency.
+
 Later add ablation runs that disable individual cognition components and compare full StarFur against those configurations and a raw-model baseline. Benchmark outputs should support local regression checks, technical validation, grant applications, and a public engineering portfolio without retaining unrestricted private conversations by default.
 ## The Persona Runtime
 
@@ -927,6 +929,20 @@ The public snapshot strips extra action fields and rejects unknown kinds without
 **H1 read-model follow-ups COMPLETED (2026-11-26; 74 WSL tests passed).**
 Malformed actions fall back to idle visuals, route labels are bounded, review counts validated, and tool aggregates require an integer schema label. No native presentation or scheduling change.
 
+**H1 portable persona asset declarations COMPLETED (2026-11-27; 18 WSL tests passed).**
+The existing manifest rejects Windows-reserved components and case or file/directory aliases while allowing reuse of the same declared asset. Installation and runtime asset validation remain separate.
+
+**H1 apartment token destination COMPLETED (2026-11-27; 44 WSL API tests passed).**
+The served shell sends the bearer only to the same-origin snapshot route and rejects redirects. Hosted and separately hosted clients are not enabled by this slice.
+
+**H1 fixed sprite response COMPLETED (2026-11-27; 49 WSL tests passed).**
+The existing public Murr idle route applies a 4 MiB cap, PNG signature and generic refusal. These checks are not image-decoder validation or publication consent.
+
+**H1 stock-art-only publication COMPLETED (2026-11-27; 49 WSL tests passed).** The fixed unauthenticated Murr URL requires the bundled PNG's reviewed digest and ignores configured art. Custom art awaits a separate authenticated, explicitly enabled design. No new asset routes.
+
+**H1 apartment connection lifecycle COMPLETED (2026-11-27; provider-free WSL API and mock-browser gates passed).**
+Connect binds the token and conversation. Input edits clear displayed data and invalidate in-flight responses; polling is single-flight, same-origin, and uncached. Auth refusal and page exit disconnect. Roger confirmed the real-browser session-switch smoke passed; no API or provider authority changed.
+
 #### Ambient Presence (planned; cross-cutting resident capability)
 
 Ambient Presence is the optional, low-friction way for a configured character to
@@ -964,6 +980,19 @@ debouncing, provider-loss fallback, restart/shutdown safety, and privacy tests
 for private context and manipulative companion behavior.
 
 ##### Resident continuity and grounded companionship quality (planned)
+
+**Provider-free authored cue preview COMPLETED (2026-11-28; 20 WSL tests passed).**
+A pure function maps an explicit fixture step and supplied posture to silence or a persona-bound resting/reading cue. It cannot override explicit actions or write state. This can proceed independently of native desktop and private annotation.
+
+**Explicit resident routine preview command COMPLETED (2026-11-28; 100 WSL tests passed).**
+Roger chose a read-only, four-slot fixture preview before any activation. Core reads the active persona's current action; the fixture never enables presence, starts a clock or applies a cue. Next: separate activation/lifetime and interruption design before visible timed cues. No scheduler, context collection or persistent setting added.
+
+**First timed visual cues — apartment toggle COMPLETED / operator verified (2026-11-29).**
+Keep the first experience an opt-in, read-only visual overlay over Core-default idle. Recommend one short, default-off activation bound to the exact application conversation instance and persona selection, not the shared persona runtime or a reusable conversation ID. Project the current cue only while producing a requested snapshot, using injected monotonic elapsed time and authored steps; no server timer, backlog, catch-up or write to `ResidentAction`. No viewer means no cue evaluation. Silence is the fallback. Explicit resident actions, foreground work, adventure/roleplay/review, and unknown posture suppress cues; a suppressed step must not queue a later reaction. The initial version has no microphone, screen, quiet-hour clock, provider, memory or notification access.
+
+Proposed activation ends on Off, expiry, persona switch (including switch-away-and-back), conversation eviction or server restart. Closing the tab stops polling, but is not a delivery guarantee for Off; no unbounded activation or reliance on unload callbacks. The snapshot remains read-only and app locks fence active scope. A conversation label or normal chat request is not activation authority.
+
+Roger chose the apartment toggle. The existing conversation slot holds up to 15 minutes of activation; duplicate On does not extend it. The separate direct-loopback POST requires matching browser origin, configured bearer key and current persona selection. GET and shared chat never activate it. All 120 focused WSL tests and the browser mock passed. Roger confirmed On/Off in the real browser and that explicitly turning it Off stayed Off after reload and authenticated reconnect.
 
 Add a deterministic resident routine/emotion layer above `ResidentAction`:
 bounded energy, attention, valence, time, quiet hours, explicit outcomes,

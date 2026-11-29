@@ -16,6 +16,7 @@ sys.modules.setdefault("ollama", types.ModuleType("ollama"))
 from pipeline.application import AssistantApplication
 from pipeline.persona_asset_resolver import InstalledPersonaAssetPackage, PersonaAssetResolver
 from pipeline.persona_assets import PersonaAssetManifest
+from pipeline.resident_action import ResidentAction
 
 from pipeline.adventure_events import AdventureEventLog
 from pipeline.adventure_registry import AdventureRegistry
@@ -311,6 +312,11 @@ class APITests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("StarFur Apartment Prototype", page)
         self.assertIn(RESIDENT_SNAPSHOT_PATH, page)
+        self.assertNotIn('id="endpoint"', page)
+        self.assertIn("new URL('/v1/starfur/resident-snapshot', window.location.origin)", page)
+        self.assertIn("mode: 'same-origin', redirect: 'error'", page)
+        self.assertIn("cache: 'no-store'", page)
+        self.assertIn("conversation.addEventListener('input', edit)", page)
         self.assertIn(CONVERSATION_HEADER, page)
         self.assertIn(MURR_IDLE_ASSET_PATH, page)
         self.assertIn("dataset.failed", page)
@@ -324,15 +330,48 @@ class APITests(unittest.TestCase):
         self.assertEqual(status, 400)
 
     def test_murr_idle_placeholder_is_fixed_public_asset_route(self):
-        status, raw = self.request("GET", MURR_IDLE_ASSET_PATH, auth=False)
+        with patch.object(self.application.persona_asset_resolver, "resolve", side_effect=AssertionError) as resolve:
+            status, raw = self.request("GET", MURR_IDLE_ASSET_PATH, auth=False)
 
         self.assertEqual(status, 200)
         self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
-        self.assertEqual(self.asset_payload, raw)
+        stock = Path(__file__).resolve().parents[1] / "Assets" / "Murr" / "Murr_S_Idle.png"
+        self.assertEqual(stock.read_bytes(), raw)
+        self.assertNotEqual(self.asset_payload, raw)
+        resolve.assert_not_called()
         self.assertEqual(self.session.calls, [])
 
         status, _ = self.request("GET", f"{MURR_IDLE_ASSET_PATH}?path=other", auth=False)
         self.assertEqual(status, 400)
+
+    def test_ambient_toggle_requires_key_origin_and_exact_selection(self):
+        class Runtime:
+            resident_action = ResidentAction.idle("murr")
+
+            def public_dict(self):
+                return {"persona_id": "murr", "resident_action": self.resident_action.public_dict()}
+
+        self.session.persona_runtime_state = Runtime()
+        self.session.resident_selection_id = "f" * 32
+        path = "/v1/starfur/ambient-presence"
+        payload = {"enabled": True, "selection": "f" * 32}
+        headers = {"Origin": f"http://127.0.0.1:{self.port}"}
+        self.assertEqual(self.request("GET", path)[0], 404)
+        self.assertEqual(self.request("POST", path, payload, auth=False, extra_headers=headers)[0], 401)
+        with patch.object(self.api, "api_key", None):
+            self.assertEqual(self.request("POST", path, payload, extra_headers=headers)[0], 403)
+        self.assertEqual(self.request("POST", path, payload)[0], 403)
+        self.assertEqual(self.request("POST", path, payload, extra_headers={"Origin": "https://example.invalid"})[0], 403)
+        self.assertEqual(self.request("POST", path, dict(payload, enabled=1), extra_headers=headers)[0], 400)
+        self.assertEqual(self.request("POST", path, dict(payload, selection="0" * 32), extra_headers=headers)[0], 400)
+        self.assertEqual(self.request("POST", path, payload,
+                                      extra_headers=headers | {CONVERSATION_HEADER: "no-such-session"})[0], 404)
+        self.assertFalse(json.loads(self.request("GET", RESIDENT_SNAPSHOT_PATH)[1])["ambient_presence"]["enabled"])
+        self.assertEqual(self.request("POST", path, payload, extra_headers=headers)[0], 200)
+        self.assertTrue(json.loads(self.request("GET", RESIDENT_SNAPSHOT_PATH)[1])["ambient_presence"]["enabled"])
+        self.assertEqual(self.request("POST", path, dict(payload, enabled=False), extra_headers=headers)[0], 200)
+        self.assertFalse(json.loads(self.request("GET", RESIDENT_SNAPSHOT_PATH)[1])["ambient_presence"]["enabled"])
+        self.assertEqual(self.session.calls, [])
 
     def test_http_fixture_closes_client_after_read_timeout(self):
         from unittest.mock import MagicMock
@@ -342,6 +381,22 @@ class APITests(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 self.request("GET", MURR_IDLE_ASSET_PATH, auth=False)
         connection.close.assert_called_once_with()
+
+    def test_apartment_placeholder_refuses_missing_replaced_and_oversized_files(self):
+        asset = Path(self.asset_directory.name) / "replacement.png"
+        for body, byte_limit in ((b"private test data", 64), (self.asset_payload, len(self.asset_payload)),
+                                 (self.asset_payload, len(self.asset_payload) - 1),
+                                 (None, 64)):
+            with self.subTest(body=body, byte_limit=byte_limit):
+                if body is None:
+                    asset.unlink()
+                else:
+                    asset.write_bytes(body)
+                with (patch("pipeline.api._STOCK_MURR_PNG", asset),
+                      patch("pipeline.api._MAX_APARTMENT_PNG_BYTES", byte_limit)):
+                    status, raw = self.request("GET", MURR_IDLE_ASSET_PATH, auth=False)
+                self.assertEqual(status, 404)
+                self.assertEqual(json.loads(raw)["error"]["message"], "Apartment placeholder asset is unavailable.")
 
     def test_chat_uses_latest_user_message_and_does_not_accept_unknown_model(self):
         status, raw = self.request("POST", "/v1/chat/completions", {
