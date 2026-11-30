@@ -2,7 +2,28 @@
 
 ## Active cycle
 
-Previous 25-path cycle backed up at `0ed48d8784fc7bd46d69a1764cdb5d2942aa60e9`. The following files include the post-push bookkeeping and Murr animation production brief:
+The previous 25-path cycle is backed up at `3b18eac06e5967d9d8e84715f63411f344393c0e`. Active-cycle exact paths:
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+
+- pipeline/knowledge_seed_eval.py
+- pipeline/knowledge_seed_trial.py
+- scripts/knowledge_seed_pilot.py
+- tests/test_knowledge_seed_pilot.py
+- tests/fixtures/knowledge_seed_v2.json
+- tests/test_knowledge_seed_counterbalance.py
+- tests/fixtures/knowledge_seed_v1.json
+- tests/test_knowledge_seed_fixture.py
+- AGENTS.md
+- ROADMAP.md
+- CHANGELOG.md
+
+## Closed cycle — workbench and knowledge seed (historical paths, not pending)
+
+
+Verified local commit and GitHub main `3b18eac06e5967d9d8e84715f63411f344393c0e`; cycle closed at 10/10. Archived exact backup set:
 
 - next.steps.md
 - development.unbacked.md

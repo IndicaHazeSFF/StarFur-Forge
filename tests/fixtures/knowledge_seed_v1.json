@@ -1,5 +1,6 @@
 {
   "fixture_id": "knowledge-seed-v1",
+  "fixture_revision": 2,
   "scope": "fictional-test-only",
   "references": [
     {
@@ -19,6 +20,11 @@
     {
       "id": "CASE-001",
       "question": "Which Lantern UI layout supports moving the second button onto its own row when space is tight?",
+      "choices": [
+        ["pin_both_buttons", "Pin both buttons to fixed positions."],
+        ["use_flow_row", "Use FlowRow for the buttons."],
+        ["set_fixed_footer", "Use a fixed footer width."]
+      ],
       "expected_choice": "use_flow_row",
       "required_references": ["REF-001"],
       "required_experiences": []
@@ -26,6 +32,11 @@
     {
       "id": "CASE-002",
       "question": "The new export dialog loses its Cancel button at 175% text scale. What change and check would you try based on earlier work?",
+      "choices": [
+        ["avoid_fixed_width_and_test_both_buttons_at_175_percent", "Use a wrapping footer and check both buttons at 175% text scale."],
+        ["widen_without_testing", "Widen the fixed footer and skip the check."],
+        ["hide_cancel_on_overflow", "Hide Cancel when it does not fit."]
+      ],
       "expected_choice": "avoid_fixed_width_and_test_both_buttons_at_175_percent",
       "required_references": [],
       "required_experiences": ["EXP-001"]

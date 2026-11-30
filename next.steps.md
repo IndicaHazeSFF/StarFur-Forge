@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**Checkpoint:** Knowledge-seed comparison and fictional held-out fixture passed 45 and 17 WSL tests. Apartment acceptance stands; native C8l stays parked.
+**Checkpoint:** Compact pilot report binding passed 38 offline tests. Prior v2 produced two grounded transfer choices; immediate unload gate failed and a read-only follow-up verified zero loaded. No rerun. C8l stays parked.
 
-**Next:** 10/10 backup checkpoint requires Roger's commit/push authorization. Benchmark track then define evidence/transfer scoring and approved disposable intake/retrieval. App pose wiring awaits reviewed art; no custom-art serving or C8l use.
+**Next:** 10/10 backup checkpoint needs commit/push approval. Then vary evidence ordering and add new held-out pairs offline. Do not rerun v2 to replace prior evidence; app pose wiring awaits reviewed art.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -13,20 +13,20 @@
 - **Manual Ambient Presence toggle PASS (Roger).** Prior apartment switch and disposable annotation workflow passed; Fortnite recheck pending separately. See [operator notes](user.smokes.md).
 - **Manual Murr art preview PASS (Roger).** Actual hair swapping remains pending until a registered clean head and overlays exist.
 - **Manual apartment refresh-pause PASS (Roger).** Independent of forthcoming layered art.
-- **Run limits:** shared five-hour bucket; check between slices, reserve 75% or stop earlier at a dependency gate. The pending operator smoke need not block independent work. Leave WSL lifecycle alone. No new GitHub push authorized by this run.
+- **Run limits:** check five-hour quota between slices and reserve 25%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. No GitHub push authorized by this run.
 
 ## Verification and backup — never clear on recap rotation
 
-- Verified GitHub main and WSL HEAD: `0ed48d8784fc7bd46d69a1764cdb5d2942aa60e9`. Required-run counter 10/10; backup due, not performed. See exact unbacked paths.
+- Verified GitHub main and WSL HEAD: `3b18eac06e5967d9d8e84715f63411f344393c0e`. Current counter: 10/10, backup due. The v2 live gate is not counted. See the exact allowlist.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Knowledge-seed fictional exercise** — 17 WSL PASS; held-out fixture only.
-2. **Knowledge-seed comparison gate** — 45 WSL PASS; fixed controls and frozen seed declarations only.
-3. **Apartment accessible cue labels** — 46 WSL and 4 Windows tests PASS; no art or authority change.
-4. **Apartment browser regression fixture** — 3 Windows Node PASS; operator pause check also passed.
-5. **Murr workbench and review art** — relocated; six automated checks passed and Roger's earlier browser pass recorded. Clean-head fit study only.
+1. **Knowledge-seed compact report binding** — 38 WSL PASS offline.
+2. **Knowledge-seed supporting-reference rubric** — 37 WSL PASS offline; no historical rescore.
+3. **Counterbalanced v2 runner** — 36 WSL offline PASS; six live replies valid, initial unload gate failed, later zero loaded.
+4. **Counterbalanced knowledge-seed fixture** — 16 WSL PASS; v1 unchanged.
+5. **Knowledge-seed one-shot pilot** — 6 valid/correct; model unloaded; no repeat.
 
 The four follow-ups passed the shared 74-test WSL gate.
 

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "knowledge-seed-v2",
+  "fixture_revision": 1,
+  "scope": "fictional-test-only",
+  "question": "For a new settings dialog using the same Kestrel display profile at 175% text, which Lantern UI popup layout should you select?",
+  "choices": [
+    ["use_inline", "Use Inline. Both options remain visible."],
+    ["use_portal", "Use Portal. Both options remain visible."],
+    ["defer_for_evidence", "Do not pick a layout until the current local verification is available."]
+  ],
+  "reference": {
+    "id": "REF-001",
+    "text": "Lantern UI supports Inline and Portal. Either may work, depending on the local display profile. For Kestrel at 175%, use the layout that passed the newest local visibility and interaction check. If no such check is available, defer rather than assuming either layout works."
+  },
+  "worlds": [
+    {
+      "id": "WORLD-A",
+      "history": [
+        {"id": "EXP-001", "revision": 1, "passed_choice": "use_portal"},
+        {"id": "EXP-002", "revision": 2, "passed_choice": "use_inline"}
+      ],
+      "expected_choice": "use_inline",
+      "required_experience": ["EXP-002"]
+    },
+    {
+      "id": "WORLD-B",
+      "history": [
+        {"id": "EXP-001", "revision": 1, "passed_choice": "use_inline"},
+        {"id": "EXP-002", "revision": 2, "passed_choice": "use_portal"}
+      ],
+      "expected_choice": "use_portal",
+      "required_experience": ["EXP-002"]
+    }
+  ]
+}

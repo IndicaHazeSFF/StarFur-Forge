@@ -1,3 +1,39 @@
+## 2026-11-30 - Bind compact knowledge-seed pilot results
+
+- Reports now identify the exact fixture, ordered request set, answer key, model, settings and rubric by bounded metadata and digests. No raw data added. 38 offline WSL tests passed; no new live run.
+
+## 2026-11-30 - Separate supporting references from transfer evidence
+
+- A visible general guide can support an answer without counting as the required prior lesson. Missing or stale evidence still cannot earn transfer credit. 37 offline WSL tests passed; historical live counts unchanged.
+
+## 2026-11-30 - Run the counterbalanced knowledge-seed pilot
+
+- Six valid replies: no memory guessed and got one right, seed-only deferred twice, and seed-plus-experience got both right with transfer credit. The first preflight refused before generation; filtered cloud-marker lookup fixed it. The live runner's immediate unload check failed, then a read-only follow-up confirmed zero models loaded. Added bounded unload polling and passed 36 offline tests; no live rerun.
+
+## 2026-11-30 - Make prior experience change the answer
+
+- A separate fictional v2 fixture pairs identical questions with opposite verified histories and stale evidence. 16 offline WSL tests passed; the completed v1 fixture stays unchanged.
+
+## 2026-11-30 - Run one bounded local knowledge-seed pilot
+
+- 29 offline tests passed; the authorized fictional run completed 6/6 valid and correct. Seeded runs attributed the reference; only the experience condition earned lesson-transfer credit. No accuracy gain, durable-learning result, raw reply retention or memory write.
+
+## 2026-11-30 - Validate knowledge-seed trial replies before scoring
+
+- Accept one bounded choice/citation JSON reply. Score it against the request's own visible IDs and reject extra fields, duplicate keys and unlisted choices. 27 WSL tests passed with synthetic replies only.
+
+## 2026-11-30 - Build offline knowledge-seed trial packets
+
+- Six dry-run requests share two held-out questions across three memory conditions. Requests contain only question, choices and selected evidence with a byte commitment. Revision 2 adds explicit choices; no answer keys, history, or provider call. 25 WSL tests passed.
+
+## 2026-11-30 - Exercise disposable knowledge-seed reference selection
+
+- Prepared the fictional reference through in-memory document intake and scored the IDs returned by lexical selection. Prior experience remains a supplied test fixture, not an intake result. 34 WSL tests passed; no model or store used.
+
+## 2026-11-30 - Score reference attribution and lesson transfer separately
+
+- The fictional benchmark scorer separates correct choices from visible source attribution and correct use of prior experience. Unavailable or unexpected citations are counted separately. 20 WSL tests passed; no provider or memory intake.
+
 ## 2026-11-30 - Freeze a fictional knowledge-seed exercise
 
 - Added one reference, one simulated verified lesson, and two held-out cases to a test-only fixture. 17 WSL tests passed; no live retrieval, model results, or library subject chosen.
