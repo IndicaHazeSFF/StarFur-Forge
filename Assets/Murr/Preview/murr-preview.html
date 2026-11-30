@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Murr · Art Preview</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #18151e; color: #f3ebff; }
+    * { box-sizing: border-box; }
+    main { width: min(1200px, 100%); margin: auto; padding: clamp(12px, 2.5vw, 32px); }
+    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+    h2 { font-size: 1rem; margin: 0 0 10px; }
+    p { margin: 0; }
+    .intro { margin-bottom: 18px; }
+    .muted { color: #c6b8d3; font-size: .88rem; }
+    .workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .panel { background: #262030; border: 1px solid #493a58; border-radius: 12px; padding: 14px; }
+    .controls { display: grid; gap: 14px; }
+    .row, label { display: grid; gap: 5px; }
+    label.check { display: flex; align-items: start; gap: 7px; }
+    input[type=file] { width: 100%; font-size: .85rem; }
+    select, button, input[type=number] { color: inherit; background: #30263d; border: 1px solid #665579; border-radius: 6px; padding: 6px 8px; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    :focus-visible { outline: 2px solid #d4aaff; outline-offset: 2px; }
+    fieldset { min-width: 0; display: grid; gap: 9px; border: 1px solid #59486b; border-radius: 8px; margin: 0; padding: 10px; }
+    fieldset:disabled { opacity: .6; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pair input { width: 100%; }
+    .stage-scroll { overflow: auto; min-height: 300px; max-height: 72vh; border: 1px solid #5b4c66; border-radius: 8px; }
+    .stage { min-height: 300px; min-width: max-content; display: grid; justify-items: center; align-items: end; }
+    .stage[data-background=checker] { background: repeating-conic-gradient(#48424f 0 25%, #5e5765 0 50%) 0 / 24px 24px; }
+    .stage[data-background=dark] { background: #15111c; }
+    .stage[data-background=light] { background: #f5eef8; }
+    canvas { display: block; }
+    canvas[data-picking=true] { cursor: crosshair; }
+    #status { min-height: 1.5em; margin-top: 8px; overflow-wrap: anywhere; }
+    @media (max-width: 740px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Murr Art Preview</h1>
+    <p class="muted">Offline workbench for silhouettes, registration, and hairstyle comparisons. Pick an image from Murr's Review folder; selected files stay in this tab and are never uploaded.</p>
+  </header>
+  <div class="workspace">
+    <section class="panel controls" aria-label="Preview controls">
+      <label>Base PNG <input id="base" type="file" accept=".png,image/png"></label>
+      <p class="muted">Load the approved still as-is. For hair swaps, load a future clean-head export with the changeable hair removed.</p>
+      <label class="check"><input id="clean-head" type="checkbox" disabled> My base has no baked-in swappable hair</label>
+      <fieldset id="hair-controls" disabled>
+        <legend>Registered hair overlays</legend>
+        <label>Current hair PNG <input id="current-hair" type="file" accept=".png,image/png"></label>
+        <label>Ponytail PNG <input id="ponytail" type="file" accept=".png,image/png"></label>
+        <label>Hairstyle
+          <select id="hair-style">
+            <option value="none" selected>No overlay</option>
+            <option value="current-hair" disabled>Current hair</option>
+            <option value="ponytail" disabled>Lavender ponytail</option>
+          </select>
+        </label>
+        <p class="muted">Use the same full canvas dimensions and origin as the base, with transparency outside the hair.</p>
+      </fieldset>
+      <label>Background
+        <select id="background">
+          <option value="checker" selected>Checkerboard</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+      <label>Art canvas height
+        <select id="height">
+          <option value="140" selected>140 px · apartment-sized check</option>
+          <option value="280">280 px · mid-size</option>
+          <option value="560">560 px · seam inspection</option>
+        </select>
+      </label>
+      <div class="row">
+        <label class="check"><input id="show-anchor" type="checkbox" checked> Show foot anchor and allow picking</label>
+        <div class="pair">
+          <label>Anchor X (%) <input id="anchor-x" type="number" min="0" max="100" step="0.1" value="50"></label>
+          <label>Anchor Y (%) <input id="anchor-y" type="number" min="0" max="100" step="0.1" value="95"></label>
+        </div>
+        <button id="reset-anchor" type="button">Reset foot guide</button>
+        <p class="muted">Click between the planted paws, or enter canvas percentages. This does not edit the art or save a rig.</p>
+      </div>
+      <button id="clear" type="button" disabled>Clear loaded art</button>
+    </section>
+    <section class="panel" aria-label="Preview output">
+      <h2>Preview stage</h2>
+      <div class="stage-scroll"><div class="stage" id="stage" data-background="checker"><canvas id="preview" aria-label="Murr art preview"></canvas></div></div>
+      <p id="status" class="muted" role="status">Choose a local PNG to begin.</p>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const get = (id) => document.getElementById(id);
+  const canvas = get('preview');
+  const ctx = canvas.getContext('2d');
+  const cleanHead = get('clean-head');
+  const style = get('hair-style');
+  const status = get('status');
+  const layers = { base: null, 'current-hair': null, ponytail: null };
+  const versions = { base: 0, 'current-hair': 0, ponytail: 0 };
+  const hairSlots = ['current-hair', 'ponytail'];
+  const maxBytes = 16 * 1024 * 1024;
+  const maxPixels = 8 * 1024 * 1024;
+  const maxSide = 4096;
+  const gutter = 22;
+  const heights = new Set([140, 280, 560]);
+  let anchor = [0.5, 0.95];
+  let drawn = null;
+
+  if (!ctx || typeof createImageBitmap !== 'function') {
+    status.textContent = 'This browser cannot decode local previews. Open the file in a browser with Canvas and PNG support.';
+    get('base').disabled = true;
+    return;
+  }
+
+  function dimensions(bytes) {
+    const values = new Uint8Array(bytes);
+    const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+    if (values.length !== 24 || !signature.every((byte, i) => values[i] === byte)) {
+      throw new Error('Choose a PNG image.');
+    }
+    const view = new DataView(bytes);
+    if (view.getUint32(8) !== 13 || view.getUint32(12) !== 0x49484452) {
+      throw new Error('Invalid PNG header.');
+    }
+    const width = view.getUint32(16), height = view.getUint32(20);
+    if (!width || !height || width > maxSide || height > maxSide || width * height > maxPixels) {
+      throw new Error('PNG dimensions exceed the preview limit (4096 px per side, 8 Mi pixels total).');
+    }
+    return { width, height };
+  }
+
+  function release(slot) {
+    versions[slot]++;
+    layers[slot]?.close();
+    layers[slot] = null;
+    get(slot).value = '';
+  }
+
+  function updateControls() {
+    cleanHead.disabled = !layers.base;
+    get('clear').disabled = !layers.base && !get('clear').dataset.loading;
+    get('hair-controls').disabled = !layers.base || !cleanHead.checked;
+    for (const option of style.options) {
+      option.disabled = option.value !== 'none' && !layers[option.value];
+    }
+  }
+
+  function syncAnchorInputs() {
+    get('anchor-x').value = (anchor[0] * 100).toFixed(1);
+    get('anchor-y').value = (anchor[1] * 100).toFixed(1);
+  }
+
+  function describe() {
+    status.textContent = layers.base
+      ? `Base: ${layers.base.width} × ${layers.base.height} px · Anchor: ${(anchor[0] * 100).toFixed(1)}%, ${(anchor[1] * 100).toFixed(1)}%`
+      : 'Choose a local PNG to begin.';
+  }
+
+  function draw() {
+    const base = layers.base;
+    const requested = Number(get('height').value);
+    const height = heights.has(requested) ? requested : 140;
+    const width = base ? Math.max(1, Math.round(height * base.width / base.height)) : 200;
+    const logicalHeight = base ? height : 250;
+    const viewWidth = width + 2 * gutter, viewHeight = logicalHeight + 2 * gutter;
+    const dpi = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    canvas.width = Math.round(viewWidth * dpi);
+    canvas.height = Math.round(viewHeight * dpi);
+    canvas.style.width = `${viewWidth}px`;
+    canvas.style.height = `${viewHeight}px`;
+    ctx.setTransform(canvas.width / viewWidth, 0, 0, canvas.height / viewHeight, 0, 0);
+    canvas.dataset.picking = String(!!base && get('show-anchor').checked);
+    drawn = base ? { width, height, viewWidth, viewHeight } : null;
+    if (!base) {
+      ctx.fillStyle = get('background').value === 'light' ? '#2b2234' : '#fff3fe';
+      ctx.font = '15px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Load a base PNG', viewWidth / 2, viewHeight / 2);
+      return;
+    }
+    ctx.drawImage(base, gutter, gutter, width, height);
+    const hair = cleanHead.checked && layers[style.value];
+    if (hair) ctx.drawImage(hair, gutter, gutter, width, height);
+    if (!get('show-anchor').checked) return;
+    const x = gutter + anchor[0] * width, y = gutter + anchor[1] * height;
+    ctx.beginPath();
+    ctx.moveTo(gutter, y); ctx.lineTo(gutter + width, y);
+    ctx.moveTo(x, y - 9); ctx.lineTo(x, y + 9);
+    ctx.strokeStyle = '#311448'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = '#e3aeff'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+
+  async function loadImage(slot, file) {
+    if (!file) return;
+    const revision = ++versions[slot];
+    const baseBefore = layers.base;
+    const isBase = slot === 'base';
+    const current = () => versions[slot] === revision &&
+      (isBase || (baseBefore === layers.base && !!baseBefore && cleanHead.checked));
+    if (!current()) return;
+    if (isBase) {
+      get('clear').dataset.loading = 'true';
+      updateControls();
+    }
+    status.textContent = 'Loading local PNG…';
+    let bitmap;
+    try {
+      if (file.size < 24 || file.size > maxBytes) throw new Error('PNG must be between 24 bytes and 16 MiB.');
+      const { width, height } = dimensions(await file.slice(0, 24).arrayBuffer());
+      if (!current()) return;
+      if (!isBase && (width !== baseBefore.width || height !== baseBefore.height)) {
+        throw new Error('Hair overlay must match the base canvas dimensions.');
+      }
+      bitmap = await createImageBitmap(file);
+      if (!current()) return;
+      if (bitmap.width !== width || bitmap.height !== height) throw new Error('Decoded PNG dimensions do not match its header.');
+      layers[slot]?.close();
+      layers[slot] = bitmap;
+      bitmap = null;
+      if (isBase) {
+        for (const key of hairSlots) release(key);
+        cleanHead.checked = false;
+        style.value = 'none';
+        anchor = [0.5, 0.95];
+        syncAnchorInputs();
+      } else {
+        style.value = slot;
+      }
+      describe();
+      draw();
+    } catch (error) {
+      if (current()) status.textContent = 'Image not loaded. ' + (error.message || 'Could not decode the PNG.');
+    } finally {
+      bitmap?.close();
+      if (isBase && versions.base === revision) delete get('clear').dataset.loading;
+      updateControls();
+    }
+  }
+
+  for (const slot of Object.keys(layers)) {
+    get(slot).addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      event.target.value = '';
+      return loadImage(slot, file);
+    });
+  }
+  cleanHead.addEventListener('change', () => {
+    if (!cleanHead.checked) {
+      for (const slot of hairSlots) release(slot);
+      style.value = 'none';
+    }
+    updateControls(); describe(); draw();
+  });
+  get('background').addEventListener('change', () => {
+    get('stage').dataset.background = get('background').value;
+    draw();
+  });
+  for (const id of ['height', 'hair-style', 'show-anchor']) get(id).addEventListener('change', draw);
+  for (const [i, id] of ['anchor-x', 'anchor-y'].entries()) {
+    get(id).addEventListener('change', () => {
+      const value = get(id).valueAsNumber;
+      if (Number.isFinite(value)) anchor[i] = Math.max(0, Math.min(100, value)) / 100;
+      syncAnchorInputs(); describe(); draw();
+    });
+  }
+  get('reset-anchor').addEventListener('click', () => {
+    anchor = [0.5, 0.95]; syncAnchorInputs(); describe(); draw();
+  });
+  canvas.addEventListener('click', (event) => {
+    if (!drawn || !get('show-anchor').checked) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = ((event.clientX - rect.left) * drawn.viewWidth / rect.width - gutter) / drawn.width;
+    const y = ((event.clientY - rect.top) * drawn.viewHeight / rect.height - gutter) / drawn.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    anchor = [x, y]; syncAnchorInputs(); describe(); draw();
+  });
+  function clear() {
+    for (const slot of Object.keys(layers)) release(slot);
+    delete get('clear').dataset.loading;
+    cleanHead.checked = false;
+    style.value = 'none';
+    anchor = [0.5, 0.95];
+    syncAnchorInputs(); updateControls(); describe(); draw();
+  }
+  get('clear').addEventListener('click', clear);
+  window.addEventListener('pagehide', clear);
+  updateControls();
+  draw();
+})();
+</script>
+</body>
+</html>

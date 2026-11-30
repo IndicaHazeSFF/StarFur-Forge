@@ -1677,7 +1677,7 @@ Open the bundled `/starfur/apartment` route on the StarFur server you want to vi
 
 On direct loopback with a configured API key, use **Ambient Presence: Off** to opt into quiet authored visual cues. Click again for Off. It expires after 15 minutes and ends on persona switch, conversation eviction or server restart. Closing the tab stops polling but does not guarantee immediate revocation; use Off for that. No model, perception, memory writes or server timers.
 
-Click Connect after changing the token or conversation. An edit clears the previous view and stops refresh until reconnect; authentication refusal also stops polling. Refresh can be turned off while staying connected. Leaving the page clears the tab's token.
+Click Connect after changing the token or conversation. An edit clears the previous view and stops refresh until reconnect; authentication refusal also stops polling. Turning refresh off hides the timed look without turning Ambient Presence off. Resuming requests a fresh snapshot, not the missed cues. Leaving the page clears the tab's token.
 
     resident status
     resident action <idle|resting|reading|working|waiting|chatting|adventuring>

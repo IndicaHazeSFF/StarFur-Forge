@@ -6,6 +6,7 @@ import unittest
 from pipeline.benchmark import BenchmarkModelProfile, BenchmarkRunManifest
 from pipeline.benchmark_comparison import (
     ModelComparisonDecision, ModelComparisonEvidence, evaluate_model_scaling_comparison,
+    KnowledgeSeedEvidence, evaluate_knowledge_seed_comparison,
 )
 
 
@@ -130,6 +131,56 @@ class ModelComparisonTests(unittest.TestCase):
                 ("insufficient_metadata", (), 2, 2), ([], (), 2, 2)):
             with self.assertRaises(ValueError):
                 ModelComparisonDecision(*arguments)
+
+
+class KnowledgeSeedComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.baseline = KnowledgeSeedEvidence(evidence("baseline"), "no_memory")
+        self.seeded = KnowledgeSeedEvidence(evidence("seed"), "seed_only", "3" * 64)
+        self.experienced = KnowledgeSeedEvidence(
+            evidence("experience"), "seed_plus_experience", "3" * 64, "4" * 64,
+        )
+
+    def compare(self, final=None):
+        return evaluate_knowledge_seed_comparison([self.baseline, self.seeded, final or self.experienced])
+
+    def test_same_model_and_frozen_seed_are_compatible_regardless_of_order(self):
+        result = self.compare()
+        self.assertEqual("metadata_compatible", result["status"])
+        self.assertEqual([], result["reasons"])
+        self.assertEqual(result, evaluate_knowledge_seed_comparison(
+            (self.experienced, self.seeded, self.baseline),
+        ))
+        self.assertEqual({"schema_version", "status", "reasons", "run_count"}, set(result))
+
+    def test_changed_corpus_model_fixture_or_duplicate_condition_refuses(self):
+        cases = (
+            (replace(self.experienced, seed_collection="5" * 64), "seed_collection_mismatch"),
+            (replace(self.experienced, run=evidence("experience", model_digest="2" * 64)),
+             "model_configuration_mismatch"),
+            (replace(self.experienced, run=replace(self.experienced.run, fixture_fingerprint="7" * 64)),
+             "fixture_mismatch"),
+            (self.seeded, "condition_coverage_mismatch"),
+            (replace(self.experienced, run=self.seeded.run), "duplicate_run_identity"),
+        )
+        for final, reason in cases:
+            with self.subTest(reason=reason):
+                result = self.compare(final)
+                self.assertEqual("incompatible", result["status"])
+                self.assertIn(reason, result["reasons"])
+
+    def test_missing_controls_and_invalid_commitments_are_not_accepted(self):
+        incomplete = replace(self.experienced, run=replace(self.experienced.run, manifest=replace(
+            self.experienced.run.manifest, seed=None,
+        )))
+        self.assertEqual("insufficient_metadata", self.compare(incomplete)["status"])
+        for invalid in (
+                {"condition": "open_research"}, {"seed_collection": "label"},
+                {"experience_collection": None}, {"condition": "no_memory"}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                replace(self.experienced, **invalid)
+        with self.assertRaises(ValueError):
+            evaluate_knowledge_seed_comparison([self.baseline, self.seeded])
 
 
 if __name__ == "__main__":

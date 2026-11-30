@@ -1,3 +1,51 @@
+## 2026-11-30 - Freeze a fictional knowledge-seed exercise
+
+- Added one reference, one simulated verified lesson, and two held-out cases to a test-only fixture. 17 WSL tests passed; no live retrieval, model results, or library subject chosen.
+
+## 2026-11-30 - Check fixed-model knowledge-seed comparisons
+
+- Added a declared-metadata gate for no memory, frozen seed, and the same seed plus experience. Changed models, seeds, fixtures or duplicate runs refuse comparison. 45 provider-free WSL tests passed. No corpus, inference or measurement.
+
+## 2026-11-30 - Verify apartment refresh pause in the browser
+
+- Roger confirmed pausing refresh restores idle with Ambient Presence still On, and resuming shows a non-idle cue. Documentation only.
+
+## 2026-11-29 - Keep apartment cue labels consistent
+
+- The scene's accessible label now uses the same authored cue as the visible label, including paused refresh and missing stock art. 46 WSL API and four Windows browser fixture checks passed. No new assets or routes.
+
+## 2026-11-29 - Keep repeatable apartment browser regressions
+
+- Added a no-network Node fixture for late replies during refresh pause, fresh resume, same-origin toggle refusal without retry, and conversation changes during a toggle. All three checks passed. No runtime changes or real-browser acceptance claim.
+
+## 2026-11-29 - Plan a curated resident knowledge seed library
+
+- Roadmap only: leave subjects open; route references through normal intake, separate them from verified experience, and freeze a seed set for future benchmarks.
+
+## 2026-11-29 - Put Murr's workbench and art studies together
+
+- Grouped the offline preview and two review PNGs under `Assets/Murr`, kept the old preview link, and recorded Roger's browser pass. The clean-head study is not a registered rig layer. Updated blink/gaze and breath specs; six Windows Node checks passed. The pinned live sprite is unchanged.
+
+## 2026-11-29 - Let paused apartment refresh drop timed cues
+
+- Pausing leaves Ambient Presence enabled but immediately restores the server's neutral visual. Replies received while paused cannot restore a timed pose; resuming fetches a fresh view. 110 WSL tests and the browser mock passed. Real-browser acceptance pending.
+
+## 2026-11-29 - Verify Ambient Presence session boundaries
+
+- Added provider-free coverage using real Assistant persona switches and application session eviction/recreation. Activations do not cross conversations, persona round trips, or application restart. 72 WSL tests passed; no runtime change.
+
+## 2026-11-29 - Preview Murr's art without the game engine
+
+- Added a standalone offline canvas for local PNGs, scale and background comparisons, foot-anchor picking and an explicit clean-head hair-overlay switch. Roger approved the v1 likeness. Five Windows Node checks passed; real-browser acceptance pending. No asset installed and no apartment API, provider, or route changed.
+
+## 2026-11-29 - Write Murr's layered animation workflow
+
+- Saved a review-only three-quarter fur-base draft and documented silhouette, overlap and alpha-edge findings. Proposed an offline art preview; no shipped sprite, renderer or API change.
+
+- Refined the guide with a primary smooth fur rig base, separate shoulder/bust/abdomen breath controls, a long multi-joint tail, and an optional lavender ponytail proof. Art and hairstyle approval remain pending.
+
+- Added a living motion/layer checklist, clothed-base and wardrobe brief, and phased isometric apartment and desktop navigation plan. Documentation only; no new art or renderer work.
+
 ## 2026-11-29 - Verify the apartment Ambient Presence toggle in a browser
 
 - Roger confirmed the toggle works and explicitly turning it Off remains Off after page reload and authenticated reconnect. Documentation only.

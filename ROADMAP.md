@@ -114,6 +114,14 @@ Add a small-model scaling benchmark that holds the surrounding StarFur architect
 
 **LATER / OPTIONAL — TensorTrade experiment-memory benchmark.** After the sandbox and research-review workflow are ready, evaluate [TensorTrade](https://github.com/tensortrade-org/tensortrade) as a standalone, offline reinforcement-learning runner, not a Core dependency. Replay a pinned dataset and environment with fixed seeds, time-ordered training and held-out windows, explicit simulated fees, and a buy-and-hold baseline. Use StarFur's experiment ledger to record hypotheses, run settings, outcomes and reviewed failure explanations. Compare next-run proposals with and without access to that history: score whether Murr cites the right evidence, avoids repeating a known failure, and proposes a testable change. Report that separately from simulated strategy performance. Start with one fixture and one bounded run; no brokerage credentials, live feeds or orders, automatic deployment, or apartment/release dependency.
 
+**PLANNED — curated knowledge seed library.** Give residents a small, expandable reference library instead of starting from an empty store. Choose subjects and sources incrementally as actual needs emerge; there is no required subject list or minimum corpus for now. Feed material through normal, explicit StarFur intake with source/version provenance and scope; no direct SQL seeding. The resident can retrieve and associate references and propose additions or lessons, but Core validates and governs what is retained. Seeded references do not set persona interests, count as personal experience, or establish verified skills. Independently evidenced work and approved learning records remain separate. Start with one small collection when a concrete task warrants it; no unattended research or new release dependency.
+
+When benchmarking, freeze the approved seed collection and use the same model and held-out tasks for a no-StarFur-memory baseline, a seed-library run, and a seed-plus-verified-experience run. Measure retrieval and attribution separately from whether the resident carries a lesson forward. Evaluate independent research later as a separate, permissioned condition; do not let it change the frozen comparison.
+
+**Knowledge-seed comparison metadata gate COMPLETED (2026-11-30; 45 WSL tests passed).** The pure checker holds model/profile, fixture, runtime and scoring controls constant and requires the same seed commitment in both seeded conditions. It checks declarations only, not actual retrieved evidence, corpus quality or model performance. Next: one synthetic held-out exercise independent of the future subject list and art track.
+
+**Knowledge-seed synthetic exercise COMPLETED (2026-11-30; 17 WSL tests passed).** A fictional UI toolkit fixture separates reference lookup from lesson transfer and binds the same held-out cases across all three declared conditions. This verifies the fixture and comparison gate only. Next: define evidence/transfer scoring and exercise approved intake/retrieval on disposable state before any same-model run; the real library subjects remain open.
+
 Later add ablation runs that disable individual cognition components and compare full StarFur against those configurations and a raw-model baseline. Benchmark outputs should support local regression checks, technical validation, grant applications, and a public engineering portfolio without retaining unrestricted private conversations by default.
 ## The Persona Runtime
 
@@ -899,6 +907,8 @@ this roadmap requirement.
 
 ##### Character size and movement presentation (planned)
 
+**Murr animation brief, approved base and offline preview v1 (2026-11-29).** Track production in [murr.workflow.md](murr.workflow.md); the workbench and versioned review art are grouped in [Assets/Murr](Assets/Murr/README.md). Roger confirmed the standalone browser preview works; six automated relocation and behavior checks passed. The clean-head fit study is draft-only, not a pixel-registered layer. Next register matched hairstyles, fit a clothed three-quarter master and prove layered blink/gaze and independent breath controls before multiplying views. No route, stock sprite, runtime animation or native navigation changed.
+
 Provide an obvious per-character size slider with a reset-to-default control,
 proportional scaling, and sensible minimum/maximum bounds. Save this as a local
 presentation preference, not persona identity, emotion, memory, or a model
@@ -993,6 +1003,18 @@ Keep the first experience an opt-in, read-only visual overlay over Core-default 
 Proposed activation ends on Off, expiry, persona switch (including switch-away-and-back), conversation eviction or server restart. Closing the tab stops polling, but is not a delivery guarantee for Off; no unbounded activation or reliance on unload callbacks. The snapshot remains read-only and app locks fence active scope. A conversation label or normal chat request is not activation authority.
 
 Roger chose the apartment toggle. The existing conversation slot holds up to 15 minutes of activation; duplicate On does not extend it. The separate direct-loopback POST requires matching browser origin, configured bearer key and current persona selection. GET and shared chat never activate it. All 120 focused WSL tests and the browser mock passed. Roger confirmed On/Off in the real browser and that explicitly turning it Off stayed Off after reload and authenticated reconnect.
+
+**Ambient Presence scope regressions COMPLETED (2026-11-29; 72 WSL tests passed).**
+Actual persona switches, reused conversation labels, eviction and fresh application construction cannot inherit the previous activation. Test-only; no wiring or art dependency.
+
+**Ambient Presence refresh-pause behavior COMPLETED / operator verified (2026-11-30).**
+Paused refresh displays the ordinary Core presentation, not a frozen timed cue. A late reply remains neutral while paused; resuming fetches the current cue without replay. 110 WSL tests and browser mock passed; Roger confirmed idle during pause and a non-idle cue after resume with presence still On. Layered-art acceptance is separate.
+
+**Apartment browser regression fixture COMPLETED (2026-11-29; 3 Windows Node tests passed, no server).**
+The repeatable fake DOM/fetch harness covers refresh pause and resume, refusal without mutation retry, and stale toggle responses. It supplements, not replaces, the real browser check.
+
+**Apartment accessible cue labels COMPLETED (2026-11-29; 46 WSL API and 4 Windows Node tests passed).**
+One scene label follows the same authored cue as visible text even when the stock sprite fails to load; the stock image remains decorative. Pause restores the ordinary label. The operator confirmed the visible pause/resume behavior, not a separate screen-reader test. No sprite, route or Core change.
 
 Add a deterministic resident routine/emotion layer above `ResidentAction`:
 bounded energy, attention, valence, time, quiet hours, explicit outcomes,

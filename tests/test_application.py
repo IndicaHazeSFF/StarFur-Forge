@@ -1035,12 +1035,15 @@ class AssistantApplicationTests(unittest.TestCase):
             app.set_ambient_presence(selection=selection, enabled=True)
             visible = app.resident_snapshot()
             self.assertEqual(visible["presentation"]["visual_state"], "resting")
+            self.assertEqual(visible["ambient_presence"]["neutral_presentation"]["visual_state"], "offline")
             self.assertEqual(visible["persona"]["resident_action"]["kind"], "idle")
             session.focus_mode_enabled = True
             self.assertNotEqual(app.resident_snapshot()["presentation"]["visual_state"], "resting")
             session.focus_mode_enabled = False
             runtime.resident_action = ResidentAction("murr", "working", "explicit_core")
-            self.assertEqual(app.resident_snapshot()["presentation"]["visual_state"], "working")
+            explicit = app.resident_snapshot()
+            self.assertEqual(explicit["presentation"]["visual_state"], "working")
+            self.assertNotIn("neutral_presentation", explicit["ambient_presence"])
             runtime.resident_action = ResidentAction.idle("murr")
             now.return_value += 60_000_000_000
             app.set_ambient_presence(selection=selection, enabled=True)

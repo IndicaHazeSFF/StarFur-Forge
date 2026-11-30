@@ -2,7 +2,37 @@
 
 ## Active cycle
 
-Previous 63-path cycle backed up at `15e55e0165f4dee8973f40d6756208a1e0994d86`. Active-cycle paths follow; see next.steps.md and session.files.md for counter and copy state.
+Previous 25-path cycle backed up at `0ed48d8784fc7bd46d69a1764cdb5d2942aa60e9`. The following files include the post-push bookkeeping and Murr animation production brief:
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- murr.workflow.md
+- ROADMAP.md
+- CHANGELOG.md
+- presentation/murr-preview.html
+- tests/test_murr_preview.cjs
+- tests/test_apartment_browser.cjs
+- pipeline/benchmark_comparison.py
+- tests/test_benchmark_comparison.py
+- tests/fixtures/knowledge_seed_v1.json
+- tests/test_knowledge_seed_fixture.py
+- AGENTS.md
+- tests/test_resident_action_commands.py
+- pipeline/application.py
+- presentation/apartment.html
+- tests/test_application.py
+- tests/test_api.py
+- docs/COMMANDS.md
+- user.smokes.md
+- Assets/Murr/README.md
+- Assets/Murr/Preview/murr-preview.html
+- Assets/Murr/Review/murr-fur-rig-base-v1.png
+- Assets/Murr/Review/murr-clean-head-v1-draft.png
+
+## Closed cycle — apartment and Ambient Presence (historical paths, not pending)
+
+Verified local commit and GitHub main `0ed48d8784fc7bd46d69a1764cdb5d2942aa60e9`. Required-run counter closed at 10/10. Archived exact backup set:
 
 - next.steps.md
 - development.unbacked.md
@@ -26,7 +56,6 @@ Previous 63-path cycle backed up at `15e55e0165f4dee8973f40d6756208a1e0994d86`. 
 - starfur.context.md
 - CHANGELOG.md
 - ROADMAP.md
-
 - pipeline/application.py
 - pipeline/resident_presentation.py
 - tests/test_application.py

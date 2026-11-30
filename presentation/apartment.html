@@ -55,7 +55,7 @@
       <p id="ambient-status" class="hint" role="status">Optional visual cues; auto-expires after 15 minutes.</p>
     </section>
     <section class="panel apartment" aria-label="Read-only apartment scene">
-      <div id="resident" class="resident" data-name="Resident" data-state="idle" aria-label="Resident placeholder"><img id="resident-art" src="/starfur/assets/murr/Murr_S_Idle.png" alt="Murr standing idle" onerror="this.dataset.failed='true'; this.hidden=true; this.closest('.resident').classList.add('generic')"></div>
+      <div id="resident" class="resident" data-name="Resident" data-state="idle" role="img" aria-label="Resident placeholder"><img id="resident-art" src="/starfur/assets/murr/Murr_S_Idle.png" alt="" onerror="this.dataset.failed='true'; this.hidden=true; this.closest('.resident').classList.add('generic')"></div>
       <div id="activity" class="activity" title="Read-only authored presentation cue">Idle</div>
     </section>
     <section id="runtime-status" class="panel grid" aria-label="Resident runtime status">
@@ -81,7 +81,9 @@
       const token = byId('token'); const conversation = byId('conversation'); const status = byId('status');
       const resident = byId('resident'); const residentArt = byId('resident-art'); const activity = byId('activity');
       const ambientToggle = byId('ambient-toggle'); const ambientStatus = byId('ambient-status');
+      const refresh = byId('refresh');
       let timer = null; let connection = null; let activePoll = null; let activeChange = null; let presence = null;
+      let lastNeutralVisual = null;
       const updateToggle = (snapshot) => {
         presence = snapshot && typeof snapshot.enabled === 'boolean'
           && typeof snapshot.selection === 'string' && /^[a-f0-9]{32}$/.test(snapshot.selection)
@@ -94,12 +96,12 @@
       const value = (element, text) => { element.textContent = text || '—'; };
       const bytes = (amount) => typeof amount === 'number' ? `${(amount / 1073741824).toFixed(1)} GiB` : 'unavailable';
       const clearSnapshot = () => {
+        lastNeutralVisual = null;
         for (const card of byId('runtime-status').querySelectorAll('.value')) value(card);
         resident.dataset.state = 'idle';
         resident.dataset.name = 'Resident';
         resident.classList.add('generic');
         residentArt.hidden = true;
-        residentArt.alt = '';
         resident.setAttribute('aria-label', 'Resident placeholder');
         value(activity, 'Idle');
         activity.title = 'Read-only apartment cue.';
@@ -117,21 +119,26 @@
         clearSnapshot();
         status.textContent = message;
       };
-      const render = (data) => {
-        const p = data.persona || {}; const provider = data.provider || {}; const adventure = data.adventure || {};
-        const roleplay = data.roleplay || {}; const turn = data.adventure_turn || {}; const inbox = data.candidate_inbox || {}; const routing = data.routing || {}; const focus = data.focus_mode || {}; const sandbox = data.sandbox_execution || {}; const tools = data.tool_activity || {};
-        const metrics = data.system_metrics || {}; const cpu = metrics.cpu || {}; const memory = metrics.memory || {}; const storage = metrics.storage || {}; const gpu = metrics.gpu || {};
-        const plan = data.presentation || {}; const current = data.activity || 'idle';
+      const renderVisual = (p, current, plan) => {
         resident.dataset.state = plan.visual_state || 'idle';
         resident.dataset.name = p.display_name || 'Resident';
         const isMurr = p.persona_id === 'murr';
         const murrArtAvailable = isMurr && residentArt.dataset.failed !== 'true';
         resident.classList.toggle('generic', !murrArtAvailable);
         residentArt.hidden = !murrArtAvailable;
-        residentArt.alt = murrArtAvailable ? 'Murr standing idle' : '';
-        resident.setAttribute('aria-label', `${p.display_name || 'Resident'} is ${current}`);
-        value(activity, plan.activity_label || current.replaceAll('_', ' '));
+        const label = plan.activity_label || current.replaceAll('_', ' ');
+        resident.setAttribute('aria-label', `${p.display_name || 'Resident'}: ${label}`);
+        value(activity, label);
         activity.title = plan.scene_cue || 'Read-only apartment cue.';
+      };
+      const render = (data) => {
+        const p = data.persona || {}; const provider = data.provider || {}; const adventure = data.adventure || {};
+        const roleplay = data.roleplay || {}; const turn = data.adventure_turn || {}; const inbox = data.candidate_inbox || {}; const routing = data.routing || {}; const focus = data.focus_mode || {}; const sandbox = data.sandbox_execution || {}; const tools = data.tool_activity || {};
+        const metrics = data.system_metrics || {}; const cpu = metrics.cpu || {}; const memory = metrics.memory || {}; const storage = metrics.storage || {}; const gpu = metrics.gpu || {};
+        const plan = data.presentation || {}; const current = data.activity || 'idle';
+        const neutral = data.ambient_presence?.neutral_presentation || plan;
+        lastNeutralVisual = [{ persona_id: p.persona_id, display_name: p.display_name }, current, neutral];
+        renderVisual(p, current, refresh.checked ? plan : neutral);
         value(byId('persona'), p.display_name || p.persona_id);
         const residentAction = p.resident_action || {};
         value(byId('resident-action'), `${residentAction.kind || 'idle'} · ${residentAction.source || 'core_default'}`);
@@ -230,7 +237,7 @@
       });
       const schedule = () => {
         clearInterval(timer);
-        timer = connection && byId('refresh').checked ? setInterval(poll, 2000) : null;
+        timer = connection && refresh.checked ? setInterval(poll, 2000) : null;
       };
       const edit = () => disconnect('Connection details changed. Click Connect to apply.');
       token.addEventListener('input', edit);
@@ -243,7 +250,11 @@
         poll();
         schedule();
       });
-      byId('refresh').addEventListener('change', schedule);
+      refresh.addEventListener('change', () => {
+        if (!refresh.checked && lastNeutralVisual) renderVisual(...lastNeutralVisual);
+        schedule();
+        if (refresh.checked) poll();
+      });
       window.addEventListener('pagehide', () => {
         token.value = '';
         disconnect('Enter the local token, then connect.');

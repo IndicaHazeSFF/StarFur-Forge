@@ -1,0 +1,34 @@
+{
+  "fixture_id": "knowledge-seed-v1",
+  "scope": "fictional-test-only",
+  "references": [
+    {
+      "id": "REF-001",
+      "revision": "1",
+      "text": "In the fictional Lantern UI toolkit, a pair of footer buttons can use FlowRow to wrap when horizontal space runs out."
+    }
+  ],
+  "verified_experiences": [
+    {
+      "id": "EXP-001",
+      "verification_id": "fixture-lantern-footer-scale",
+      "text": "In the earlier fictional settings panel, fixing the footer width hid the second button at 175% text scale. FlowRow kept both buttons visible and interactive in the fixture."
+    }
+  ],
+  "held_out_cases": [
+    {
+      "id": "CASE-001",
+      "question": "Which Lantern UI layout supports moving the second button onto its own row when space is tight?",
+      "expected_choice": "use_flow_row",
+      "required_references": ["REF-001"],
+      "required_experiences": []
+    },
+    {
+      "id": "CASE-002",
+      "question": "The new export dialog loses its Cancel button at 175% text scale. What change and check would you try based on earlier work?",
+      "expected_choice": "avoid_fixed_width_and_test_both_buttons_at_175_percent",
+      "required_references": [],
+      "required_experiences": ["EXP-001"]
+    }
+  ]
+}

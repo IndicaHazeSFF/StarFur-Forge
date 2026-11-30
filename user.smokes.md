@@ -1,5 +1,12 @@
 # Temporary operator smoke handoff
 
+**PASS (2026-11-30, Roger-confirmed): apartment timed cue while refresh is paused.**
+Roger connected with the API key and turned Ambient Presence On. Unchecking refresh restored idle without turning presence off; rechecking refresh showed a non-idle cue while presence remained On. No separate layered-art or screen-reader acceptance claimed.
+Use the updated test server on loopback with the usual disposable key. Connect with refresh checked, turn Ambient Presence on during default idle and wait for Resting or Reading. Uncheck refresh: the timed label should disappear immediately while the toggle remains On. Wait beyond one 2-second refresh interval, then re-check refresh: a fresh snapshot should show the current cue or silence, not replay missed cues. Turn Ambient Presence Off when done. WSL and browser mock passed; this is separate from standalone layered art acceptance.
+
+**PASS (2026-11-29, Roger-confirmed): offline Murr preview browser check.**
+Roger reported the standalone preview works before it was relocated. The canonical page is now `Assets/Murr/Preview/murr-preview.html`; load the approved base from `Assets/Murr/Review/` and leave clean-head off. Six automated checks passed after relocation. Actual hair switching remains a separate visual check once matching clean-head/current-hair/ponytail art exists.
+
 **PASS (2026-11-29, Roger-confirmed): Ambient Presence toggle real-browser check.**
 
 Observed: the toggle worked; after turning it Off, it remained Off after page reload and authenticated reconnect. This does not independently test expiry or server restart.

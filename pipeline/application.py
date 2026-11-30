@@ -1591,7 +1591,13 @@ class AssistantApplication:
                         quiet=snapshot["focus_mode"]["enabled"],
                         foreground_busy=snapshot["activity"] not in {"idle", "provider_unavailable"},
                     )
-            snapshot["presentation"] = ResidentPresentationPlan.from_resident_snapshot(snapshot, cue=cue).public_dict()
+            baseline_plan = ResidentPresentationPlan.from_resident_snapshot(snapshot)
+            plan = baseline_plan
+            if cue is not None:
+                plan = ResidentPresentationPlan.from_resident_snapshot(snapshot, cue=cue)
+                if plan != baseline_plan:
+                    snapshot["ambient_presence"]["neutral_presentation"] = baseline_plan.public_dict()
+            snapshot["presentation"] = plan.public_dict()
             return snapshot
 
     def bind_annotation_job_runtime(self):

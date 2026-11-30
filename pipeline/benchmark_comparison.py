@@ -1,8 +1,8 @@
-"""Pure declared-metadata eligibility for controlled model scaling, not scoring.
+"""Pure declared-metadata eligibility for model scaling and knowledge-seed runs.
 
 No discovery, hashing of files, provider invocation, ledger access or export.
 Caller-supplied hashes are commitments, not independently verified evidence.
-Architecture ablations and hardware comparisons need separate comparison policy.
+Other architecture ablations and hardware comparisons need separate policy.
 """
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from pipeline.benchmark import (
 )
 
 COMPARISON_SCHEMA_VERSION = "starfur-model-comparison-v1"
+KNOWLEDGE_SEED_SCHEMA_VERSION = "starfur-knowledge-seed-comparison-v1"
+_KNOWLEDGE_CONDITIONS = frozenset({"no_memory", "seed_only", "seed_plus_experience"})
 _DIGEST = re.compile(r"[0-9a-f]{64}\Z", re.ASCII)
 _COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z", re.ASCII)
 _MISSING_REASONS = frozenset({"run_identity_missing", "git_revision_unresolved",
@@ -34,6 +36,9 @@ _MANIFEST_FIELDS = (
 _INCOMPATIBLE_REASONS = frozenset({"duplicate_run_identity", "no_model_variation",
     "context_size_mismatch", *(reason for _, reason in _MISMATCH_FIELDS),
     *(reason for _, reason in _MANIFEST_FIELDS)})
+_KNOWLEDGE_MISMATCHES = (_INCOMPATIBLE_REASONS - {"no_model_variation", "context_size_mismatch"}) | {
+    "condition_coverage_mismatch", "model_configuration_mismatch", "seed_collection_mismatch",
+}
 
 
 def _digest(value: str) -> str:
@@ -98,16 +103,7 @@ class ModelComparisonDecision:
             "model_configuration_count": self.model_configuration_count}
 
 
-def evaluate_model_scaling_comparison(
-    evidence: list[ModelComparisonEvidence] | tuple[ModelComparisonEvidence, ...],
-) -> ModelComparisonDecision:
-    """Accept only complete, matched declarations; never rank results or run work."""
-    if not isinstance(evidence, (list, tuple)) or not 2 <= len(evidence) <= MAX_SCALING_PROFILES:
-        raise ValueError("comparison requires two to 32 evidence records")
-    if not all(isinstance(item, ModelComparisonEvidence) for item in evidence):
-        raise ValueError("comparison evidence is invalid")
-    configurations = {(item.manifest.model_profile.provider, item.manifest.model_profile.model,
-        item.manifest.model_profile.quantization, item.model_fingerprint) for item in evidence}
+def _missing_metadata(evidence):
     missing = set()
     for item in evidence:
         manifest = item.manifest
@@ -125,14 +121,13 @@ def evaluate_model_scaling_comparison(
             missing.add("context_size_missing")
         if manifest.model_profile.quantization is None:
             missing.add("quantization_missing")
-    if missing:
-        return ModelComparisonDecision("insufficient_metadata", tuple(sorted(missing)),
-            len(evidence), len(configurations))
+    return missing
+
+
+def _shared_control_mismatches(evidence):
     incompatible = set()
     if len({item.manifest.run_id for item in evidence}) != len(evidence):
         incompatible.add("duplicate_run_identity")
-    if len(configurations) < 2:
-        incompatible.add("no_model_variation")
     first = evidence[0]
     for item in evidence[1:]:
         for field, reason in _MISMATCH_FIELDS:
@@ -141,11 +136,79 @@ def evaluate_model_scaling_comparison(
         for field, reason in _MANIFEST_FIELDS:
             if getattr(item.manifest, field) != getattr(first.manifest, field):
                 incompatible.add(reason)
-        if item.manifest.model_profile.context_size != first.manifest.model_profile.context_size:
-            incompatible.add("context_size_mismatch")
+    return incompatible
+
+
+def evaluate_model_scaling_comparison(
+    evidence: list[ModelComparisonEvidence] | tuple[ModelComparisonEvidence, ...],
+) -> ModelComparisonDecision:
+    """Accept only complete, matched declarations; never rank results or run work."""
+    if not isinstance(evidence, (list, tuple)) or not 2 <= len(evidence) <= MAX_SCALING_PROFILES:
+        raise ValueError("comparison requires two to 32 evidence records")
+    if not all(isinstance(item, ModelComparisonEvidence) for item in evidence):
+        raise ValueError("comparison evidence is invalid")
+    configurations = {(item.manifest.model_profile.provider, item.manifest.model_profile.model,
+        item.manifest.model_profile.quantization, item.model_fingerprint) for item in evidence}
+    missing = _missing_metadata(evidence)
+    if missing:
+        return ModelComparisonDecision("insufficient_metadata", tuple(sorted(missing)),
+            len(evidence), len(configurations))
+    incompatible = _shared_control_mismatches(evidence)
+    if len(configurations) < 2:
+        incompatible.add("no_model_variation")
+    if len({item.manifest.model_profile.context_size for item in evidence}) != 1:
+        incompatible.add("context_size_mismatch")
     return ModelComparisonDecision("incompatible" if incompatible else "metadata_compatible",
         tuple(sorted(incompatible)), len(evidence), len(configurations))
 
 
+@dataclass(frozen=True)
+class KnowledgeSeedEvidence:
+    """One declared condition; collection commitments never attest actual retrieval."""
+
+    run: ModelComparisonEvidence
+    condition: str
+    seed_collection: str | None = None
+    experience_collection: str | None = None
+
+    def __post_init__(self):
+        if type(self.run) is not ModelComparisonEvidence:
+            raise ValueError("knowledge comparison requires validated run evidence")
+        if not isinstance(self.condition, str) or self.condition not in _KNOWLEDGE_CONDITIONS:
+            raise ValueError("knowledge comparison condition is invalid")
+        needs_seed = self.condition != "no_memory"
+        needs_experience = self.condition == "seed_plus_experience"
+        if (self.seed_collection is not None) != needs_seed or (
+                self.experience_collection is not None) != needs_experience:
+            raise ValueError("collection commitments do not match the declared condition")
+        if needs_seed:
+            _digest(self.seed_collection)
+        if needs_experience:
+            _digest(self.experience_collection)
+
+
+def evaluate_knowledge_seed_comparison(evidence) -> dict[str, object]:
+    """Check three declared run conditions; return closed labels, not evidence or scores."""
+    if not isinstance(evidence, (list, tuple)) or len(evidence) != 3 or not all(
+            type(item) is KnowledgeSeedEvidence for item in evidence):
+        raise ValueError("knowledge comparison requires exactly three declared runs")
+    runs = tuple(item.run for item in evidence)
+    missing = _missing_metadata(runs)
+    conditions = {item.condition: item for item in evidence}
+    mismatch = _shared_control_mismatches(runs)
+    if any((run.manifest.model_profile, run.model_fingerprint) !=
+           (runs[0].manifest.model_profile, runs[0].model_fingerprint) for run in runs[1:]):
+        mismatch.add("model_configuration_mismatch")
+    if conditions.keys() != _KNOWLEDGE_CONDITIONS:
+        mismatch.add("condition_coverage_mismatch")
+    elif conditions["seed_only"].seed_collection != conditions["seed_plus_experience"].seed_collection:
+        mismatch.add("seed_collection_mismatch")
+    assert mismatch <= _KNOWLEDGE_MISMATCHES
+    return {"schema_version": KNOWLEDGE_SEED_SCHEMA_VERSION,
+        "status": "insufficient_metadata" if missing else "incompatible" if mismatch else "metadata_compatible",
+        "reasons": sorted(missing or mismatch), "run_count": len(runs)}
+
+
 __all__ = ["COMPARISON_SCHEMA_VERSION", "ModelComparisonEvidence",
-    "ModelComparisonDecision", "evaluate_model_scaling_comparison"]
+    "ModelComparisonDecision", "evaluate_model_scaling_comparison",
+    "KNOWLEDGE_SEED_SCHEMA_VERSION", "KnowledgeSeedEvidence", "evaluate_knowledge_seed_comparison"]

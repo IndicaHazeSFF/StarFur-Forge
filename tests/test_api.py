@@ -315,6 +315,7 @@ class APITests(unittest.TestCase):
         self.assertNotIn('id="endpoint"', page)
         self.assertIn("new URL('/v1/starfur/resident-snapshot', window.location.origin)", page)
         self.assertIn("mode: 'same-origin', redirect: 'error'", page)
+        self.assertIn("neutral_presentation", page)
         self.assertIn("cache: 'no-store'", page)
         self.assertIn("conversation.addEventListener('input', edit)", page)
         self.assertIn(CONVERSATION_HEADER, page)

@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.modules.setdefault("ollama", types.ModuleType("ollama"))
 
 from pipeline.assistant import AssistantConfig, AssistantSession
+from pipeline.application import AssistantApplication, ConversationNotFoundError
 from pipeline.persona_registry import PersonaRegistry, load_persona_package
 
 
@@ -84,6 +85,55 @@ class ResidentActionCommandTests(unittest.TestCase):
         self.assertIn("Mixed or multiline Core control input",
                       session.respond("resident routine preview 1\nOrdinary chat."))
         self.assertEqual(calls, [])
+
+
+    def test_ambient_presence_does_not_cross_conversations_or_persona_round_trips(self):
+        default, calls = self._session()
+        app = AssistantApplication(default, session_factory=lambda: self._session()[0])
+        with app._locked_session_for("second"):
+            pass
+        scope = app.resident_snapshot()["ambient_presence"]["selection"]
+        other = app.resident_snapshot(conversation_id="second")["ambient_presence"]
+        self.assertNotEqual(scope, other["selection"])
+        app.set_ambient_presence(selection=scope, enabled=True)
+        self.assertTrue(app.resident_snapshot()["ambient_presence"]["enabled"])
+        self.assertFalse(app.resident_snapshot(conversation_id="second")["ambient_presence"]["enabled"])
+        with self.assertRaises(ValueError):
+            app.set_ambient_presence(conversation_id="second", selection=scope, enabled=True)
+        self.assertIn("nova", app.respond("persona use nova"))
+        self.assertFalse(app.resident_snapshot()["ambient_presence"]["enabled"])
+        self.assertIn("murr", app.respond("persona use murr"))
+        current = app.resident_snapshot()["ambient_presence"]
+        self.assertFalse(current["enabled"])
+        self.assertNotEqual(current["selection"], scope)
+        with self.assertRaises(ValueError):
+            app.set_ambient_presence(selection=scope, enabled=True)
+        self.assertEqual(calls, [])
+
+    def test_ambient_presence_does_not_survive_eviction_or_application_restart(self):
+        default, _ = self._session()
+        app = AssistantApplication(default, session_factory=lambda: self._session()[0], max_conversations=1)
+        with app._locked_session_for("old"):
+            pass
+        scope = app.resident_snapshot(conversation_id="old")["ambient_presence"]["selection"]
+        app.set_ambient_presence(conversation_id="old", selection=scope, enabled=True)
+        with app._locked_session_for("replacement"):
+            pass
+        with self.assertRaises(ConversationNotFoundError):
+            app.set_ambient_presence(conversation_id="old", selection=scope, enabled=True)
+        with app._locked_session_for("old"):
+            pass
+        recreated = app.resident_snapshot(conversation_id="old")["ambient_presence"]
+        self.assertFalse(recreated["enabled"])
+        self.assertNotEqual(recreated["selection"], scope)
+        app.set_ambient_presence(conversation_id="old", selection=recreated["selection"], enabled=True)
+        fresh, _ = self._session()
+        restarted = AssistantApplication(fresh, session_factory=lambda: self._session()[0])
+        with restarted._locked_session_for("old"):
+            pass
+        new = restarted.resident_snapshot(conversation_id="old")["ambient_presence"]
+        self.assertFalse(new["enabled"])
+        self.assertNotEqual(new["selection"], recreated["selection"])
 
 
 if __name__ == "__main__":
