@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**Checkpoint:** Compact pilot report binding passed 38 offline tests. Prior v2 produced two grounded transfer choices; immediate unload gate failed and a read-only follow-up verified zero loaded. No rerun. C8l stays parked.
+**Checkpoint:** v3 exact packet plan passed 42 offline WSL tests. No new model run; prior v2 unload caveat remains recorded. C8l stays parked.
 
-**Next:** 10/10 backup checkpoint needs commit/push approval. Then vary evidence ordering and add new held-out pairs offline. Do not rerun v2 to replace prior evidence; app pose wiring awaits reviewed art.
+**Next:** local commit decision at the v3 checkpoint. GitHub push remains held. Later: define the full v3 local trial transport and request budget; apartment pose wiring awaits reviewed art.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -13,20 +13,20 @@
 - **Manual Ambient Presence toggle PASS (Roger).** Prior apartment switch and disposable annotation workflow passed; Fortnite recheck pending separately. See [operator notes](user.smokes.md).
 - **Manual Murr art preview PASS (Roger).** Actual hair swapping remains pending until a registered clean head and overlays exist.
 - **Manual apartment refresh-pause PASS (Roger).** Independent of forthcoming layered art.
-- **Run limits:** check five-hour quota between slices and reserve 25%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. No GitHub push authorized by this run.
+- **Run limits:** check five-hour quota between slices and reserve 15%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. GitHub push is explicitly held.
 
 ## Verification and backup — never clear on recap rotation
 
-- Verified GitHub main and WSL HEAD: `3b18eac06e5967d9d8e84715f63411f344393c0e`. Current counter: 10/10, backup due. The v2 live gate is not counted. See the exact allowlist.
+- Last verified GitHub main: `3b18eac06e5967d9d8e84715f63411f344393c0e`. Local checkpoint: `4e7148da16fc5ca4acef43ab059773c26811dfe1` (14 paths). Required-run counter 13, not reset: GitHub push held. See exact allowlist.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Knowledge-seed compact report binding** — 38 WSL PASS offline.
-2. **Knowledge-seed supporting-reference rubric** — 37 WSL PASS offline; no historical rescore.
-3. **Counterbalanced v2 runner** — 36 WSL offline PASS; six live replies valid, initial unload gate failed, later zero loaded.
-4. **Counterbalanced knowledge-seed fixture** — 16 WSL PASS; v1 unchanged.
-5. **Knowledge-seed one-shot pilot** — 6 valid/correct; model unloaded; no repeat.
+1. **Knowledge-seed v3 exact packet plan** — 42 WSL PASS offline.
+2. **Knowledge-seed v3 matched-pair scoring** — 41 WSL PASS offline.
+3. **Knowledge-seed v3 evidence-order fixture** — 24 WSL PASS offline; v1/v2 frozen.
+4. **Knowledge-seed compact report binding** — 38 WSL PASS offline.
+5. **Knowledge-seed supporting-reference rubric** — 37 WSL PASS offline; no historical rescore.
 
 The four follow-ups passed the shared 74-test WSL gate.
 

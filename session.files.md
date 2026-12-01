@@ -2,7 +2,50 @@
 
 ## Pending files
 
-None. Compact report binding copied and verified.
+None. Knowledge-seed v3 exact packet plan copied and verified.
+
+Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_knowledge_seed_pilot tests.test_benchmark_comparison` — 42 offline WSL PASS, counter 13. AGENTS boundary clarified; no live model, smoke, commit or push. Pre-copy and verified SHA-256 (manifest is queued form):
+
+```text
+pipeline/knowledge_seed_trial.py 67e06242b0447a27c019fc329a34343718c90a67a172c092708042c1a0f15d0e b6c04d822ad1dae3180e7eb9ce0add1dab634f702c4fffd41313116647e778b7
+tests/test_knowledge_seed_counterbalance.py 921e0edc37b7833652dd432cdfdd12d4310592c6e970db262494f03c7e93b110 cf198838856158f1884bbe6def74cc1a37c187494f0fdb2d09aa99efc83a3b05
+session.files.md f6e01d2cf15f61411f7ce4456839024623d167f51dead74bff512bbc63291ffe 4112eec58f7bf6f8aed3c94c68f6b79962ebb9aa3b4208b3a52e15734c75b59e
+ROADMAP.md 8b0f92c2ebd63c887e260c38a1e2e8247c70624590a6cc963b1d9275ad7d1cdb 4b5d103fe7cddf238cce7970a3b27d05dc1241f2e9ad587b46f92b4f0d405e8d
+CHANGELOG.md f7b444da6db2d8963c61ddbd5f63598dc977d972d52b041b1867fe3e26a8c951 95e0f8ed9787607cbc014bd28df03217bede7fb62fb36ce94a33afa25bc32d84
+next.steps.md a57e4ad08d0401c971a69fdeb593eca43a30928a4766cfa9e4040b15df1ae7d5 3e47fb01c1a7e6c5ea8340d0e3df9236ad96a5621a64207e78cfd16be070117a
+AGENTS.md 9b1bcdf73c3daae02312eadf8e10ee1e2211e9b8a4c4c65f9b3d0a118a4a5ff2 ef0b7fb6ab40663a6387cd1770f26bbb8f36d5f5304c4ae4deaf004efd1780ed
+```
+
+Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_knowledge_seed_pilot tests.test_benchmark_comparison` — 41 WSL PASS, counter 12. No live model, human smoke, commit or push. AGENTS unchanged: same pure scoring ownership. Pre-copy and verified SHA-256 (manifest is queued form):
+
+```text
+pipeline/knowledge_seed_eval.py b5589678e618fab8077fa8aa02ebd72309fd8445f88605c80646e5805aaba8f0 085b8fa29b64f4bf674201cc2b0ef20068e5297c06b711cac6623ae9080eb04e
+tests/test_knowledge_seed_counterbalance.py 9f25ddcc997f6a0481b9af9965e3d48525c4cf2f69d24ad4ea5959b8dde8c098 921e0edc37b7833652dd432cdfdd12d4310592c6e970db262494f03c7e93b110
+session.files.md 48fc08667cf035cba0d3e8dc01d8714e10aacb1f83ba92a6e378fbe9a5e5c8b2 7f15dfe6cc6e7bfabae3fc1e11dd51f10edcc8db7bb9caea7dfda25c59da52e9
+ROADMAP.md 59fcf40d688ff9e0a5c8efe09d9e3008a462b82f22390dd1434f1821b33ca528 8b0f92c2ebd63c887e260c38a1e2e8247c70624590a6cc963b1d9275ad7d1cdb
+CHANGELOG.md a8eed40869bb732f6d891e5c7f7deb188a8b63a7a336c89913403d764aee9325 f7b444da6db2d8963c61ddbd5f63598dc977d972d52b041b1867fe3e26a8c951
+next.steps.md 474716cb53f5f03e883de5453b4db4869343f4a1f41b15b0b45ebb7a58245af9 a57e4ad08d0401c971a69fdeb593eca43a30928a4766cfa9e4040b15df1ae7d5
+```
+
+Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_knowledge_seed_pilot` — 24 WSL PASS, counter 11. The documentation copy returned an error without a diagnostic; read-only recovery checked all seven files against the recorded hashes in both checkouts and found no drift. No data file was recopied, no test rerun, no new commit or push. Only this manifest was queued for final sync. Pre-copy and verified SHA-256 (manifest is queued form):
+
+```text
+tests/fixtures/knowledge_seed_v3.json absent 3885f5354aed040e0ecc305d5246461ac6f6630a973c0ec53ece0e83aec21059
+tests/test_knowledge_seed_counterbalance.py 4e458ed9662fe8c65df20f310ef26c926d4ce7934fe483001b07609845ef4250 9f25ddcc997f6a0481b9af9965e3d48525c4cf2f69d24ad4ea5959b8dde8c098
+session.files.md 3bdc53318dab213ab0ddc60c2d97f98b878c4136587a3a5e71d8abe80059831a 094ed3cb50fe2ba3471cb7a73c09732f24ea985fcf67f8d99bab865fe3898689
+ROADMAP.md e6b911ad1216f46e2d6fe5066e2ad2edaee5fadd05b3849633307d602495bebc 59fcf40d688ff9e0a5c8efe09d9e3008a462b82f22390dd1434f1821b33ca528
+CHANGELOG.md 0989247a80df6289787d5f6e012b766df16bffbbbe59a1f9ea776eab27da86a4 a8eed40869bb732f6d891e5c7f7deb188a8b63a7a336c89913403d764aee9325
+next.steps.md 12678ab2de2eb15570505a5f70eb78ac7cb4fba9976e0b396cbab68579246c0c 474716cb53f5f03e883de5453b4db4869343f4a1f41b15b0b45ebb7a58245af9
+development.unbacked.md a56c596e82263cb4634820b4989ae69a0dc9a0ce798e396e69b4b3b2bc6d61d8 d2d5762a02c52d0bb9bab838aee5c7e54970b28d542f2bc748ef25a4a398c442
+```
+
+Verified local-only WSL commit `4e7148da16fc5ca4acef43ab059773c26811dfe1` (14 paths); GitHub push explicitly held, counter 10/10 retained. Post-commit bookkeeping hashes (manifest is queued form):
+
+```text
+next.steps.md a4a9b7ba36bd5a0096035eb551dd259c9dfece75399aa113e22ed2e1a733065f 12678ab2de2eb15570505a5f70eb78ac7cb4fba9976e0b396cbab68579246c0c
+development.unbacked.md d67ccd9754b947c1dbfc2af59fe893dc552e3ae23bab945fc46151efbddaf519 a56c596e82263cb4634820b4989ae69a0dc9a0ce798e396e69b4b3b2bc6d61d8
+session.files.md 309cd874d9a6209dfc5a3a924ef71590f0cf8cb694a7e7e088262c8cb015a262 ed18753a6db76b91678cfadbb52d14ee31c413ba4d29f4abb5460d7218eede60
+```
 
 Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_pilot tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_benchmark_comparison` — 38 WSL PASS, counter 10/10. No live rerun, commit or push. AGENTS and operator checks unchanged. Pre-copy and verified SHA-256 (manifest is queued form):
 

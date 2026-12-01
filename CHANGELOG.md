@@ -1,3 +1,15 @@
+## 2026-12-01 - Bind v3 answers to exact evidence-order packets
+
+- The offline experience plan binds eight cells to exact requests and a separate key commitment. Cross-world, cross-order and duplicate replies are refused; invalid or absent responses remain visible in counts. 42 WSL tests passed. No live run.
+
+## 2026-12-01 - Score order-robust transfer across mirrored worlds
+
+- A v3 pair earns full transfer credit only when both worlds pass with both evidence orders. Invalid or unobserved responses stay in the denominator. 41 offline WSL tests passed; no model run.
+
+## 2026-11-30 - Add fresh held-out pairs and reverse evidence order
+
+- The separate v3 fiction fixture tests two new UI situations with opposing histories and both current-first and current-last order. 24 WSL tests passed offline; v1/v2 remain unchanged.
+
 ## 2026-11-30 - Bind compact knowledge-seed pilot results
 
 - Reports now identify the exact fixture, ordered request set, answer key, model, settings and rubric by bounded metadata and digests. No raw data added. 38 offline WSL tests passed; no new live run.

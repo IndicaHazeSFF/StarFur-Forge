@@ -4,6 +4,8 @@
 
 The previous 25-path cycle is backed up at `3b18eac06e5967d9d8e84715f63411f344393c0e`. Active-cycle exact paths:
 
+Local-only checkpoint `4e7148da16fc5ca4acef43ab059773c26811dfe1` contains the original 14-path set below. Roger explicitly held the push while continuing offline work. Do not reset the allowlist or counter.
+
 - next.steps.md
 - development.unbacked.md
 - session.files.md
@@ -14,6 +16,7 @@ The previous 25-path cycle is backed up at `3b18eac06e5967d9d8e84715f63411f34439
 - tests/test_knowledge_seed_pilot.py
 - tests/fixtures/knowledge_seed_v2.json
 - tests/test_knowledge_seed_counterbalance.py
+- tests/fixtures/knowledge_seed_v3.json
 - tests/fixtures/knowledge_seed_v1.json
 - tests/test_knowledge_seed_fixture.py
 - AGENTS.md

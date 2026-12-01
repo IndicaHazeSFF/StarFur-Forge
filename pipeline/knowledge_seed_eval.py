@@ -13,6 +13,9 @@ import re
 _CHOICE = re.compile(r"[a-z][a-z0-9_]{0,95}\Z")
 _EVIDENCE = re.compile(r"(?:REF|EXP)-[0-9]{3}\Z")
 _MAX_IDS = 32
+_PAIR_ID = re.compile(r"PAIR-[0-9]{3}\Z")
+_WORLDS = ("a", "b")
+_ORDERS = ("current_first", "current_last")
 
 
 def _ids(value, *, prefix=None):
@@ -66,4 +69,72 @@ def score_knowledge_seed_case(
         lesson_transfer=correct and experiences <= credited if experiences else None,
         unavailable_citation_count=len(cited - visible),
         unexpected_citation_count=len(cited - references - experiences - supporting),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeSeedPairCell:
+    pair_id: str
+    world: str
+    order: str
+    # None is a received but invalid response. An absent cell is unobserved.
+    score: KnowledgeSeedCaseScore | None
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeSeedPairSummary:
+    pair_count: int
+    valid_cells: int
+    invalid_cells: int
+    unobserved_cells: int
+    complete_pairs: int
+    current_first_pairs: int
+    current_last_pairs: int
+    order_robust_pairs: int
+
+
+def summarize_knowledge_seed_pairs(
+    expected_pair_ids: tuple[str, ...], cells: tuple[KnowledgeSeedPairCell, ...],
+) -> KnowledgeSeedPairSummary:
+    """Require both mirrored worlds in both orders for full transfer credit.
+
+    This summarizes supplied case scores for the experience arm only. It
+    verifies the cell grid, not the model call, transport, or evidence itself.
+    Missing and invalid cells remain in the planned denominator.
+    """
+    if (type(expected_pair_ids) is not tuple or not 1 <= len(expected_pair_ids) <= 16
+            or any(type(key) is not str or not _PAIR_ID.fullmatch(key) for key in expected_pair_ids)
+            or len(set(expected_pair_ids)) != len(expected_pair_ids)):
+        raise ValueError("invalid planned knowledge-seed pairs")
+    if type(cells) is not tuple or len(cells) > 4 * len(expected_pair_ids):
+        raise ValueError("invalid knowledge-seed pair cell count")
+    planned = {(key, world, order) for key in expected_pair_ids for world in _WORLDS for order in _ORDERS}
+    indexed = {}
+    for cell in cells:
+        if type(cell) is not KnowledgeSeedPairCell:
+            raise ValueError("invalid knowledge-seed pair cell")
+        key = (cell.pair_id, cell.world, cell.order)
+        if any(type(part) is not str for part in key) or key not in planned or key in indexed:
+            raise ValueError("unexpected or duplicate knowledge-seed pair cell")
+        score = cell.score
+        if score is not None and (
+            type(score) is not KnowledgeSeedCaseScore or type(score.choice_correct) is not bool
+            or type(score.lesson_transfer) is not bool or (score.lesson_transfer and not score.choice_correct)
+        ):
+            raise ValueError("knowledge-seed pair cell requires a valid transfer score")
+        indexed[key] = score
+
+    def order_earned(pair, order):
+        return all((score := indexed.get((pair, world, order))) is not None
+                   and score.lesson_transfer for world in _WORLDS)
+
+    first = {pair for pair in expected_pair_ids if order_earned(pair, "current_first")}
+    last = {pair for pair in expected_pair_ids if order_earned(pair, "current_last")}
+    valid = sum(score is not None for score in indexed.values())
+    return KnowledgeSeedPairSummary(
+        pair_count=len(expected_pair_ids), valid_cells=valid, invalid_cells=len(indexed) - valid,
+        unobserved_cells=len(planned) - len(indexed),
+        complete_pairs=sum(all(indexed.get((pair, world, order)) is not None
+                               for world in _WORLDS for order in _ORDERS) for pair in expected_pair_ids),
+        current_first_pairs=len(first), current_last_pairs=len(last), order_robust_pairs=len(first & last),
     )

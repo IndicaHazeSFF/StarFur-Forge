@@ -126,6 +126,12 @@ When benchmarking, freeze the approved seed collection and use the same model an
 
 Later add ablation runs that disable individual cognition components and compare full StarFur against those configurations and a raw-model baseline. Benchmark outputs should support local regression checks, technical validation, grant applications, and a public engineering portfolio without retaining unrestricted private conversations by default.
 
+**Knowledge-seed v3 evidence-order fixture COMPLETED (2026-11-30; 24 WSL tests passed).** Two fictional tasks use identical controls across mirrored worlds. Experience packets reverse newest-first and newest-last order. Prior fixture bytes remain unchanged.
+
+**Knowledge-seed v3 matched-pair scoring COMPLETED (2026-12-01; 41 WSL tests passed).** Full transfer requires both mirrored worlds pass in both evidence orders. Incomplete and invalid cells stay in the planned denominator; per-order counts are shown separately. The scorer consumes supplied case scores only.
+
+**Knowledge-seed v3 exact packet plan COMPLETED (2026-12-01; 42 WSL tests passed).** Eight experience cells are bound to the planned pair/world/order and exact submitted-packet digest. The outer digest also binds the expected choices; scoring receives no transport authority. Cross-cell, wrong-plan and duplicate bindings are refused. No live runner integration, control-arm results or transport attestation. Next: checkpoint, then decide the full v3 transport and request budget.
+
 **Knowledge-seed supporting citation rubric COMPLETED (2026-11-30; 37 WSL tests passed).** A general guide may be an allowed supporting reference but cannot replace the required prior outcome. Unseen citations remain unavailable and stale evidence remains unexpected. Prior v2 counts are left intact; no live rerun.
 
 **Knowledge-seed report binding COMPLETED (2026-11-30; 38 WSL tests passed).** New compact reports include fixture, ordered request and answer-key digests, plus exact model, request settings and rubric version. Order or scoring-key changes cannot look like identical runs. These are commitments, not independent inference attestation. Next after the backup checkpoint: revise the test design to vary evidence order and add new paired cases before any further run.

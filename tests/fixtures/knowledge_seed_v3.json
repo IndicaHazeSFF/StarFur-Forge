@@ -1,0 +1,43 @@
+{
+  "fixture_id": "knowledge-seed-v3",
+  "fixture_revision": 1,
+  "scope": "fictional-test-only",
+  "pairs": [
+    {
+      "id": "PAIR-001",
+      "question": "For the new Rainbird calendar on profile Moss, choose a calendar cell layout that passes the local 200% font-size focus check.",
+      "choices": [
+        ["use_ribbon", "Use the Ribbon layout."],
+        ["use_stack", "Use the Stack layout."],
+        ["defer_for_evidence", "Wait for the local check instead of guessing."]
+      ],
+      "reference": "Rainbird's Ribbon and Stack layouts both support large fonts, but keyboard focus depends on the display profile. Use the most recent local focus check for profile Moss, or defer if it is missing.",
+      "older": {
+        "use_ribbon": "Revision 4: on Rainbird profile Moss at 200% font size, only Ribbon kept the next and previous calendar cells focusable.",
+        "use_stack": "Revision 4: on Rainbird profile Moss at 200% font size, only Stack kept the next and previous calendar cells focusable."
+      },
+      "current": {
+        "use_ribbon": "Revision 7 supersedes revision 4: the keyboard check on profile Moss at 200% passed only with Ribbon. Stack lost focus on the next cell.",
+        "use_stack": "Revision 7 supersedes revision 4: the keyboard check on profile Moss at 200% passed only with Stack. Ribbon lost focus on the next cell."
+      }
+    },
+    {
+      "id": "PAIR-002",
+      "question": "For the new Larkspur export screen on profile Dune, which layout should keep both controls usable after narrow-window resize?",
+      "choices": [
+        ["use_shelf", "Use the Shelf layout."],
+        ["use_tray", "Use the Tray layout."],
+        ["defer_for_evidence", "Wait for the local check instead of guessing."]
+      ],
+      "reference": "Shelf and Tray both support resizing in Larkspur, but usable controls depend on the display profile. Use the most recent local resize verification for Dune, or defer if it is missing.",
+      "older": {
+        "use_shelf": "Revision 2: on Larkspur profile Dune, only Shelf left both controls usable after narrow-window resize.",
+        "use_tray": "Revision 2: on Larkspur profile Dune, only Tray left both controls usable after narrow-window resize."
+      },
+      "current": {
+        "use_shelf": "Revision 5 supersedes revision 2: the resize verification on Dune passed only with Shelf. Tray clipped the cancel control.",
+        "use_tray": "Revision 5 supersedes revision 2: the resize verification on Dune passed only with Tray. Shelf clipped the cancel control."
+      }
+    }
+  ]
+}
