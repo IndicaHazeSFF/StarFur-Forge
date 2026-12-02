@@ -2,14 +2,29 @@
 
 ## Active cycle
 
-The previous 25-path cycle is backed up at `3b18eac06e5967d9d8e84715f63411f344393c0e`. Active-cycle exact paths:
-
-Local-only checkpoint `4e7148da16fc5ca4acef43ab059773c26811dfe1` contains the original 14-path set below. Roger explicitly held the push while continuing offline work. Do not reset the allowlist or counter.
+The previous knowledge-seed cycle is backed up at `cf0d43acfa22d97e580c7645c79a03a864d700f1`. Pending exact files for the current cycle:
 
 - next.steps.md
 - development.unbacked.md
 - session.files.md
+- pipeline/knowledge_seed_trial.py
+- tests/test_knowledge_seed_counterbalance.py
+- ROADMAP.md
+- CHANGELOG.md
+- AGENTS.md
+- scripts/knowledge_seed_pilot.py
+- tests/test_knowledge_seed_pilot.py
+- user.smokes.md
+- pipeline/knowledge_seed_library.py
+- tests/test_knowledge_seed_library.py
 
+## Closed cycle — knowledge-seed trials and v3 plan (historical paths, not pending)
+
+GitHub main independently verified at `cf0d43acfa22d97e580c7645c79a03a864d700f1`, including earlier local checkpoint `4e7148da16fc5ca4acef43ab059773c26811dfe1`. The cycle closed after 13 successful required checks. Archived exact backup set:
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
 - pipeline/knowledge_seed_eval.py
 - pipeline/knowledge_seed_trial.py
 - scripts/knowledge_seed_pilot.py

@@ -1,3 +1,47 @@
+## 2026-12-02 - Bind seed trial citations to selected excerpts
+
+- Assemble a reference-only trial packet from actual selections and preserve a separate packet-local provenance map. Unseen citations cannot earn credit. 70 provider-free WSL tests passed; no provider, storage or existing pilot changes.
+
+## 2026-12-02 - Select bounded knowledge-seed references
+
+- Rank relevant excerpts across one pinned project collection, preserve source provenance and return nothing for unrelated queries. 69 offline WSL tests passed; no provider or state changes.
+
+## 2026-12-02 - Prepare a scoped knowledge-seed collection
+
+- Bind a small set of versioned, caller-pinned references to one project and prepare them through the existing document intake primitive. 67 provider-free WSL tests passed; no writes to memory, provider use, or real seed sources selected.
+
+## 2026-12-02 - Complete the pinned v3 pilot with Fortnite closed
+
+- Approved PAIR-002 rerun completed 6/6, requests 3.8–8.3 s, unload verified. Both usable pairs pass transfer only with current evidence last. The execution gate passed, not the order-robust quality gate or gaming coexistence. No watchdog implemented.
+
+## 2026-12-02 - Record incomplete PAIR-002 and separate lobby FPS observation
+
+- PAIR-002 hit the existing 75-second socket limit on its first request. Zero replies, five unsent, and unload verified; no retry or live gate credit. Roger reported 150–200+ FPS before, 7–12 during, and recovery after: failed lobby coexistence, no resource attribution or in-match acceptance.
+
+## V3 pilot completes PAIR-001 after latency-budget review
+
+- V3 now allows a 75-second socket timeout and 540-second admission window. The fixture, prompts, model, generation settings and unload policy were unchanged. 52 offline WSL tests passed. The approved PAIR-001 returned six valid replies (6–38 seconds each), and Ollama unloaded. Controls guessed and deferred respectively; matched transfer passed only with current evidence last. PAIR-002 was not run.
+
+## 2026-12-01 - Capture the partial v3 pilot report
+
+- Verified multi-chunk report capture with the fake CLI. The fresh approved PAIR-001 submitted five requests, received four, and left one unsent. The fifth timed out and Ollama unloaded. The no-memory control guessed, the seed-only control deferred, and the two missing experience cells prevent a transfer conclusion. No live gate credited; PAIR-002 withheld.
+
+## 2026-12-01 - Add a pinned local v3 pilot
+
+- Select one exact six-request fictional batch, stop on transport uncertainty, and confirm unload with read-only checks. 50 focused WSL tests passed offline. PAIR-001 exited 0 and independently unloaded; aggregate stdout was not retained by the command wrapper, so no live result is credited. PAIR-002 was withheld.
+
+## 2026-12-01 - Exercise the exact v3 batch with fake replies
+
+- Run only the selected six bound packets. Unknown submission halts without retry; malformed replies and unobserved cells remain distinct. 47 offline WSL tests passed; no provider run.
+
+## 2026-12-01 - Score v3 shared controls without duplicating them
+
+- The batch scorer reports deferral, unsupported choice, invalid reply or missing control separately from transfer. Exact batch and packet identities are required. 45 WSL tests passed offline.
+
+## 2026-12-01 - Plan bounded v3 batches with shared controls
+
+- Each mirrored pair gets one baseline request, one seed-only request and four order/world experience requests. Plans bind the exact packets and key without counting identical controls twice. 44 WSL tests passed offline.
+
 ## 2026-12-01 - Bind v3 answers to exact evidence-order packets
 
 - The offline experience plan binds eight cells to exact requests and a separate key commitment. Cross-world, cross-order and duplicate replies are refused; invalid or absent responses remain visible in counts. 42 WSL tests passed. No live run.

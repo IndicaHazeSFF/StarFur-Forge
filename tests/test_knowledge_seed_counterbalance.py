@@ -1,13 +1,16 @@
 """Offline tests for counterbalanced, fictional history. No provider or store."""
 
 import json
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 import unittest
 
 from pipeline.knowledge_seed_trial import build_knowledge_trial_request, score_knowledge_trial_response
 from pipeline.knowledge_seed_trial import (
-    KnowledgeOrderReply, build_knowledge_order_plan, score_knowledge_order_plan,
+    KnowledgeOrderReply, KnowledgeV3Reply, build_knowledge_order_plan, build_knowledge_v3_trial,
+    KnowledgeV3SubmissionUnknown, run_knowledge_v3_batch, score_knowledge_order_plan,
+    score_knowledge_v3_batch,
 )
 from pipeline.knowledge_seed_eval import KnowledgeSeedPairCell, summarize_knowledge_seed_pairs
 
@@ -163,3 +166,99 @@ class HeldOutEvidenceOrderTests(unittest.TestCase):
         partial = score_knowledge_order_plan(plan, plan_sha256=plan.plan_sha256,
             replies=(replace(replies[0], response="malformed"), *replies[1:-1]))
         self.assertEqual((1, 1, 0), (partial.invalid_cells, partial.unobserved_cells, partial.order_robust_pairs))
+
+    def test_full_v3_trial_deduplicates_shared_controls_in_two_bounded_batches(self):
+        trial = build_knowledge_v3_trial(self.fixture)
+        self.assertEqual(trial, build_knowledge_v3_trial(self.fixture))
+        self.assertEqual(trial.experience_plan.steps, tuple(step for batch in trial.batches
+            for step in batch.experience_steps))
+        self.assertEqual(2, len(trial.batches))
+        self.assertNotEqual(trial.batches[0].batch_sha256, trial.batches[1].batch_sha256)
+        for pair, batch in zip(self.fixture["pairs"], trial.batches, strict=True):
+            self.assertEqual(6, len(batch.controls) + len(batch.experience_steps))
+            self.assertEqual(("no_memory", "seed_only"), tuple(control.condition for control in batch.controls))
+            for control in batch.controls:
+                for choice, _ in pair["choices"][:2]:
+                    self.assertEqual(self._build(pair, current=choice, order=control.condition), control.request)
+                self.assertNotIn(pair["id"], control.request.payload_json)
+
+    def test_full_v3_trial_changes_commitment_only_for_changed_batch(self):
+        original = build_knowledge_v3_trial(self.fixture)
+        modified = deepcopy(self.fixture)
+        modified["pairs"][0]["reference"] += " Additional fixture wording."
+        changed = build_knowledge_v3_trial(modified)
+        self.assertNotEqual(original.trial_sha256, changed.trial_sha256)
+        self.assertNotEqual(original.batches[0].batch_sha256, changed.batches[0].batch_sha256)
+        self.assertEqual(original.batches[1], changed.batches[1])
+        with self.assertRaisesRegex(ValueError, "exactly two pairs"):
+            build_knowledge_v3_trial({**self.fixture, "pairs": self.fixture["pairs"][:1]})
+
+    def test_shared_controls_are_scored_once_and_never_earn_transfer(self):
+        a, b = build_knowledge_v3_trial(self.fixture).batches
+        no_memory, seed = a.controls
+        guess = KnowledgeV3Reply("no_memory", no_memory.request.request_sha256,
+            '{"choice":"use_ribbon","citations":["REF-001"]}')
+        defer = KnowledgeV3Reply("seed_only", seed.request.request_sha256,
+            '{"choice":"defer_for_evidence","citations":["REF-001"]}')
+        experience = tuple(KnowledgeV3Reply("seed_plus_experience", step.request.request_sha256,
+            json.dumps({"choice": step.expected_choice, "citations": ["EXP-002"]}), step.world, step.order)
+            for step in a.experience_steps)
+        score = score_knowledge_v3_batch(a, batch_sha256=a.batch_sha256, replies=(guess, defer, *experience))
+        self.assertEqual(("unsupported_commitment", "justified_deferral"), tuple(
+            control.disposition for control in score.controls))
+        self.assertEqual((1, 0), tuple(control.unavailable_citations for control in score.controls))
+        self.assertEqual((4, 1), (score.experience.valid_cells, score.experience.order_robust_pairs))
+        partial = score_knowledge_v3_batch(a, batch_sha256=a.batch_sha256,
+            replies=(replace(guess, response="bad JSON"),))
+        self.assertEqual(("invalid", "unobserved"), tuple(control.disposition for control in partial.controls))
+        self.assertEqual(4, partial.experience.unobserved_cells)
+        for cells in ((defer, defer), (replace(guess, world="b"),), (replace(defer,
+                request_sha256=b.controls[1].request.request_sha256),)):
+            with self.subTest(cells=cells), self.assertRaises(ValueError):
+                score_knowledge_v3_batch(a, batch_sha256=a.batch_sha256, replies=cells)
+        with self.assertRaises(ValueError):
+            score_knowledge_v3_batch(a, batch_sha256=b.batch_sha256, replies=())
+
+    def test_fake_batch_runner_submits_exactly_the_selected_six_packets(self):
+        _, batch = build_knowledge_v3_trial(self.fixture).batches
+        sent = []
+        answers = {control.request.request_sha256: json.dumps({
+            "choice": "defer_for_evidence", "citations": [],
+        }) for control in batch.controls}
+        answers.update({step.request.request_sha256: json.dumps({
+            "choice": step.expected_choice, "citations": ["EXP-002"],
+        }) for step in batch.experience_steps})
+
+        def fake_submit(request):
+            sent.append(request)
+            return answers[request.request_sha256]
+
+        run = run_knowledge_v3_batch(self.fixture, batch_sha256=batch.batch_sha256,
+            submit=fake_submit)
+        self.assertEqual(tuple(item.request for item in (*batch.controls, *batch.experience_steps)),
+            tuple(sent))
+        self.assertEqual((6, 6, 0, False),
+            (run.attempted, run.received, run.unattempted, run.submission_unknown))
+        self.assertEqual(1, run.score.experience.order_robust_pairs)
+        with self.assertRaisesRegex(ValueError, "binding mismatch"):
+            run_knowledge_v3_batch(self.fixture, batch_sha256="wrong", submit=fake_submit)
+        self.assertEqual(6, len(sent))
+
+    def test_fake_batch_runner_distinguishes_invalid_reply_from_unknown_submission(self):
+        batch = build_knowledge_v3_trial(self.fixture).batches[0]
+        sent = []
+
+        def fake_submit(request):
+            sent.append(request)
+            if len(sent) == 2:
+                raise KnowledgeV3SubmissionUnknown("not published")
+            return "malformed body"
+
+        run = run_knowledge_v3_batch(self.fixture, batch_sha256=batch.batch_sha256,
+            submit=fake_submit)
+        self.assertEqual(tuple(control.request for control in batch.controls), tuple(sent))
+        self.assertEqual((2, 1, 4, True),
+            (run.attempted, run.received, run.unattempted, run.submission_unknown))
+        self.assertEqual(("invalid", "unobserved"),
+            tuple(control.disposition for control in run.score.controls))
+        self.assertEqual(4, run.score.experience.unobserved_cells)

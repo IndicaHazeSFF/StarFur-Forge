@@ -1,5 +1,8 @@
 # Temporary operator smoke handoff
 
+**FAIL (2026-12-02, Roger-confirmed): v3 PAIR-002 during Fortnite lobby.**
+Roger reported 150–200+ FPS before, 7–12 during, and recovery after. The first request timed out at 75.076 s; no other request was sent and unload verified. This is lobby-only coexistence evidence, not in-match acceptance, a controlled latency comparison, or resource attribution. Review foreground protection offline; no repeat on this approval.
+
 **PASS (2026-11-30, Roger-confirmed): apartment timed cue while refresh is paused.**
 Roger connected with the API key and turned Ambient Presence On. Unchecking refresh restored idle without turning presence off; rechecking refresh showed a non-idle cue while presence remained On. No separate layered-art or screen-reader acceptance claimed.
 Use the updated test server on loopback with the usual disposable key. Connect with refresh checked, turn Ambient Presence on during default idle and wait for Resting or Reading. Uncheck refresh: the timed label should disappear immediately while the toggle remains On. Wait beyond one 2-second refresh interval, then re-check refresh: a fresh snapshot should show the current cue or silence, not replay missed cues. Turn Ambient Presence Off when done. WSL and browser mock passed; this is separate from standalone layered art acceptance.

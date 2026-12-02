@@ -2,7 +2,195 @@
 
 ## Pending files
 
-None. Knowledge-seed v3 exact packet plan copied and verified.
+None. Seed packet citation binding and records copied and verified.
+
+Exact record sync (manifest is queued form):
+
+```text
+ROADMAP.md 669f5ce146619036982c1ca6178c8d106ff4c1f4939a0661f6b487e16a6db9f7 deb2a701776d0112930d33635eb6d4ddac2a83a7b05744b0241d7aa54a70c99d
+CHANGELOG.md 7857b558b54e059ab5db773b09b8f5ccce5e57a3606f713d3ef7bc237413cb59 1992ed51915c58ca486788c7f2a0d7f025352da9173d2a233c224f174977717e
+next.steps.md 1a632303add86c3b3b6b652452b238899a91a77d05c863723511ca98d673d76f 81ed928bf5dda83dcbe580619042303fba1a14156f719b913a756007a7add5f9
+session.files.md f5bdda4d1777b92b4f68a2341f6cfc72387bef367a6dda073a09ab6c68fd76d7 7478856e935ef57013f1d4b82539b41def3b4779e8286326d866bae3ba7f5b61
+```
+
+Seed packet citation binding: required WSL run 10, 70 tests passed. No live model, commit or push. Exact code/test sync:
+
+```text
+pipeline/knowledge_seed_trial.py 2fd9b420f0da9e3709cd2e53ba501cf0e987212a3dd2bc9ce69772b38f7e68aa d83e0ed1487ae31ce3b79d2955ad5746418196d509df9ad99efd016ab005e4e8
+tests/test_knowledge_seed_library.py b19a853cebbbedd437799d1802243342e396a67ac23a556405dadfe05b78dfaa b56bf645bea5f10b9667ecd86d034ddc5bc5a56c82aa823f58e237ec6ae21bb4
+session.files.md f5bdda4d1777b92b4f68a2341f6cfc72387bef367a6dda073a09ab6c68fd76d7 b59e490164b6b71420c81ed7caad6a73aa4a449a5d8d3fff8e3877333d584c2b
+```
+
+Exact record sync (manifest is queued form):
+
+```text
+ROADMAP.md 663ba14ecf29f767af781e92475089d25a974ddaa5754c4bd01e958ac7a8e5c8 669f5ce146619036982c1ca6178c8d106ff4c1f4939a0661f6b487e16a6db9f7
+CHANGELOG.md a94f32f9ca87c0806e818491a8acd01fee5ba7234932fcee9ad6163dcbe960e3 7857b558b54e059ab5db773b09b8f5ccce5e57a3606f713d3ef7bc237413cb59
+next.steps.md 6df2514d698af93e60fefa863cf56c00a5857324690a06bfb70caef726eb74d5 1a632303add86c3b3b6b652452b238899a91a77d05c863723511ca98d673d76f
+session.files.md ac741340064f135ad403c03a8e4b80b9a0f241caffb60db48925548f2fa85ed5 45b9cc5c384908439bc3b8919d39f47bb25960971786252d6f2709e9a48f9069
+```
+
+Seed selection: required WSL run 9, 69 tests passed. No live model, commit or push. Exact code/test sync:
+
+```text
+pipeline/knowledge_seed_library.py a0e6002ac55433c6928869743cec70254a19e7703013f7f3a79617d3cea7e01e d683cb5dbb70e8f541372f36c34dc968e04ced3a7c3317c83fcf9788a6de47f6
+tests/test_knowledge_seed_library.py 7bc0f6a9db2328c0197b940a1b364fb7f5a764669d41e680ba8f4ad2f5805460 b19a853cebbbedd437799d1802243342e396a67ac23a556405dadfe05b78dfaa
+session.files.md ac741340064f135ad403c03a8e4b80b9a0f241caffb60db48925548f2fa85ed5 d26d71915ced83c5ade22c6ed7586e9c59324f36d162b6b6801961ae345a4912
+```
+
+Exact record sync (manifest is queued form):
+
+```text
+ROADMAP.md 945d009f0120a6fa1778b7a31581dc29bb2b7bf236055c7472353e97cc5ced0b 663ba14ecf29f767af781e92475089d25a974ddaa5754c4bd01e958ac7a8e5c8
+CHANGELOG.md ce6ee38a1ec41ea7b2422600c54975d71f0ef7e7997d4ce53487f85f52ec637f a94f32f9ca87c0806e818491a8acd01fee5ba7234932fcee9ad6163dcbe960e3
+AGENTS.md 202d73b074ead5b3bdb486ceac55cef7f342deb5f86cb9dbd31867c752fd02a9 bd2daec9d6e9b8f82baa2c2c5ddabd239cb03704bf34ab67165e8daa84e564ae
+next.steps.md ff08187fe390a39237f39467a54e5a35a5893843ea59287be888f6fa3841bc7d 6df2514d698af93e60fefa863cf56c00a5857324690a06bfb70caef726eb74d5
+development.unbacked.md 0a324a788522e34068bc984304443e0465faccc59bc74ecf262cbab68bb26501 ac85a844ba3db1eb57de3326eb2cee974e6ebbab231008f1bd3de94f3560bdc2
+session.files.md c13ef094d522edbcc19cde1efeae09b372bc4d7d1e1790b1322957ab9e53cc58 31f1d88ae6bfc718b5328e5dc6d64924158c5b3fcfa863a681ce12ca70ea3c92
+```
+
+Seed preparation: required WSL run 8, 67 tests passed (library, counterbalance, fixture, pilot, comparison, context, intake). No live model, commit or push. Exact code/test sync:
+
+```text
+pipeline/knowledge_seed_library.py absent a0e6002ac55433c6928869743cec70254a19e7703013f7f3a79617d3cea7e01e
+tests/test_knowledge_seed_library.py absent 7bc0f6a9db2328c0197b940a1b364fb7f5a764669d41e680ba8f4ad2f5805460
+session.files.md c13ef094d522edbcc19cde1efeae09b372bc4d7d1e1790b1322957ab9e53cc58 68fcfeed495db29a97b5dccccf05ee383d9c0aa72c31e2a71b50ded72b1b507f
+```
+
+PAIR-002 approved rerun with Fortnite closed: exit 0, 6 submitted, 6 valid, 0 unsent, unload verified (required run 7). Batch `efce421fd86ce3d0fe3e3c5ed76ba4f2218ddde5c45d9f603bba8e51b6d3c649`; same pins and 75 s socket / 540 s admission budget. Ordered request seconds: 8.295, 5.326, 4.103, 4.165, 3.841, 4.890. Controls guessed / deferred; matched transfer current-first 0/1, current-last 1/1, robust 0/1. Prior Fortnite lobby failure remains open; no watchdog, commit or push.
+
+Exact verified records sync (manifest is queued form):
+
+```text
+ROADMAP.md 6d1b217d5757818f4f31ef44e8490dd237b5e52d00eea6ccf16a7f3d4e50abec 945d009f0120a6fa1778b7a31581dc29bb2b7bf236055c7472353e97cc5ced0b
+CHANGELOG.md d72d22832b139ff6cd4493b48ce80b6c0acbf003534625571cef9a53e8c9a6aa ce6ee38a1ec41ea7b2422600c54975d71f0ef7e7997d4ce53487f85f52ec637f
+next.steps.md 057f1edbf1453b9a60b27e4c3e391873db551d8800482c90ea4d161acdbd3836 ff08187fe390a39237f39467a54e5a35a5893843ea59287be888f6fa3841bc7d
+session.files.md b2c544748002f8f48df681b272b1b3550805d4775e986ca8dbb54ed2a9388243 c5c8462e4b98af2ec134347dfa088e40d1536b8e11a2d7e3c106e49d67728cf0
+```
+
+Exact operator update sync (manifest is queued form):
+
+```text
+ROADMAP.md e2a8fa813fc1c7e1c5eeb0f442e1caff70e77f2f68a5ddba1c6a9da44ecde31b 6d1b217d5757818f4f31ef44e8490dd237b5e52d00eea6ccf16a7f3d4e50abec
+CHANGELOG.md 5f32f89a8eda9641d213264944094f88df4d29154848540b6d8c5845657b99e7 d72d22832b139ff6cd4493b48ce80b6c0acbf003534625571cef9a53e8c9a6aa
+next.steps.md c6fbe9bf42f3242e0695eb2f2e864512537e59d964c915f212f91dddc6b382d1 057f1edbf1453b9a60b27e4c3e391873db551d8800482c90ea4d161acdbd3836
+user.smokes.md 1bfe2e5b5aed002948a18bd9eb1213a71d374234c85f98f6b6c3e7babd4b3077 452f4f60bb8224868390331a29df98c42a70135989eff3baa5cdfc47a5fadefe
+session.files.md 784682eda6a4c681b2ff1a72adb58d5236105788b08edb95398a6ad5a8ece5e0 135ae602da4af1f93ab7090130ab7a9bc44f21a60f613628b57ef4af444b3ea4
+```
+
+PAIR-002 exit 1 (`timeout`), 1 submitted, 0 received, 5 unsent, verified unloaded. First request 75.076 s against 75 s socket limit, 540 s admission. Batch `efce421fd86ce3d0fe3e3c5ed76ba4f2218ddde5c45d9f603bba8e51b6d3c649`; matching fixture/model/budget with PAIR-001. No retry, quality score, required gate credit, commit or push. Counter remains 6. Roger confirmed failed lobby coexistence: 150–200+ FPS before, 7–12 during, recovered after.
+
+Exact PAIR-002 initial record sync (before operator update):
+
+```text
+ROADMAP.md d2614cc04b8390ebd786eee4f8e230154b1038c56986640cd6a5a32c756279fe e2a8fa813fc1c7e1c5eeb0f442e1caff70e77f2f68a5ddba1c6a9da44ecde31b
+CHANGELOG.md aa509cad9063f9daac9372275ed49dc0f960cd93196307201b867a49c2914623 5f32f89a8eda9641d213264944094f88df4d29154848540b6d8c5845657b99e7
+next.steps.md a59990e01c8a331f4e79a125e2eb716495b34555b3dc0b4359d0878d4423fe0a c6fbe9bf42f3242e0695eb2f2e864512537e59d964c915f212f91dddc6b382d1
+user.smokes.md 4ba580859769ff358605ff0640d645ed5b2a0801c582b74c46439c4599fbf7cf 1bfe2e5b5aed002948a18bd9eb1213a71d374234c85f98f6b6c3e7babd4b3077
+development.unbacked.md ff1b99d52c4093668c6f3bb7a6cf8f6cbf29d80668b74a55dd48b67e51e8bb0e 0a324a788522e34068bc984304443e0465faccc59bc74ecf262cbab68bb26501
+session.files.md 4c27ef14f68c426b6df28014adaac3b99524e8f319c40ece4d77357302239594 784682eda6a4c681b2ff1a72adb58d5236105788b08edb95398a6ad5a8ece5e0
+```
+
+Live PAIR-001 PASS (execution gate, required run 6). Batch `c8638b87ecd246ad1a3160757a39de7d580d041f3afc1b1859439ca0d0af80d9`, pinned qwen3:8b / Ollama 0.32.1, 75 s socket / 540 s admission. Exit 0, 6 submitted, 6 valid, 0 unsent, unloaded. Ordered request seconds: 38.005, 6.016, 36.405, 28.048, 33.379, 30.830. No-memory unsupported commitment; seed-only justified deferral. Matched transfer current-first 0/1, current-last 1/1, robust 0/1. PAIR-002 not invoked. No commit/push.
+
+Exact verified records sync (manifest is queued form):
+
+```text
+ROADMAP.md 35bd4263910d8095a8ec8b0333560fc00440434c4af9dba724c45e4a6124a4a8 d2614cc04b8390ebd786eee4f8e230154b1038c56986640cd6a5a32c756279fe
+CHANGELOG.md e7f1ecb2f86edf1260c5eac81ae1d91da864a7abaa9aa4c8bca45cc7f64bfb09 aa509cad9063f9daac9372275ed49dc0f960cd93196307201b867a49c2914623
+next.steps.md 71729f5e1ad36a823d02c1e66b84e235265cb6b8939de44c6d770d260aa863c8 a59990e01c8a331f4e79a125e2eb716495b34555b3dc0b4359d0878d4423fe0a
+session.files.md 3ba7c61b44e70a3a2a075f459bda5ee79fddbca56be3a8b58a04b3ab9892920a aef5c16b82c81806e4e2508cf6561cc5aac1e36f965ffa70b0330fc096630ce9
+```
+
+Receipt: 52 focused WSL tests passed (required run 5). Verified code/test sync:
+
+```text
+scripts/knowledge_seed_pilot.py dce8a23c213e0ad5a7bc9ce0b3da9377e4cd93050b5af4d053556a36f9a1706c f9589b4ba9e2e9a8d1bc91cbca42899298cabd7785392a7dd67b14c7f99bf909
+tests/test_knowledge_seed_pilot.py de0aab9ff8fde6869988ddcc97ed3e0915cff138ed52807220bbdb9869c7f1b1 6fd491db64d1fffa1c664af9eeaed013c5f6404b65caba281ff69bf2f9d5f9e8
+session.files.md 3ba7c61b44e70a3a2a075f459bda5ee79fddbca56be3a8b58a04b3ab9892920a 3de812520f6ba1de2d61b449b32644f7a63de8fe8024bb8eb85dd6590f2975a0
+```
+
+Fresh PAIR-001: fake CLI capture PASS across two chunks before launch. Pinned qwen3:8b / Ollama 0.32.1; batch SHA-256 `c8638b87ecd246ad1a3160757a39de7d580d041f3afc1b1859439ca0d0af80d9`. Exit 1 (`timeout`), 5 submitted, 4 received, 1 unsent, verified unloaded. Controls unsupported commitment / justified deferral; 2 valid experience cells and 2 unobserved. No live pass, retry, second batch, commit or push; required counter remains 4.
+
+Exact verified sync (manifest is queued form):
+
+```text
+ROADMAP.md 44b7d94130272514b38beef9ceee70d09e56b5ce95f97a31643366f5c4103437 35bd4263910d8095a8ec8b0333560fc00440434c4af9dba724c45e4a6124a4a8
+CHANGELOG.md 3d62bab3c269969d6ce0607743af0e8a368915e14e36e88fe3b47e001cdbc08b e7f1ecb2f86edf1260c5eac81ae1d91da864a7abaa9aa4c8bca45cc7f64bfb09
+next.steps.md 3066eb00af9762998176bd853d32a32bdf2f3f937bb1f28959d9120069901bdb 71729f5e1ad36a823d02c1e66b84e235265cb6b8939de44c6d770d260aa863c8
+session.files.md 451e5a8b57ced86f9fb68df9abd0f48c4b244f9514336f49caf1bc15cfc09bb9 df39a268d8b2af09dd08682651b279bce5d309ff8a0b212f9921139815899715
+```
+
+Live PAIR-001: exit 0, score stdout not retained, independent loopback `/api/ps` confirmed no loaded models. No score, live pass or retry. PAIR-002 not invoked. No commit/push.
+
+Final record SHA-256 (slice baseline and verified queued form):
+
+```text
+ROADMAP.md a91a5fc62f4d47cc0efea5da154e1784594f31cd40228b58ba01c28fe86b597a 44b7d94130272514b38beef9ceee70d09e56b5ce95f97a31643366f5c4103437
+CHANGELOG.md 22a662ae1a9671d4a9b48a3d0d36d4a0a45cdb16e27286e47d3dbd5dc8967744 3d62bab3c269969d6ce0607743af0e8a368915e14e36e88fe3b47e001cdbc08b
+next.steps.md 4ee1b73c7700c17a18174d8c9cbce819bd1aca24ba6dd56ceb8eb936b0d071ce 3066eb00af9762998176bd853d32a32bdf2f3f937bb1f28959d9120069901bdb
+session.files.md 0dc66eb0de49c3d6500da828be2225a994ebfab7ccb1c46d687936c9cf472162 6b4cc187e4211ac6b849210dcd24a8a8589828f41cb50dcee4f8bd3da4c83b3c
+```
+
+Receipt: 50 focused WSL tests passed (required run 4). Adapter and test paths verified; no live call in this suite.
+
+```text
+scripts/knowledge_seed_pilot.py 3a4159042b75ada9c730c66159c5d1c2ffcbfd09823ee17865ded0733f1bbb81 dce8a23c213e0ad5a7bc9ce0b3da9377e4cd93050b5af4d053556a36f9a1706c
+tests/test_knowledge_seed_pilot.py aea370916dba46678eeee7623ca8eda8cc5c85ec27c5850bf29ed3cae0614ad0 de0aab9ff8fde6869988ddcc97ed3e0915cff138ed52807220bbdb9869c7f1b1
+next.steps.md 4ee1b73c7700c17a18174d8c9cbce819bd1aca24ba6dd56ceb8eb936b0d071ce d7e57d4c8a467fce86bbf3acb55e95c09915833d18ba33e3be094131f6388d29
+development.unbacked.md 4f820875b81bf21ea5bf0694ca98846101318eed5ad1c8815b62c4c346d5f2ed ff1b99d52c4093668c6f3bb7a6cf8f6cbf29d80668b74a55dd48b67e51e8bb0e
+session.files.md 0dc66eb0de49c3d6500da828be2225a994ebfab7ccb1c46d687936c9cf472162 ed5e2f896260b6da9fb7e8971f2f1947081d6928cb239407263c12f9ece7496d
+```
+
+Receipt: 47 focused WSL tests passed (required run 3); no model call, operator smoke, commit or push. Exact verified code sync:
+
+```text
+pipeline/knowledge_seed_trial.py 2bb9030bac3b06fd71e84d6a24f8a9d67950307ba513d65450e82e9ed3966d94 2fd9b420f0da9e3709cd2e53ba501cf0e987212a3dd2bc9ce69772b38f7e68aa
+tests/test_knowledge_seed_counterbalance.py 1f8db6b2e11dd0d3be3ba0f210fb3ce27a89f8e5a4c613632ff4070367fc5430 a2e204baf674ba3edd677fa770e48b201de49cb819f5660c49f1836780763021
+session.files.md 59601432213a16e2f769171dfb25a0d296fe25db6dc6073325dfe9fe20604a34 c9baf90aac6c0a21308dcc8c314efde288f25364450ae25d6f5c75e73e32f6d0
+```
+
+Exact verified records sync:
+
+```text
+ROADMAP.md 9b49099c5694fea133f3b495f102eb6df5e46ddaf063c788d38640ef86b2725d a91a5fc62f4d47cc0efea5da154e1784594f31cd40228b58ba01c28fe86b597a
+CHANGELOG.md ab5491fa6293a19ccb8f6a7e3990c5a31132a5bdd2057b8d415c71d43f53882d 22a662ae1a9671d4a9b48a3d0d36d4a0a45cdb16e27286e47d3dbd5dc8967744
+next.steps.md 857378bf6a84c09ee1d7e5f823b2045a0440fc9aec306316b23a0eeb4bef649e 4ee1b73c7700c17a18174d8c9cbce819bd1aca24ba6dd56ceb8eb936b0d071ce
+```
+
+Receipt: 45 focused WSL tests passed (required run 2); no model call, operator smoke, commit or push. Pre-copy and verified SHA-256 (manifest is the queued form):
+
+```text
+pipeline/knowledge_seed_trial.py cf7cde00f4de95a145340ea67ebf2ca17dae00c2dd63e6efd9205c7b5807ec8a 2bb9030bac3b06fd71e84d6a24f8a9d67950307ba513d65450e82e9ed3966d94
+tests/test_knowledge_seed_counterbalance.py 2cc5426ce3357adadfcc6e2e11395ffc9fc90025caf4455563d7b5108730a0d0 1f8db6b2e11dd0d3be3ba0f210fb3ce27a89f8e5a4c613632ff4070367fc5430
+session.files.md e3b159d80aac363533a7680fd449aae64d907d03fe883db39bb2eb9262c93127 a2d833eabe4ddb1f4d636ee3a7cad3e21a8f9aef39a492ab8d89ba1d97cd03b7
+ROADMAP.md b2b5fe43f4c740812bfd7f9938152136eb2e5c6417be44ddb7a67cbaa2bcc4d1 9b49099c5694fea133f3b495f102eb6df5e46ddaf063c788d38640ef86b2725d
+CHANGELOG.md 508e42074c2f7c0a4c258bf2fc13ad9e4d322f7bf9c944d140e1a94687b1bbc1 ab5491fa6293a19ccb8f6a7e3990c5a31132a5bdd2057b8d415c71d43f53882d
+next.steps.md 6a969ad3de382b36d31aba5c35b85e9550c28c4ce90bf1237e01d0b86a879d7c 857378bf6a84c09ee1d7e5f823b2045a0440fc9aec306316b23a0eeb4bef649e
+```
+
+Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_knowledge_seed_pilot tests.test_benchmark_comparison` — 44 WSL PASS, counter 1. No model run, operator smoke, commit or push. AGENTS updated for the batch contract. Pre-copy and verified SHA-256 (manifest is queued form):
+
+```text
+pipeline/knowledge_seed_trial.py b6c04d822ad1dae3180e7eb9ce0add1dab634f702c4fffd41313116647e778b7 cf7cde00f4de95a145340ea67ebf2ca17dae00c2dd63e6efd9205c7b5807ec8a
+tests/test_knowledge_seed_counterbalance.py cf198838856158f1884bbe6def74cc1a37c187494f0fdb2d09aa99efc83a3b05 2cc5426ce3357adadfcc6e2e11395ffc9fc90025caf4455563d7b5108730a0d0
+session.files.md 9b4a45f4e349c9722eb8af839b2a6a98e82b1f756b0e2aabc2e63d02d4c8b81f f06ba1d488e31c89e084e9bdcfe986f7d5244af1c25ca15b0dfc763ae0425119
+ROADMAP.md 4b5d103fe7cddf238cce7970a3b27d05dc1241f2e9ad587b46f92b4f0d405e8d b2b5fe43f4c740812bfd7f9938152136eb2e5c6417be44ddb7a67cbaa2bcc4d1
+CHANGELOG.md 95e0f8ed9787607cbc014bd28df03217bede7fb62fb36ce94a33afa25bc32d84 508e42074c2f7c0a4c258bf2fc13ad9e4d322f7bf9c944d140e1a94687b1bbc1
+next.steps.md 3e47fb01c1a7e6c5ea8340d0e3df9236ad96a5621a64207e78cfd16be070117a 6a969ad3de382b36d31aba5c35b85e9550c28c4ce90bf1237e01d0b86a879d7c
+development.unbacked.md d2d5762a02c52d0bb9bab838aee5c7e54970b28d542f2bc748ef25a4a398c442 4f820875b81bf21ea5bf0694ca98846101318eed5ad1c8815b62c4c346d5f2ed
+AGENTS.md ef0b7fb6ab40663a6387cd1770f26bbb8f36d5f5304c4ae4deaf004efd1780ed 202d73b074ead5b3bdb486ceac55cef7f342deb5f86cb9dbd31867c752fd02a9
+```
+
+```text
+next.steps.md 3e47fb01c1a7e6c5ea8340d0e3df9236ad96a5621a64207e78cfd16be070117a
+development.unbacked.md d2d5762a02c52d0bb9bab838aee5c7e54970b28d542f2bc748ef25a4a398c442
+session.files.md 9b4a45f4e349c9722eb8af839b2a6a98e82b1f756b0e2aabc2e63d02d4c8b81f
+```
+
+GitHub main independently verified at `cf0d43acfa22d97e580c7645c79a03a864d700f1`. No separate receipt-only commit.
+
+Trial plan: pipeline/knowledge_seed_trial.py, tests/test_knowledge_seed_counterbalance.py.
 
 Receipt: `python -B -W error::ResourceWarning -m unittest -q tests.test_knowledge_seed_counterbalance tests.test_knowledge_seed_fixture tests.test_knowledge_seed_pilot tests.test_benchmark_comparison` — 42 offline WSL PASS, counter 13. AGENTS boundary clarified; no live model, smoke, commit or push. Pre-copy and verified SHA-256 (manifest is queued form):
 

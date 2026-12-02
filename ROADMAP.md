@@ -118,6 +118,12 @@ Add a small-model scaling benchmark that holds the surrounding StarFur architect
 
 When benchmarking, freeze the approved seed collection and use the same model and held-out tasks for a no-StarFur-memory baseline, a seed-library run, and a seed-plus-verified-experience run. Measure retrieval and attribution separately from whether the resident carries a lesson forward. Evaluate independent research later as a separate, permissioned condition; do not let it change the frozen comparison.
 
+**Knowledge-seed collection preparation COMPLETED (2026-12-02; 67 WSL tests passed).** Prepare up to eight caller-pinned text references in an explicit project domain using normal document preparation. Deterministic collection commitment binds scope, logical source key, version, filename and exact content digests. No file discovery, approval, disclosure, memory or persistence. Next: bounded same-scope lexical selection.
+
+**Knowledge-seed same-scope selection COMPLETED (2026-12-02; 69 WSL tests passed).** Reuse lexical document selection across the pinned collection; require the exact project and digest, cap at four whole excerpts and 3,200 characters, and retain source/version/chunk identity. No filler for unrelated queries, no deployment or disclosure. Next: derive benchmark citations from the selected excerpts.
+
+**Knowledge-seed selected-reference packet COMPLETED (2026-12-02; 70 WSL tests passed).** Build a provider-free reference-only benchmark packet from actual lexical selections. Packet-local citations map back to source/version/chunk out of band; missing excerpts receive no attribution credit. Existing benchmark packets stay frozen. Before selecting a real seed collection, choose one concrete held-out task and review exact sources and their disclosure scope.
+
 **Knowledge-seed comparison metadata gate COMPLETED (2026-11-30; 45 WSL tests passed).** The pure checker holds model/profile, fixture, runtime and scoring controls constant and requires the same seed commitment in both seeded conditions. It checks declarations only, not actual retrieved evidence, corpus quality or model performance. Next: one synthetic held-out exercise independent of the future subject list and art track.
 
 **Knowledge-seed synthetic exercise COMPLETED (2026-11-30; 17 WSL tests passed).** A fictional UI toolkit fixture separates reference lookup from lesson transfer and binds the same held-out cases across all three declared conditions. The real library subjects remain open.
@@ -125,6 +131,20 @@ When benchmarking, freeze the approved seed collection and use the same model an
 **Knowledge-seed scoring rubric COMPLETED (2026-11-30; 20 WSL tests passed).** The pure scorer independently reports choice correctness, expected reference attribution and correct transfer supported by visible experience. It distinguishes unavailable and unexpected citations and never credits a correct guess as transfer. The supplied visibility and answer key are fixture inputs, not independently measured facts. Next: disposable intake/retrieval evidence before any same-model run.
 
 Later add ablation runs that disable individual cognition components and compare full StarFur against those configurations and a raw-model baseline. Benchmark outputs should support local regression checks, technical validation, grant applications, and a public engineering portfolio without retaining unrestricted private conversations by default.
+
+**Knowledge-seed full v3 request plan COMPLETED (2026-12-01; 44 WSL tests passed).** Freeze two six-request batches, each with two controls shared across mirrored worlds and four experience cells. Commit ordered packets and keys at batch/trial scope.
+
+**Knowledge-seed v3 shared-control scoring COMPLETED (2026-12-01; 45 WSL tests passed).** Deferral and unsupported commitments are scored once per shared control; invalid and absent replies remain distinct. Only the four experience cells can earn transfer credit.
+
+**Knowledge-seed v3 fake batch runner COMPLETED (2026-12-01; 47 WSL tests passed).** A selected batch binds six exact requests. Unknown submission stops further calls without retry; malformed replies and unsent cells stay distinct. No live transport or unload claim. Review live-run admission and budget separately.
+
+**Knowledge-seed v3 pinned local adapter COMPLETED offline (2026-12-01; 50 WSL tests passed).** Exact fixture/model pins, one explicitly selected batch, no fallback or retry, and a bounded unload check. Live acceptance remains open: the original report was lost; the fresh approved PAIR-001 returned two valid controls and two valid experience replies before the fifth request timed out. Unload verified; no complete pair or PAIR-002 run.
+
+**Knowledge-seed v3 latency-budget follow-up COMPLETED for PAIR-001 (52 WSL tests and one live gate passed).** Allow 75 s socket timeout within a 540 s admission window; capture bounded elapsed timings, with model, payload and zero keep-alive unchanged. Six valid observations, verified unload; transfer held only in current-last order, not both. Do not generalize from one pair.
+
+**PAIR-002 live run incomplete; Fortnite lobby coexistence FAILED (2026-12-02).** Same pinned configuration; first request timed out at 75.076 s, five unsent, unload verified. Roger observed 150–200+ FPS before, 7–12 during, and recovery afterward. Review foreground deferral for direct developer pilots and bounded resource/latency diagnostics before a retry; neither the resource bottleneck nor in-match acceptance is established.
+
+**V3 pinned pilot execution COMPLETE with Fortnite closed on PAIR-002 (2026-12-02).** Same pinned setup; PAIR-002 returned all six valid replies in 3.8–8.3 s each and verified unload. Across the usable runs, both shared no-memory controls guessed and both seed-only controls deferred; mirrored experience transfer passed 0/2 current-first and 2/2 current-last (0/2 robust). Two fictional pairs on one model, not a general result. Keep the lobby failure open; watchdog deferred, no live provider benchmark while gaming.
 
 **Knowledge-seed v3 evidence-order fixture COMPLETED (2026-11-30; 24 WSL tests passed).** Two fictional tasks use identical controls across mirrored worlds. Experience packets reverse newest-first and newest-last order. Prior fixture bytes remain unchanged.
 

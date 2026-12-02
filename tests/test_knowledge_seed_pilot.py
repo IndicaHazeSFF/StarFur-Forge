@@ -156,3 +156,99 @@ class KnowledgeSeedPilotTests(unittest.TestCase):
         with patch.object(pilot, "_http", return_value={"models": [{"digest": "different"}]}) as http:
             self.assertFalse(pilot._verify_unloaded(sleep=self.fail))
             http.assert_called_once_with("/api/ps", 3)
+
+    def test_v3_batch_is_usable_only_with_six_valid_replies_and_verified_unload(self):
+        for clean, invalid in ((True, False), (False, False), (True, True)):
+            fixture = pilot._read_fixture(pilot._V3_FIXTURE, pilot._V3_DIGEST)
+            batch = pilot.build_knowledge_v3_trial(fixture).batches[0]
+            packets = []
+            choices = ["defer_for_evidence"] * 2 + [step.expected_choice for step in batch.experience_steps]
+
+            def submit(packet, timeout):
+                self.assertTrue(0 < timeout <= 75)
+                packets.append(packet)
+                if invalid and len(packets) == 2:
+                    raise ValueError("private diagnostic must not surface")
+                return json.dumps({"choice": choices[len(packets) - 1],
+                    "citations": ["EXP-002"] if len(packets) > 2 else []})
+
+            with self.subTest(clean=clean, invalid=invalid):
+                result = pilot.run_v3_pilot(pair_id=batch.pair_id, preflight=lambda: "42",
+                    recheck=lambda pid: self.assertEqual("42", pid), submit=submit,
+                    unloaded=lambda: clean)
+                self.assertEqual([slot.request for slot in (*batch.controls, *batch.experience_steps)], packets)
+                self.assertEqual((6, 6, 0), (result["submitted"], result["received"], result["unsent"]))
+                self.assertIs(result["usable"], clean and not invalid)
+                self.assertNotIn("private diagnostic", json.dumps(result))
+                self.assertNotIn("EXP-002", json.dumps(result))
+                self.assertEqual(batch.batch_sha256, result["binding"]["batch_sha256"])
+
+    def test_v3_transport_stop_checks_unload_without_retry(self):
+        for error, status in ((TimeoutError(), "timeout"), (KeyboardInterrupt(), "interrupted"),
+                (json.JSONDecodeError("bad envelope", "", 0), "transport_or_preflight_refused")):
+            with self.subTest(status=status), patch.object(pilot, "_verify_unloaded", return_value=True) as unload:
+                calls = []
+
+                def submit(packet, timeout):
+                    calls.append(packet)
+                    raise error
+
+                result = pilot.run_v3_pilot(pair_id="PAIR-002", preflight=lambda: "42",
+                    recheck=lambda pid: None, submit=submit, unloaded=unload)
+                self.assertEqual(status, result["status"])
+                self.assertEqual((1, 0, 5), (result["submitted"], result["received"], result["unsent"]))
+                self.assertEqual(1, len(calls))
+                self.assertFalse(result["usable"])
+                unload.assert_called_once_with()
+
+    def test_v3_latency_budget_admits_six_slow_cold_submissions(self):
+        elapsed = 0
+
+        def recheck(_pid):
+            nonlocal elapsed
+            elapsed += 5
+
+        def submit(packet, timeout):
+            nonlocal elapsed
+            self.assertEqual(75, timeout)
+            elapsed += 70
+            return '{"choice":"defer_for_evidence","citations":[]}'
+
+        result = pilot.run_v3_pilot(pair_id="PAIR-001", preflight=lambda: "42",
+            recheck=recheck, submit=submit, unloaded=lambda: True, now=lambda: elapsed)
+        self.assertEqual([{"socket_timeout_s": 75, "elapsed_s": 70}] * 6, result["request_timings"])
+        self.assertEqual((6, 6, 0), (result["submitted"], result["received"], result["unsent"]))
+        self.assertEqual(540, result["binding"]["admission_budget_s"])
+        self.assertTrue(result["usable"])  # usable evidence is not necessarily successful transfer
+
+    def test_v3_socket_timeout_is_clamped_and_no_submission_starts_after_deadline(self):
+        elapsed = 0
+        waits = []
+
+        def recheck(_pid):
+            nonlocal elapsed
+            if not waits:
+                elapsed = 520
+
+        def submit(packet, timeout):
+            nonlocal elapsed
+            waits.append(timeout)
+            elapsed += timeout
+            return '{"choice":"defer_for_evidence","citations":[]}'
+
+        result = pilot.run_v3_pilot(pair_id="PAIR-001", preflight=lambda: "42",
+            recheck=recheck, submit=submit, unloaded=lambda: True, now=lambda: elapsed)
+        self.assertEqual([20], waits)
+        self.assertEqual("deadline", result["status"])
+        self.assertEqual((1, 1, 5), (result["submitted"], result["received"], result["unsent"]))
+        self.assertTrue(result["unloaded"])
+
+    def test_v3_cli_rejects_combined_selection_and_requires_opt_in(self):
+        for argv in (["--v3-batch", "PAIR-001"], ["--v3-batch", "PAIR-003", "--run-once"],
+                     ["--v3-batch", "PAIR-001", "--fixture", "v1", "--run-once"]):
+            with (self.subTest(argv=argv), patch.object(pilot, "_host_preflight") as preflight,
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit)):
+                try:
+                    pilot.main(argv)
+                finally:
+                    preflight.assert_not_called()
