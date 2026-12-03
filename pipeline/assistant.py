@@ -472,6 +472,24 @@ class AssistantSession:
             return package.shared_memory_visibility_policy
         return SharedMemoryVisibilityPolicy(self.persona_state.persona_id)
 
+    def _retrieve_shared_memories(self, query, *, limit, **kwargs):
+        # Custom fixture/loader interfaces remain compatible. The production
+        # retriever must apply the active policy before scoring or expansion.
+        if type(self.retriever) is DeterministicMemoryRetriever:
+            policy = self._shared_memory_visibility_policy()
+
+            def eligible(memory):
+                return (
+                    evaluate_shared_memory_visibility(policy, memory["confidence"]).visible
+                    and evaluate_shared_memory_scope_visibility(
+                        policy, memory.get("memory_type"), memory.get("visibility_scope"),
+                    ).visible
+                )
+
+            if policy.minimum_shared_memory_confidence > 0 or policy.allowed_memory_scopes is not None:
+                kwargs["eligible"] = eligible
+        return self.retriever.retrieve(query, domain=self.config.domain, limit=limit, **kwargs)
+
     def _apply_shared_memory_visibility(self, retrieved):
         """Filter already-ranked records without changing their ordering or scores."""
         policy = self._shared_memory_visibility_policy()
@@ -1130,9 +1148,8 @@ class AssistantSession:
         self.trace = RetrievalTrace(self.debug_level)
         phase_timings = {}
         retrieval_started = time.perf_counter()
-        retrieved = self.retriever.retrieve(
+        retrieved = self._retrieve_shared_memories(
             user_text,
-            domain=self.config.domain,
             limit=max(1, self.config.max_memories),
             timings=phase_timings,
         )
@@ -4530,7 +4547,7 @@ class AssistantSession:
         retrieval_items = []
         if self._uses_default_memory_store:
             retrieval_items = (
-                self.retriever.retrieve(query, domain=self.config.domain, limit=self.config.max_memories)
+                self._retrieve_shared_memories(query, limit=self.config.max_memories)
                 if query is not None else [{"memory":{"id": memory_id}, "reasons": []} for memory_id in self.last_memory_ids]
             )
             if query is not None:

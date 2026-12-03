@@ -1,7 +1,9 @@
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -18,9 +20,37 @@ from pipeline.persona_visibility import (
 )
 from pipeline.persona_registry import load_persona_packages
 from pipeline.assistant import AssistantConfig, AssistantSession
+from pipeline import db
 
 
 class SharedMemoryVisibilityPolicyTests(unittest.TestCase):
+    def test_production_recall_filters_before_lexical_pruning_and_associations(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "persona" / "default.md"
+        registry = load_persona_packages(path, [{
+            "persona_id": "murr", "display_name": "Murr", "persona_path": path,
+            "minimum_shared_memory_confidence": 0.8,
+        }])
+        with tempfile.TemporaryDirectory() as directory, patch.object(db, "DB_PATH", Path(directory) / "fixture.db"):
+            visible = db.create_assistant_memory("Fixture", "experience", "A violet lantern", confidence=0.9)
+            neighbor = db.create_assistant_memory("Fixture", "experience", "A brass bicycle", confidence=0.9)
+            hidden = db.create_assistant_memory("Fixture", "experience", "Violet quartz compass", confidence=0.6)
+            db.create_assistant_memory_association(hidden, neighbor, "related", strength=1.0)
+            session = AssistantSession(
+                AssistantConfig("test-model", path, root / "config" / "assistant_policy.md",
+                                "personal", 4, 1, "off", "off"),
+                registry.get("murr"), persona_registry=registry, policy="Policy",
+                chat=lambda **kwargs: self.fail("Recall verification must not call a provider"),
+            )
+            plan = session._context_plan("violet quartz")
+            self.assertEqual(plan.selected_memory_ids, (visible,))
+            self.assertNotIn("quartz compass", plan.retrieved_memory.text)
+            self.assertEqual(session._context_plan("quartz compass").selected_memory_ids, ())
+            self.assertEqual(session.explain_memory("quartz compass")["status"], "no_match")
+            db.create_assistant_memory_association(visible, neighbor, "related")
+            hits = session._retrieve_shared_memories("violet", limit=4)
+            self.assertEqual([hit["memory"]["id"] for hit in hits], [visible, neighbor])
+
     def test_default_policy_is_backward_compatible(self):
         decision = evaluate_shared_memory_visibility(SharedMemoryVisibilityPolicy("Murr"), 0.0)
 

@@ -810,7 +810,20 @@ def get_assistant_memory(memory_id, domain="personal"):
     return dict(row) if row else None
 
 
-def list_assistant_memories(domain="personal", status="active", memory_type=None, retention=None, limit=100):
+def _select_memory_rows(connection, sql, params, limit, eligible):
+    if eligible is None:
+        return [dict(row) for row in connection.execute(sql + " LIMIT ?", (*params, limit))]
+    selected = []
+    for row in connection.execute(sql, params):
+        record = dict(row)
+        if eligible(record):
+            selected.append(record)
+            if len(selected) >= limit:
+                break
+    return selected
+
+
+def list_assistant_memories(domain="personal", status="active", memory_type=None, retention=None, limit=100, *, eligible=None):
     clauses = ["domain = ?"]
     params = [normalize_domain(domain)]
     if status is not None:
@@ -824,13 +837,9 @@ def list_assistant_memories(domain="personal", status="active", memory_type=None
         params.append(normalize_retention(retention))
     if limit <= 0:
         raise ValueError("limit must be positive")
-    params.append(limit)
+    sql = f"SELECT * FROM assistant_memories WHERE {' AND '.join(clauses)} ORDER BY updated_at DESC, id DESC"
     with transaction() as connection:
-        rows = connection.execute(
-            f"SELECT * FROM assistant_memories WHERE {' AND '.join(clauses)} ORDER BY updated_at DESC, id DESC LIMIT ?",
-            params,
-        ).fetchall()
-    return [dict(row) for row in rows]
+        return _select_memory_rows(connection, sql, params, limit, eligible)
 
 
 def _assistant_association_pair(source_memory_id, target_memory_id):
@@ -884,7 +893,7 @@ def get_assistant_memory_association(association_id, domain="personal"):
     return dict(row) if row else None
 
 
-def list_assistant_memory_associations(domain="personal", memory_id=None, status="active", limit=100):
+def list_assistant_memory_associations(domain="personal", memory_id=None, status="active", limit=100, *, eligible=None):
     domain = normalize_domain(domain)
     if limit <= 0:
         raise ValueError("limit must be positive")
@@ -902,13 +911,9 @@ def list_assistant_memory_associations(domain="personal", memory_id=None, status
             raise ValueError("memory ID must be an integer") from error
         clauses.append("(source_memory_id = ? OR target_memory_id = ?)")
         params.extend((memory_id, memory_id))
-    params.append(limit)
+    sql = f"SELECT * FROM assistant_memory_associations WHERE {' AND '.join(clauses)} ORDER BY created_at, id"
     with transaction() as connection:
-        rows = connection.execute(
-            f"SELECT * FROM assistant_memory_associations WHERE {' AND '.join(clauses)} ORDER BY created_at, id LIMIT ?",
-            params,
-        ).fetchall()
-    return [dict(row) for row in rows]
+        return _select_memory_rows(connection, sql, params, limit, eligible)
 
 
 def update_assistant_memory_association(association_id, *, domain="personal", strength=None, source=None, status=None):
@@ -941,13 +946,13 @@ def deactivate_assistant_memory_association(association_id, domain="personal"):
     return update_assistant_memory_association(association_id, domain=domain, status="inactive")
 
 
-def _rank_assistant_memories(query, domain, timings=None):
+def _rank_assistant_memories(query, domain, timings=None, *, eligible=None):
     retrieval_started = time.perf_counter()
     normalized_query = _retrieval_query_text(query)
     tokens = _retrieval_tokens(normalized_query)
     if not tokens:
         return []
-    rows = list_assistant_memories(domain=domain, status="active", limit=1000)
+    rows = list_assistant_memories(domain=domain, status="active", limit=1000, eligible=eligible)
     rows_by_id = {row["id"]: row for row in rows}
     ranked = {}
     for row in rows:
@@ -990,7 +995,14 @@ def _rank_assistant_memories(query, domain, timings=None):
 
     if direct_ids:
         association_started = time.perf_counter()
-        for association in list_assistant_memory_associations(domain=domain, status="active", limit=10000):
+
+        def visible_edge(edge):
+            return edge["source_memory_id"] in rows_by_id and edge["target_memory_id"] in rows_by_id
+
+        for association in list_assistant_memory_associations(
+            domain=domain, status="active", limit=10000,
+            eligible=visible_edge if eligible is not None else None,
+        ):
             source_id = association["source_memory_id"]
             target_id = association["target_memory_id"]
             if source_id not in direct_ids and target_id not in direct_ids:
@@ -1035,13 +1047,13 @@ def _assistant_memory_origin(memory):
         return "approved external document"
     return "assistant memory"
 
-def retrieve_assistant_memories(query, domain="personal", limit=8, *, timings=None):
+def retrieve_assistant_memories(query, domain="personal", limit=8, *, timings=None, eligible=None):
     """Return deterministic active-memory matches, including bounded association context."""
     if not query or not query.strip():
         raise ValueError("query must not be empty")
     if limit <= 0:
         raise ValueError("limit must be positive")
-    return _rank_assistant_memories(query, normalize_domain(domain), timings=timings)[:limit]
+    return _rank_assistant_memories(query, normalize_domain(domain), timings=timings, eligible=eligible)[:limit]
 
 
 def explain_assistant_memory_retrieval(query, domain="personal", limit=8):
@@ -1280,7 +1292,7 @@ def upsert_assistant_memory_proposal(proposal, domain="personal", source_referen
             )
         if row:
             evidence = connection.execute("SELECT 1 FROM assistant_memory_proposal_evidence WHERE proposal_id = ? AND evidence_hash = ?", (row["id"], evidence_hash)).fetchone()
-            if evidence and observation_text is not None:
+            if evidence and (observation_text is not None or source_reference):
                 connection.commit()
                 return {"proposal_id": row["id"], "action": "duplicate_evidence", "previous_evidence_count": row["evidence_count"], "evidence_count": row["evidence_count"]}
             connection.execute("UPDATE assistant_memory_proposals SET evidence_count = evidence_count + 1, last_observed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP, confidence = MIN(1.0, confidence + 0.05) WHERE id = ?", (row["id"],))

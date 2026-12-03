@@ -2,7 +2,31 @@
 
 ## Active cycle
 
-The previous knowledge-seed cycle is backed up at `cf0d43acfa22d97e580c7645c79a03a864d700f1`. Pending exact files for the current cycle:
+Latest verified backup: `b07dbbb1088f129f450a56be93a3a8278d02315c`. These exact files are pending for the next authorized checkpoint:
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- pipeline/knowledge_seed_trial.py
+- scripts/knowledge_seed_tiny_py.py
+- tests/test_knowledge_seed_python.py
+- docs/living-memory.md
+- pipeline/db.py
+- pipeline/retrieval.py
+- pipeline/assistant.py
+- tests/test_assistant_proposal_idempotency.py
+- tests/test_persona_visibility.py
+- tests/fixtures/living_memory_history_v1.json
+- tests/test_living_memory_history_fixture.py
+- pipeline/memory_timeline.py
+- tests/test_memory_timeline.py
+- tests/test_memory_timeline_restart.py
+- ROADMAP.md
+- CHANGELOG.md
+
+## Closed cycle — scoped seed library and pinned v3 results
+
+GitHub main independently verified at `b07dbbb1088f129f450a56be93a3a8278d02315c` after ten successful required checks. Exact backup set:
 
 - next.steps.md
 - development.unbacked.md

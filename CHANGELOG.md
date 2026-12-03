@@ -1,3 +1,39 @@
+## 2026-12-03 - Verify temporal memory restart acceptance
+
+- Added a disposable SQLite round-trip for scoped temporal evidence, correction lineage, access revocation, and forgetting. All 48 focused provider-free WSL tests passed; no production persistence or recall changed.
+
+## 2026-12-03 - Select memory by effective time and learning time
+
+- Added a pure selector for one bounded timeline with immutable correction records. All five pinned cases pass regardless of input order; incomplete, competing or ambiguous histories are rejected. 45 provider-free WSL tests passed; no chat, storage, migrations or live smoke.
+
+## 2026-12-02 - Pin the first living-memory timeline
+
+- Added five synthetic recall cases separating learning time, effective time, retroactive correction, and a later change. A test-only oracle checks the fixture, not production recall. 41 focused provider-free WSL tests passed; no memory migration, live model or smoke.
+
+## 2026-12-02 - Count referenced evidence once and rank only eligible memories
+
+- Replaying the same referenced proposal evidence leaves its observation count and confidence unchanged. Production SQLite recall applies restrictive persona policy before ranking, expanding associations, or filling candidate slots. 131 provider-free WSL tests passed. No live model, migration or historical repair.
+
+## 2026-12-02 - Hand off persona and adventure memory decisions
+
+- Extended [How Murr remembers](docs/living-memory.md) with persona-keyed stats, editable baselines, a disposable mood preview, apartment sharing boundaries, and separate tests for new knowledge, skill transfer, resident continuity and adventure witnesses. Documented design, not a database migration or new runtime behavior.
+
+## 2026-12-02 - Explain Murr's living-memory design
+
+- Added [How Murr remembers](docs/living-memory.md), with a worked first-GUI lesson, current limitations from the memory audit, and a memory-first acceptance gate. Documentation only; no storage, retrieval, or persona behavior changed.
+
+## 2026-12-02 - Test a seeded StarFur maintainer diagnosis
+
+- With or without reviewed references, Qwen selected the correct explanation for a transcript surviving abort and the test that checks both histories. Only the seeded arm cited both necessary excerpts. 74 offline WSL tests passed; two valid live completions, verified unload, no live adventure or state write.
+
+## 2026-12-02 - Run the approved Tiny-Py excerpt comparison
+
+- Both local answers selected the correct outcome, but only the seeded answer cited the patch rule. Retrieval included an export distractor and excluded the timer. 73 offline WSL tests passed; one two-request live gate completed with verified unload, no memory writes or book ingestion.
+
+## 2026-12-02 - Wire a held-out synthetic Python seed task
+
+- Construct matched baseline and seed-only packets for a synthetic settings-patch task. Scripted replies distinguish a correct guess, distractor citation, and grounded attribution. 71 provider-free WSL tests passed; no live model or real corpus.
+
 ## 2026-12-02 - Bind seed trial citations to selected excerpts
 
 - Assemble a reference-only trial packet from actual selections and preserve a separate packet-local provenance map. Unseen citations cannot earn credit. 70 provider-free WSL tests passed; no provider, storage or existing pilot changes.

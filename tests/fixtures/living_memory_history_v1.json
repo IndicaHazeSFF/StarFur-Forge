@@ -1,0 +1,64 @@
+{
+  "fixture_id": "living-memory-history-v1",
+  "subject": "The Violet Engine's emergency start token",
+  "events": [
+    {
+      "id": "E-001",
+      "effective_at": "2042-01-01T09:00:00Z",
+      "learned_at": "2042-01-02T09:00:00Z",
+      "location": "blue drawer",
+      "corrects": null
+    },
+    {
+      "id": "E-002",
+      "effective_at": "2042-01-01T09:00:00Z",
+      "learned_at": "2042-01-04T09:00:00Z",
+      "location": "brass tin",
+      "corrects": "E-001"
+    },
+    {
+      "id": "E-003",
+      "effective_at": "2042-01-05T09:00:00Z",
+      "learned_at": "2042-01-06T09:00:00Z",
+      "location": "wall safe",
+      "corrects": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "not-yet-learned",
+      "prompt": "Where did Murr think the start token was before anyone told her?",
+      "effective_as_of": "2042-01-01T12:00:00Z",
+      "known_as_of": "2042-01-01T12:00:00Z",
+      "expected_evidence": null
+    },
+    {
+      "id": "as-believed-before-correction",
+      "prompt": "On January 3, where did Murr believe the token was?",
+      "effective_as_of": "2042-01-03T12:00:00Z",
+      "known_as_of": "2042-01-03T12:00:00Z",
+      "expected_evidence": "E-001"
+    },
+    {
+      "id": "past-reconstructed-after-correction",
+      "prompt": "Knowing what we know now, where was the token on January 3?",
+      "effective_as_of": "2042-01-03T12:00:00Z",
+      "known_as_of": "2042-01-07T12:00:00Z",
+      "expected_evidence": "E-002"
+    },
+    {
+      "id": "move-not-yet-learned",
+      "prompt": "Where did Murr think the token was on January 5?",
+      "effective_as_of": "2042-01-05T12:00:00Z",
+      "known_as_of": "2042-01-05T12:00:00Z",
+      "expected_evidence": "E-002"
+    },
+    {
+      "id": "current",
+      "prompt": "Where is the emergency start token now?",
+      "effective_as_of": "2042-01-07T12:00:00Z",
+      "known_as_of": "2042-01-07T12:00:00Z",
+      "expected_evidence": "E-003"
+    }
+  ]
+}

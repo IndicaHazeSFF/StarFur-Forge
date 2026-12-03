@@ -30,12 +30,13 @@ class MemoryRetriever(Protocol):
 class DeterministicMemoryRetriever:
     """Production default: existing SQLite ranking and association behavior."""
 
-    def retrieve(self, query, *, domain=None, limit=8, timings=None, diagnostics=None):
+    def retrieve(self, query, *, domain=None, limit=8, timings=None, diagnostics=None, eligible=None):
         return db.retrieve_assistant_memories(
             query,
             domain=domain or "personal",
             limit=limit,
             timings=timings,
+            eligible=eligible,
         )
 
 

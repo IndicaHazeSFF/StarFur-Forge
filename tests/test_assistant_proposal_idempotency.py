@@ -27,10 +27,17 @@ class AssistantProposalIdempotencyTests(unittest.TestCase):
     def test_evidence_is_not_duplicated_for_same_source_event(self):
         base = {"subject":"Roger","memory_type":"goal","summary":"Build StarFur","details":"","importance":0.5,"confidence":0.5,"retention":"long_term"}
         a = db.upsert_assistant_memory_proposal(base, source_reference="turn-1")
-        db.upsert_assistant_memory_proposal(base, source_reference="turn-1")
+        replay = db.upsert_assistant_memory_proposal(base, source_reference="turn-1")
         with db.transaction() as connection:
             count = connection.execute("SELECT COUNT(*) FROM assistant_memory_proposal_evidence WHERE proposal_id = ?", (a["proposal_id"],)).fetchone()[0]
         self.assertEqual(count, 1)
+        row = db.get_assistant_memory_proposal(a["proposal_id"])
+        self.assertEqual(replay["action"], "duplicate_evidence")
+        self.assertEqual(row["evidence_count"], 1)
+        self.assertEqual(row["confidence"], 0.5)
+        independent = db.upsert_assistant_memory_proposal(base, source_reference="turn-2")
+        self.assertEqual(independent["action"], "reinforced")
+        self.assertEqual(independent["evidence_count"], 2)
 
     def test_observation_identity_survives_summary_paraphrase_and_is_idempotent(self):
         text = "I am building a two-dimensional memory system for Murr."

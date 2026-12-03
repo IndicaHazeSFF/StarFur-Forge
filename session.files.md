@@ -2,7 +2,168 @@
 
 ## Pending files
 
-None. Seed packet citation binding and records copied and verified.
+None. Restart result records copied and hash-verified. No commit or push.
+
+Exact restart result-record sync (manifest hash is its queued form):
+
+```text
+ROADMAP.md ce5c9e442ae8cf506b5d93810abdcc142fb3a9e92ec3a94203f3bb0b49e54920
+CHANGELOG.md de442024a0667aeea41cd18ea174ea3b247e4d81b0326258439988be4c2313c0
+next.steps.md 4b3ceb75cc71b46c660e378f6a68e10068ccbf47e781b07e9f16c48d63618abf
+session.files.md 50c2cbcf9c13dc1ccdd13bb6b528ac0da067281ba903e93db24c8bf4eb838410
+```
+
+Required run 9: 48 provider-free WSL tests passed with ResourceWarning treated as an error. Restart fixture SHA-256: `a2de2ef59261ef74100fc66f54a16a95012635825f7ac4d354aad3c3f8310e9d`. No model or production database access.
+
+Exact disposable restart fixture sync (manifest hash is its queued form):
+
+```text
+tests/test_memory_timeline_restart.py a2de2ef59261ef74100fc66f54a16a95012635825f7ac4d354aad3c3f8310e9d
+docs/living-memory.md 7edce225078c4bad6574834500ca4125395a390107b7c917fcf90b44a91d26b5
+ROADMAP.md 24aa181abcc2b8c89ad91c652c23fffad499a49971d4d98d09b8020666798f9b
+CHANGELOG.md 1057f727a4f84b3b91ab63ca70fb3fdac565af570cb06ae82dad070f37c89a3f
+next.steps.md 064e437db6608975d716d2fccb2b96cd87fc5121982b0eb4c37809174eea299f
+development.unbacked.md 1c54b2c4fd464977a8c915d0801cc6ce91f806abb7abf9447a0a1c4df59c8094
+session.files.md 91707ff408e314bef75d4b346e5b325d9d6b595547fa7737bd0adb4a6a5609b7
+```
+
+Exact temporal projection result-record sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md bb539ecbef3858d994825d2cc2d3efcbf72292f731feb25a6ab7e60f81a1a267
+ROADMAP.md 0e881413923e362d0d4c59c96f6ecc76a94125f2fc7d6e118cfc275a3290f6cb
+CHANGELOG.md bef1435bebf58f03e054c4431ea11978f63aaf8bb31c48af126750993ef23a12
+next.steps.md 560984172ffb7fd7a6cf13b5193f02c75a2d5a4da861235929fd028c93e39fcc
+development.unbacked.md da440d065f0ced77b693722d74c9bc41a13e0da8beef4cff1959aa7a2e9186d8
+session.files.md 9f31a6dc4617c472e383cdf900b34543362bd1c6fbd882b2da3d3d111500dc9b
+```
+
+Required run 8: 45 provider-free WSL tests passed with ResourceWarning treated as an error. Exact verified source and test hashes:
+
+```text
+pipeline/memory_timeline.py a82e8cfe5f47e60ef30ee6c0656e4cc50f2a405b74f770a1774c1b8de0165c11
+tests/test_memory_timeline.py dd0340bed957ae09c8b233bfd8ebe4230a27899123b1bf05715727cadd5a21df
+```
+
+Exact temporal result-record sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md f44320c1c7e313ff9046adb8c09f5f890703408e99d40668376abeef691b18a6
+ROADMAP.md d0c959c2a49ae5a02ec1245ff8daf7336fb3bc3d98f4d4a9e90b244dace14c18
+CHANGELOG.md fd0f9b1b16cc9bd96a13940138003308c19ffdeec5b409ee485fd2d116821034
+next.steps.md 47f8b9a78a2f2c6e99c4294875898b35c4b717d1e5b681432810c6d5b0e0e99d
+development.unbacked.md c7474df9c5f4d9fb4491d0ce6e2fbd72119966687a798882f6555ff24c8c8394
+session.files.md 0329e7224ded430f82044a84f8bbcb66ec3cc3a152d703276d06f93b6671de53
+```
+
+Required run 7: 41 provider-free WSL tests passed with ResourceWarning treated as an error. Exact verified fixture/test hashes:
+
+```text
+tests/fixtures/living_memory_history_v1.json 538738637e33b77dd513e0d38fc804400015cff8c688e5241e01fec6b848f244
+tests/test_living_memory_history_fixture.py 2d896ec72612540fec0c2193f61ab3800de0a111fe7201f909ed51492af334d2
+```
+
+Exact result-record sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md 75068a870c562cf153691205ef8d5de24fc15230bbd75f79c5a1db12e4098459
+ROADMAP.md 84310f7c71589dc6693b505babe92559925c999b17090692b497623cad62b6b4
+CHANGELOG.md 085bdc95d3994de92a887910ac3daf45a44c1e0129409726b867d2c23ca23715
+next.steps.md a929f39aef442bde25f6a75974735fc7ec2a778758f2e5eae34146f0888162fb
+development.unbacked.md 9ec6254719883924e93a1742b03a83277a3b1ce01584d90b3eb9aaa37633fce7
+session.files.md 362a84143af18dbd9269ca914cf1942512cc2e0b2bb9a302a366505c5cb935c0
+```
+
+Required run 6: 131 WSL provider-free memory, context and application tests passed with ResourceWarning treated as an error. Exact verified source/test hashes:
+
+```text
+pipeline/db.py cd34965e93f801b4a56b3cc1c4f9a957951bd2ac0b371ab6de44f153bdd6921a
+pipeline/retrieval.py 3655184c27147a0fb8e313eba94a66f2e90d806e9453e0d9fb57f4ad23af9d0a
+pipeline/assistant.py 11096db2d9ee5b8bc771a8007c1702eb66819938dfff0ec6fb6015d42f7af672
+tests/test_assistant_proposal_idempotency.py 5c1abe2b418cf65d456bc1c1df3d6f4494e938a2cc90d3b2b5dea47aec753319
+tests/test_persona_visibility.py 3384cf579bf50fe2b0ad4e3fad962b203d2b4183393dbcad8a78e63bb6875fc0
+```
+
+2026-12-02 exact persona/adventure guide sync (manifest hash refers to its queued form):
+
+```text
+docs/living-memory.md 2171aebb189eef989b7ca62065d3af75de504f7a79b2e5418c80aeb1615f0e03
+ROADMAP.md 958b7b14e7aeda2e3725533ae6a4843f20fa7d538148b9f3b45d78f935549e8d
+CHANGELOG.md 3df54205279e469d7b3180042f6611d80d7b6f630d2813b0d76ba67586e2bf28
+next.steps.md 8f9273285279d2e86d876200ed3e3c04e1513c964da76b95193f198b572cad61
+session.files.md f3d046e69964d4d493e9d12c743cfbe47e11a7e1b5aeca54068d78889c9f12ca
+```
+
+2026-12-02 exact living-memory sync (manifest hash refers to its queued form):
+
+```text
+docs/living-memory.md 14a08eb8425d5423cdfe8cc5bbd70d2feb46b4cd455ad96599313dca9b521ded
+ROADMAP.md 136f36ba16e290c1386742869f4ae8598c98c98ea488e6914ec24bef3843a397
+CHANGELOG.md e54ff2f11c651da03bf1fdcdc23fb2d4c0255fa98b8fa4d0e565b017ce8c851f
+next.steps.md fda2561dd552c7964c923f768240dbb25d181ba79f4794a5357c04f6f2d9a111
+development.unbacked.md d99f03b3b27ea27145e0154a462fa00529337dab76457aa3ea60914f301c12bf
+session.files.md e0e0ace8e881716ce8892efefa3b99bdcd222cb24dd8c9c5d49a81141c9a1948
+```
+
+Exact record sync (manifest is queued form):
+
+```text
+ROADMAP.md db60cd5159b8d11127e808a7eed48accd3b62c28754b01fc3f1cc0d4b8988492 0c4b4eb4816557f91e2fcde79e229a5fe1246f466297f67723bdbbd16506f4db
+CHANGELOG.md 416b093f03c9a7df20fcaab34e6cbbf63f7fb5da44751b8b66291b00663c6fdb db9af0943e8cf9f3b272f0291d2aca3f6ef6f485c1fed36c8403aae2c0e0d51e
+next.steps.md a866f2c3d42cbb22a6d4e989b89392345d309bdfc27b423747e5deabc10cb96f d3c1908585fafc2308707e4382dbbb6d492ced5eb3b1e688e1eece287f969764
+session.files.md 9cab36c17a28c98f3e6b2716903a4cbcbebc1eec79f80c87baf07f3f7e4230cf a69a6df88fcd76a1666a47fc9a807f6de82384f9a49d503a0ace5c466f14bc96
+```
+
+Required run 5: StarFur maintainer comparison live execution PASS. Pinned qwen3:8b / Ollama 0.32.1, collection `6aa8d906b7790b9335c7f376eab96fde13afe4bde82d5fc5afdd1f9fb9ba05d1`, baseline `8abf9a7a367b5d5b1469f869e84f510623b4547b2db0c27b642a12ad861400ab`, seeded `f39ab7089a9adbef38fdfebfd72a80f806f6a9061ca142e5206de170ca97aae6`. 24.557 s baseline, 38.774 s seeded; both correct diagnosis and offered regression test, attribution only with seeds, zero unavailable/unexpected citations. Unload verified. No commit or push.
+
+Required run 4: 74 provider-free WSL tests passed. Pilot script SHA-256 `c0fe962c9aecf11280e3753d9635fabf278882c6ba0ed65e9e8e06a502831638`; test SHA-256 `732e82f5b00752b2b4b1fd3ef6f34747e4ad7b3ce377c8bf53388fda086ea5be`. No live model in suite.
+
+Exact final record sync (manifest is queued form):
+
+```text
+ROADMAP.md 8da19ce5eec486dbf0a8be2541d079636ed685bb333743e2cc7004c004a67706 db60cd5159b8d11127e808a7eed48accd3b62c28754b01fc3f1cc0d4b8988492
+CHANGELOG.md 8aae5520ee0bb8f6907a6ed889698bf6f47e5d6aeb5351eb5675e426e7aa470f 416b093f03c9a7df20fcaab34e6cbbf63f7fb5da44751b8b66291b00663c6fdb
+next.steps.md 30c9a822c0316e7ef3ad09d35df1decdb6ec43de81216182d782c702c1e022be ef550038b3ea9d4dde68acf61ff573f986a696a207987c99e78b74856d4d693b
+session.files.md 09817fc17011fe8450bb4c7ef14207ea34f51e6dd955a5838d7b5f8298b7ca83 9fb6f9656ba7dd304fea944af746753cf173a3bdf235b68b00c5b03e10c502e1
+```
+
+Required run 3: approved Tiny-Py local execution gate PASS. qwen3:8b / Ollama 0.32.1, collection `5bd18379a8c4d3a456f7ddb56f1629c0a242b18144f0198d78f91444bcdc9e03`, baseline `62c3f7db7d124ae4e0895d92caae132b6be2bed2e0105334319e032a15955043`, seeded `401482376765a5e10987b946d65833328b8c78e4d5d6dfa6b9f29a34fbd96d5d`. Baseline 23.462 s, seeded 21.945 s; both correct, seeded attribution only, no unavailable/unexpected citations. Unload verified. No memory, book, commit or push.
+
+Required run 2: 73 WSL tests passed after removing the shared fixture label from the question; initial offline guard correctly stopped on unrelated selection. Verified script SHA-256 `b6f4d91babf33799ee25d07fe1bb1dafbf3b11533431383089a7099b7cfc0cd7`; verified test SHA-256 `605f20f5cfc8ab0c4d369643fc03c74d092679cd65556689af505dec6034b8f9`. No provider used in the suite.
+
+Exact record sync (manifest is queued form):
+
+```text
+ROADMAP.md deb2a701776d0112930d33635eb6d4ddac2a83a7b05744b0241d7aa54a70c99d 8da19ce5eec486dbf0a8be2541d079636ed685bb333743e2cc7004c004a67706
+CHANGELOG.md 1992ed51915c58ca486788c7f2a0d7f025352da9173d2a233c224f174977717e 8aae5520ee0bb8f6907a6ed889698bf6f47e5d6aeb5351eb5675e426e7aa470f
+next.steps.md 0672ae33c67af091bc3a48c948d0a14cdf72ed32831486d10b83b4cef4bd8d2d 5dee7754379e911c71bdb034799d003c4f53fda78f1c5570710c283ce934a0fe
+development.unbacked.md 360ff7ca27242fb2b22255d8bfa7d568218867b71c7cc31cab9776165b675c1a 02c7f9d53d5e62fbb69404b9a9767eb2bacca77e46b8be432a2c6beba57042a7
+session.files.md 92f6dbb998bfd6a4ce762be71374f05fc71b4fa4670a0c1efa8dad6050727aab 7bbe93f6884dcbe200eafb3d4f9727cfde85676609dfd100dcb5142c782910dd
+```
+
+Matched synthetic Python seed trial: 71 WSL tests passed; required run 1 of this backup cycle. No live model, real intake, commit or push. Exact verified code/test sync:
+
+```text
+pipeline/knowledge_seed_trial.py d83e0ed1487ae31ce3b79d2955ad5746418196d509df9ad99efd016ab005e4e8 f5e4e522caeb709bac8b18244f1a089bdea598730291246dfd5cba16b598cf10
+tests/test_knowledge_seed_python.py absent fded1485d78287132d1c3549da75b6a33388b6cf1eedf61fcc2e3d7f57c78be7
+session.files.md 92f6dbb998bfd6a4ce762be71374f05fc71b4fa4670a0c1efa8dad6050727aab 71aa4dfe301c6f96b19115824524b24cbe4b085d60b3c63a4c1ad57bd95522d1
+```
+
+Verified bookkeeping SHA-256 (manifest is queued form):
+
+```text
+next.steps.md 0672ae33c67af091bc3a48c948d0a14cdf72ed32831486d10b83b4cef4bd8d2d
+development.unbacked.md 360ff7ca27242fb2b22255d8bfa7d568218867b71c7cc31cab9776165b675c1a
+session.files.md 627a8a8536063079f555a16c2d2190068ca4c7b96aef9439189dd8891224a2b8
+```
+
+GitHub main independently verified at `b07dbbb1088f129f450a56be93a3a8278d02315c`. Exact commit archived in the allowlist. Required-run counter closed at 10, reset to 0. No receipt-only commit. Pre-bookkeeping SHA-256:
+
+```text
+next.steps.md 81ed928bf5dda83dcbe580619042303fba1a14156f719b913a756007a7add5f9
+development.unbacked.md ac85a844ba3db1eb57de3326eb2cee974e6ebbab231008f1bd3de94f3560bdc2
+session.files.md 28e68115b3b7403b4c0ad64901d283afe3aab46ad10f017eb820b6e0ef82e97c
+```
 
 Exact record sync (manifest is queued form):
 

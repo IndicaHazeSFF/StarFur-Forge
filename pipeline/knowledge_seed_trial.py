@@ -91,6 +91,12 @@ class SeedReferenceTrial:
     citations: tuple[SeedTrialCitation, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class SeedReferenceComparison:
+    baseline: KnowledgeTrialRequest = field(repr=False)
+    seeded: SeedReferenceTrial
+
+
 def build_seed_reference_trial(
     collection: KnowledgeSeedCollection, *, domain: str, expected_collection_sha256: str,
     question: str, choices: tuple[tuple[str, str], ...],
@@ -107,6 +113,17 @@ def build_seed_reference_trial(
             excerpt.source_id, excerpt.chunk_id))
     request = build_knowledge_trial_request(question=question, choices=choices, evidence=tuple(evidence))
     return SeedReferenceTrial(selection.domain, selection.collection_sha256, request, tuple(citations))
+
+
+def build_seed_reference_comparison(
+    collection: KnowledgeSeedCollection, *, domain: str, expected_collection_sha256: str,
+    question: str, choices: tuple[tuple[str, str], ...],
+) -> SeedReferenceComparison:
+    """Hold the question, options and instruction fixed; vary only the references."""
+    seeded = build_seed_reference_trial(collection, domain=domain,
+        expected_collection_sha256=expected_collection_sha256, question=question, choices=choices)
+    baseline = build_knowledge_trial_request(question=question, choices=choices, evidence=())
+    return SeedReferenceComparison(baseline, seeded)
 
 
 def _unique_object(pairs):
