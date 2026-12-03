@@ -1,3 +1,11 @@
+## 2026-12-03 - Separate the active roadmap from completion history
+
+- Condensed the authoritative roadmap around remaining gates and kept the full prior text in [roadmap.complete.md](roadmap.complete.md) so mixed milestones retain their qualifications. Carried forward open gates for story replay, document intake, private workers, tools, and foreground performance; updated AGENTS to keep future requirements out of the archive. The living-memory guide and isolated SQLite adapter remain the reference and next implementation step. No feature was promoted or runtime behavior changed.
+
+## 2026-12-03 - Define the Core-owned memory timeline store
+
+- Documented scope, immutable corrections, atomic replay receipts and present-day authorization for historical reads. The first adapter is disposable and provider-free; production integration stays separate. No runtime code changed.
+
 ## 2026-12-03 - Verify temporal memory restart acceptance
 
 - Added a disposable SQLite round-trip for scoped temporal evidence, correction lineage, access revocation, and forgetting. All 48 focused provider-free WSL tests passed; no production persistence or recall changed.

@@ -2,7 +2,22 @@
 
 ## Active cycle
 
-Latest verified backup: `b07dbbb1088f129f450a56be93a3a8278d02315c`. These exact files are pending for the next authorized checkpoint:
+Include `roadmap.complete.md` in the next exact checkpoint:
+
+Latest verified backup: `9d9c874648da26a08024c6a722192fb0a538ff24`. Pending design and handoff files for the next authorized checkpoint:
+
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- docs/living-memory.md
+- roadmap.complete.md
+- AGENTS.md
+- ROADMAP.md
+- CHANGELOG.md
+
+## Closed cycle — living memory and seed pilots
+
+GitHub main and WSL HEAD verified at `9d9c874648da26a08024c6a722192fb0a538ff24`. Roger authorized the early checkpoint at 9 required runs. Exact backup set:
 
 - next.steps.md
 - development.unbacked.md

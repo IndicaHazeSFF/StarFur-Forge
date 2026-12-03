@@ -2,7 +2,20 @@
 
 ## Pending files
 
-None. Restart result records copied and hash-verified. No commit or push.
+None. Roadmap split, maintenance instructions, and memory-design reference hash-verified in WSL. Compared archive line-for-line with the pre-split roadmap and checked active links. No runtime test required.
+
+Exact design record sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md 776bd4c11fa238dbad64a3d7bd68dd57c49fc738f4db2a855c2faaffedf24eb2
+ROADMAP.md e7d3328b3a9c1030230a11628014625768df6105bad9888686b9e0d78a106ca7
+CHANGELOG.md eb6395da87a465f9e6fd829c18fb62f045b70cfd9dad16f50bba0f4f4169d569
+next.steps.md 61d05cb6d0248b720d68643c3052211fe3d7653141d3c2fed820c1c40796a9f5
+development.unbacked.md ce17650756d23a2567d84e249801594b479fa3518a892263e21df8a6bfd0a101
+session.files.md 7da1c7ea678815563c5fa3ebffcbd2218bdbbc5da549518620a6d95d47eed62f
+```
+
+Authorized backup: GitHub main and WSL HEAD verified at `9d9c874648da26a08024c6a722192fb0a538ff24`; 19 exact allowlisted paths; closed at 9 required runs. The following design-only record sync is not another commit or push.
 
 Exact restart result-record sync (manifest hash is its queued form):
 

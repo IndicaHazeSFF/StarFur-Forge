@@ -4,7 +4,7 @@
 
 **Checkpoint:** StarFur maintainer comparison passed 74 offline WSL tests and one live gate. Both arms chose the correct diagnosis and regression test; only seeded cited both required rules. Ollama unloaded. C8l stays parked.
 
-**Next:** [Living memory](docs/living-memory.md) before expanding the knowledge library. Pure selector and disposable scoped restart passed. Design the Core-owned timeline store boundary (write authority, atomic append/correction, and current access/forget enforcement) before production persistence. No implicit legacy migration or chat wiring. Park the hidden-revision maintainer fixture; prior comparison showed attribution, not an accuracy gain. Large-book intake is separate. Watchdog deferred; apartment pose wiring awaits reviewed art.
+**Next:** [Living memory](docs/living-memory.md) before expanding the knowledge library. Implement the [isolated timeline adapter](docs/living-memory.md#core-owned-timeline-store-boundary-design) on caller-supplied temporary SQLite only. Prove atomic append/correction, replay and current denial. No startup integration, migration or chat wiring. Let Roger know before any live model test; Fortnite may be running. Park the hidden-revision maintainer fixture; prior comparison showed attribution, not an accuracy gain. Large-book intake is separate.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -25,16 +25,16 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Verification and backup — never clear on recap rotation
 
-- Verified GitHub main and WSL HEAD: `b07dbbb1088f129f450a56be93a3a8278d02315c`. Latest cycle closed at 10 successful required runs; current counter 9. See exact allowlist and receipts.
+- Verified GitHub main and WSL HEAD: `9d9c874648da26a08024c6a722192fb0a538ff24`. Roger authorized the early backup at 9 successful required runs; current counter 0. New design and backup records are local and unpushed. See exact allowlist and receipts.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Disposable SQLite timeline reopen** — 48 provider-free WSL tests passed; history, ownership, and current visibility/forgetting held after reopen. No production storage.
-2. **Pure temporal selector** — 45 provider-free WSL tests passed; historical and current evidence selected by independent cutoffs, without storage or chat wiring.
-3. **Synthetic temporal history** — pinned five answers and validated the fixture; 41 provider-free WSL tests passed. No runtime behavior change.
-4. **Evidence replay and visibility** — 131 provider-free WSL tests passed; replay does not inflate confidence, hidden memories cannot steer production ranking.
-5. **Persona and adventure memory handoff** — documented storage, behavior preview and separate evidence for learning, resident continuity and adventure perspective. No wiring or required run.
+1. **Roadmap split** — [active gates](ROADMAP.md) and [completion history](roadmap.complete.md); no runtime change or required run.
+2. **Timeline store boundary** — design only: authority, immutable evidence, atomic replay and current access control; no required run.
+3. **Disposable SQLite timeline reopen** — 48 provider-free WSL tests passed; history, ownership, and current visibility/forgetting held after reopen. No production storage.
+4. **Pure temporal selector** — 45 provider-free WSL tests passed; historical and current evidence selected by independent cutoffs, without storage or chat wiring.
+5. **Synthetic temporal history** — pinned five answers and validated the fixture; 41 provider-free WSL tests passed. No runtime behavior change.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 
