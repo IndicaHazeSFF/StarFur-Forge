@@ -24,6 +24,58 @@ from pipeline import db
 
 
 class SharedMemoryVisibilityPolicyTests(unittest.TestCase):
+    def test_memory_introspection_reauthorizes_a_previous_selection(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "persona" / "default.md"
+        registry = load_persona_packages(path, [{
+            "persona_id": "murr", "display_name": "Murr", "persona_path": path,
+            "minimum_shared_memory_confidence": 0.8,
+        }])
+        for change in ("forget", "visibility", "after_lookup"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory, patch.object(
+                db, "DB_PATH", Path(directory) / "fixture.db",
+            ):
+                config = AssistantConfig("test-model", path, root / "config" / "assistant_policy.md",
+                                         "personal", 4, 2, "off", "off")
+                def session():
+                    return AssistantSession(
+                        config, registry.get("murr"), persona_registry=registry, policy="Policy",
+                        chat=lambda **kwargs: self.fail("Inspection denial must not call a provider"),
+                    )
+
+                a, b = session(), session()
+                proposed = db.upsert_assistant_memory_proposal({
+                    "subject": "StarFur", "summary": "Violet hatch review isn't a commit",
+                    "memory_type": "project_context", "importance": 0.9, "confidence": 0.9,
+                    "retention": "long_term",
+                }, observation_text="fixture: operator-reviewed evidence excerpt")
+                memory = db.approve_assistant_memory_proposal(proposed["proposal_id"])
+                key = memory["id"]
+                self.assertEqual(a._context_plan("violet hatch").selected_memory_ids, (key,))
+                permitted = a.explain_memory()
+                self.assertEqual(permitted["status"], "ok")
+                self.assertEqual(len(permitted["memories"][0]["evidence"]), 1)
+                denied = {"status": "no_match", "memories": []}
+                if change == "forget":
+                    self.assertIn("Forgotten", b.explicit_forget(str(key)))
+                elif change == "visibility":
+                    b.memory_updater(key, domain=b.config.domain, confidence=0.2)
+                else:
+                    retrieve = a._retrieve_shared_memories
+
+                    def hide_after_lookup(*args, **kwargs):
+                        hits = retrieve(*args, **kwargs)
+                        b.memory_updater(key, domain=b.config.domain, confidence=0.2)
+                        return hits
+
+                    with patch.object(a, "_retrieve_shared_memories", side_effect=hide_after_lookup):
+                        self.assertEqual(a.explain_memory("violet hatch"), denied)
+                self.assertEqual(a.explain_memory(), denied)
+                self.assertEqual(a.explain_memory("violet hatch"), denied)
+                self.assertIn("do not have an active canonical memory", a.respond("Why do you remember that?"))
+                # Operator inspection is a distinct path; the row is not erased.
+                self.assertIsNotNone(db.inspect_assistant_memory(key))
+
     def test_production_recall_filters_before_lexical_pruning_and_associations(self):
         root = Path(__file__).resolve().parents[1]
         path = root / "persona" / "default.md"

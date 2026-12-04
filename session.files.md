@@ -2,7 +2,191 @@
 
 ## Pending files
 
-None. Roadmap split, maintenance instructions, and memory-design reference hash-verified in WSL. Compared archive line-for-line with the pre-split roadmap and checked active links. No runtime test required.
+None. Atomic fixture and result records copied and hash-verified. Backup due at 10/10; no commit or push authorized. No live model.
+
+Exact atomic fixture result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md b248765021fd9ef678df7170f94a104e1b121a9d8ef9b441657e1bb9aa251ca4
+ ROADMAP.md 2922c7ab8e71c45d09edd64e5e224a45cfb728129c75fda853a89acae4bc7801
+ CHANGELOG.md 28d09ca0b92fe9f21bba43bf62cddc46733587a89218bf6e53573cea3f2fabb5
+ next.steps.md 5696d0991e46d410c1a8e0be280e640dff70517251016ecf925db934340b5a15
+ development.unbacked.md 5ea6fb3056f72697efbfe57bdd620af96145e65b811580c78b53c437b9fc2166
+ session.files.md 5170e2df0311c1fc1a6db2f9cb9a602d66690074aef8bcea73997746f5d24c3d
+```
+
+Required run 10: 48 provider-free WSL tests passed with ResourceWarning as error. No production linking or reset. Test SHA-256 `73cc80f89b06cf3e9e3a262df4b5d738e9147a7a9f704de3785ec8f3503c89f4`. Backup due; approval required.
+
+Exact legacy review result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md dd6d52351818c4a39b42881446a35d9aeaa76fe5e426f2b106a1df4cc30962ea
+ ROADMAP.md 0d68f8dffebdaeb4c25bdf0d3c46fcec43254794987e2912d8117e250def3b89
+ CHANGELOG.md e8772b9c24650d45eafcc465868c835b123bfaf7b6d26f6212e6748c298ddf71
+ next.steps.md f461a8f21e3b91a1cee6f87b202fe08cfabb38fb1e8d91ee120af313a4e18a3c
+ development.unbacked.md fabaa5bd412aabe53d7ca97c97099dae415cb899eee66281379f5c34313f2540
+ session.files.md 48ba959c9dc99c0424396a9a3f485f716935175d0439241f61545080930db75d
+```
+
+Required run 9: 45 provider-free WSL tests passed with ResourceWarning as error. Verified code and test hashes:
+
+```text
+pipeline/memory_legacy_link.py b361ddf61ab565d03909a4b6e1c4160c707b3b8cf1e2e57eaf5f15a7032b718c
+tests/test_memory_legacy_link.py 34d735112e38564a78f770b049c35fd9df7ede21a31852f844bbe3187214aa26
+```
+
+Exact history compatibility result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md bb58bb8d0e51627bdbbbc8c152427e8f9ae95763e8acb2d12825d2eb710bc7dd
+ ROADMAP.md eb57955316b18338b61941714cfe307c37e34910b6f0e57eba6a26e479c0be23
+ CHANGELOG.md 6cea5922c0cb5d6b367cc61e3294d8dc27f4ff2741096c298288244f361b0d3f
+ next.steps.md 1ef87fbcec21f68148b67bb062e75f60b49d22f1bd7ccc72af457eca3cf15388
+ development.unbacked.md 19ee69d94ed54d354ecc98ffe5996f2f585c8f0a9edf29c0c320276220268da3
+ session.files.md b8b091744997ba7bb985b420239a35cb3b4ab85b99fe3351acd9b62fe2e8aa8d
+```
+
+Required run 8: 53 provider-free WSL tests passed with ResourceWarning as error. Exact verified code and fixture hashes:
+
+```text
+ pipeline/memory_history_compat.py b9ba25b1fc50f29e7049804ae29184dabea09e1fb607883e129d7aa3f33e924a
+ tests/test_memory_history_compat.py a8f05fe56b5ce79a75a8e19d88a814d0c02e97116e7b2cebfd23d0aa878b1659
+```
+
+Exact stale-memory result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 02a8901c4f440ceb2119a6c88f2ba625ffc7928f584d0b96f7d39cb7d1c093b8
+ ROADMAP.md e7fb591b27dacefd1b166fd7cc81be9c94624dc24261bff0bfe492cbb5aaf79c
+ CHANGELOG.md 62750b29d6c8802d74009a878ea87261e8d06c9f600e799b2d86401edd40c029
+ next.steps.md de544ef1bac3cd1cacdb447c17974ab5b907fa15bf3eb74ebe465df291a7ffd6
+ development.unbacked.md 941159ac93ccdcc4304d29a714a3c24345ccab9cd5b801c51e4fe06bdabe85f7
+ session.files.md 906d71cd3e9200d543927ae1aeabc8d3a4d3e525c947e8bb114a29d2980c5ff6
+```
+
+Required run 7: 133 provider-free WSL tests passed with ResourceWarning as error. Verified code/test hashes:
+
+```text
+pipeline/db.py 1bfa0ecbe84a7b604d4026501db6cf2abfc7a47e89b9980653a0e4a87d54d4b6
+pipeline/assistant.py 02d1a59cd1821d4b704d4bbca021c8517ec2381cf7ec5b76366cb0e4c493f037
+tests/test_persona_visibility.py 34b68fc7a9976345b8e3517df811ce2aff6205c7427bcc1cac8b8caf89ba656d
+```
+
+Exact shared card contract result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 3ec2d551fe69990cf98d70abdb71d61fa43cbd5e626667c166aff4a30c4b0fc8
+ ROADMAP.md c6c20abef0eed3c4299ea03f218a5fee8a4f9840f0d2e46bae5f42e17ba791d9
+ CHANGELOG.md ec0010a36f309096a4468ef6ef6744c7ddca55b1dce0a65800c1256be0014f0d
+ next.steps.md fea6dc2adc1ebf3473c8bc4a4802818c05b61c60c4d9d1d0870fcd14393cb5f7
+ development.unbacked.md 991cb983f09f6e0c1e1c922e7e6c1c95aefd56e39c32b341ddec4368a8395233
+ session.files.md 7e0fcf2d1ba26080b6fb5c1a8090e2074b18fa6111584c20d59ed4c743d608ba
+ user.smokes.md a20c9d5d2a944d22cf10b13b980599fd6f144ddad778e97fa7b04d94425c3589
+```
+
+Required run 6 (integrated gate): 22 WSL Python tests and nine Windows Node browser mocks passed. Exact source/test hashes:
+
+```text
+presentation/memory-review-demo.html 3af1b44dd0552e1ec52e149221dee7b7c58f96d0c0f1d378182d42a1ac5d9db4
+tests/test_memory_review_demo.cjs 6b14fb53465bb83c93418ba27a20372eb0d2ea7eb1da48d37cb914c9248765f0
+tests/test_memory_review_card_contract.py 64e61e3455355ca02c81b7f7c41dd2a870c4c4976c7d7ad83eb73749a46b060e
+```
+
+Exact pairing result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md d0e6112f8b4853fc058abbcc7c05f63754ca02c733b6c079822d460d61cd2c71
+ ROADMAP.md 0d5f78842360baa53b319318844d1fe64f9bc63cccfaaeed13d3958a189904f1
+ CHANGELOG.md cedf887c79b5633e08ad320f5615ef88787b738b0e7fdc143be8a409dd2aa70b
+ next.steps.md 3ab2462fdb4183138485e2a8feea8f31d86cf428a87cc81ea31ea318ec847de1
+ development.unbacked.md 1aaa7aac25bc95ecfd0fdbf755b2fe219aead2f13e6d38a5cd80cc81cd2ec561
+ session.files.md ddcf494479dfd2d9438a5022ca05d4c2bff1b3fe351e7cf78c684bfbc99657da
+```
+
+Required run 5: 64 provider-free WSL tests passed with ResourceWarning as error. Pairing SHA-256 `323f88548ec75254b789f95096b78aa1cf0d7d97ef8beb596a186ececf0ec463`; test SHA-256 `dcd4129667da3922cef2204ba24a0e55f8c009de4580a08f15867a3b56b21d62`.
+
+Exact live-card review sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 0ff71206ad78f0c8bf6ce4200fd1357248e0dba25c77b2836c2c876ad91d8d1b
+ ROADMAP.md 7fc0f8630746474248062e1c784f5990fa5bac30bc68ebed51c93fde34a8132b
+ next.steps.md 700d52e55693a2fbd59a1ebb5fb4f4c623bc0f523b29b11b1d52c1983aec50e1
+ CHANGELOG.md 9b70bf71eea5e88298feadfeefa4b5e17d494002fef93fad9fa5030d92d325e7
+ session.files.md 69b0cf6cac489a6d8f2f23be6d7517d9e95e43824f53c83e7866d582cb6c0d38
+```
+
+Exact operator result sync (manifest hash is its queued form):
+
+```text
+ user.smokes.md b53a4fbd1ef63ad2bf5cfc5f73dd6e8ec879bf58ced77a53d4943b87d2c178d9
+ next.steps.md a7785094149b4180014c49d58eec5fddf3e7f858d8f3d524dbc327f7d1c3372b
+ session.files.md 428e5ecfe99b053aff7d6387b1e2872eba02506f9430e87196e3b3c961376777
+```
+
+Exact card result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md e13ab2bbf35d2fdcf4e42b88a52332c0edc32c140987b3ecdfefa9841b867a95
+ ROADMAP.md 43419a7018ba46c186037e5993a0a332c40eb927774fe43ca264eff6a0877482
+ CHANGELOG.md 6001387de2071078d824979bb3d7e1898d1e7b4847093a852060feab9e73ef08
+ next.steps.md 78e338cc2c1c4f657beeb34d5e11e57c66c31d6797ae58e8903f1fd985387908
+ development.unbacked.md 100ec79ffdf3afa0c03c284d4df28b51b12f514a639b2ab413dcdf0deecadb5a
+ session.files.md 873e1e1014baa5cbb94bc8ae5f1f4c5aacff6495ac101bc3e0817cb9ccfe89b3
+ user.smokes.md 8d9a5171be6751462465855e83c7bdfeaccc65fd62babebc6dfeb65111f9ae9c
+```
+
+Required run 4: eight Windows Node browser-mock tests passed; no Node in WSL. Fixture is WSL hash-verified. HTML SHA-256 `7b932072b6f89eac461b95344b0ad306c50b7a3e63e2fd76d81091fc251b92fc`; test SHA-256 `fbe741361b9be9dba6a66d9c41904332419957586581e4fb0e6a4faeab25e144`. Visual acceptance pending; no live model used.
+
+Exact synthetic demo result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md ad391ca97f470000b4b4f15ac095eefe93d54531841c35e26471bc5b1125b35c
+ ROADMAP.md 403cc3673a68344ceba52d2418ceaf4b4d09a09e4071fcba118886e27bd49b40
+ CHANGELOG.md 8ea4c139a9f3cb35b8ec52cf2ddec0831ec78934d57f7f8668c15e2a9c2c33fe
+ next.steps.md d7cbaa27252a6acbb0c9b6d1b4ca5fb0d2e67ad49264ebcb18769e74d9711059
+ development.unbacked.md 9adb797c38e23e3a72b73c8549df9512c496ffbbdff60d42938aabfe1d965df4
+ session.files.md 12b96cf641f1bb952fd3922c6bdd038a3c591c615dfb38a1a49a7154d5f762d2
+```
+
+Required run 3: 59 provider-free WSL tests passed with ResourceWarning as error. Demo SHA-256 `0e1faf4ed7635ec65613719f90ebe061246cceeac776ab32391ebf260de1a0b0`; test SHA-256 `bd08cbb0b5545e42d0cba8e1ab37f9cb5eaf7e1c9785b30f6fa17965e2a3d2a1`.
+
+Exact authority result-record sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md 5763609cad773c50f4c1366288971aed3a0f3c8021df965f22c5851d1f17ec3c
+ROADMAP.md 36630773753013d6e6d382a80a8624e1424f8feaaaaae30a645668e7b423ff61
+CHANGELOG.md bc147a3512594724851590f9829839f098b581d729f905c97a31605400284046
+next.steps.md a2ca94fb59598c5528a08596d415e24c90d5e5d0d0353d58ad3fba3ec69eb99f
+development.unbacked.md 6127d26ba42568417365b8e81a3c75672eda4346b45af6a73ab4be317707acbb
+session.files.md 4f8621b5ce11b9f0ec3f3853ece61e12a242e1455d6ff7b18641ba6edd8bbec6
+```
+
+Required run 2: 55 focused provider-free WSL tests passed, ResourceWarning treated as error. Bridge SHA-256 `ac866de4332998ac49c2861ef8701db044d596ae99d0dd66f0e5d74de86158db`; test SHA-256 `408be1633527af2e641a885e6c91e0dbe3997729edc614f19b50bb3ccfdf621c`.
+
+Exact authority-design sync (manifest hash is its queued form):
+
+```text
+docs/living-memory.md a21a02bf88a2c9cdc810abda045f1247fa7a247bebaf16140905228c3f017cf4
+ROADMAP.md 29f02bb73ec668c6b0cf832047b48e74ec776f60c1406f01ae4fb597028831bf
+CHANGELOG.md c6b31065ad20409201f9facb82223a2b38a99fea76e41f2df314d3930a425544
+next.steps.md e40eac88eb6ddcfe29b6d9fc9245476f3da7d8c18ced69aad0e7ef984099cf14
+development.unbacked.md d4cc3014cbc3420ce6a7ce8232251564f70d4648ccab72c60b05f9d926b7a61b
+session.files.md 4ad1123b93df0f986d755fd0917754363e9a4e29796449bca9ded1fa7989d1a7
+```
+
+Exact adapter result record sync (manifest hash is its queued form):
+
+```text
+ROADMAP.md 582eacf2ae0ead7dd86284d71e964272325c0c0c721cb3ce57cf0b832be83a6e
+CHANGELOG.md ae344ca0e21cf0854271836ad21e8905f2c89a3e90635bd665df48c0e4d4eb3a
+next.steps.md c4c30c1dc9ab0118e805a5a4227b57faecd6421326f21254d161f4ca90cc12ab
+development.unbacked.md 629878350202d680b56bf72710b6a8ed36c6d054480e5da42b165acb8ddf9596
+session.files.md 083d31f64d7740323db205f27e37f0721b23a3e4647363d28f6390baaa88a645
+```
+
+Required run 1: 51 focused provider-free WSL tests passed. Adapter SHA-256 `3348723d472f886d32668dbe6f69373bf84ea784dbc2e74f305381d575b814c8`; test SHA-256 `1577500f9577499aae67c6ed3b9ef09097177de7abb820b51a491dafd57b6f79`. No production access or model.
+
+Roadmap split, maintenance instructions and design backed up as `446dac0739820dbff4d1d3a0460c4bec8497e2cf`, verified on GitHub main. Compared archive line-for-line with the original and checked links. No runtime test required for the split.
 
 Exact design record sync (manifest hash is its queued form):
 

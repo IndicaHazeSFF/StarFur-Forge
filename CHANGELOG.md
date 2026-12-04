@@ -1,3 +1,51 @@
+## 2026-12-03 - Verify atomic legacy linking on disposable SQLite
+
+- A test-owned transaction commits reviewed evidence and its binding together, or leaves neither after a forced failure or stale review. 48 provider-free WSL tests passed. Production storage and existing memories remain untouched.
+
+## 2026-12-03 - Verify individual legacy memory review
+
+- Approved direction: no bulk rewrite; recall or reinforcement can only offer review of one legacy row. Added a pure contract for same-scope linking against separately dated evidence, exact confirmation and current source revision. 45 provider-free WSL tests passed. No linking, reset or migration of real memories.
+
+## 2026-12-03 - Verify legacy and dated memory compatibility
+
+- Disposable compatibility checks preserve legacy IDs and provenance, refuse historical answers from undated evidence, and prevent fallback to legacy after explicit timeline binding. 53 provider-free WSL tests passed; no production changes to memory or migration.
+
+## 2026-12-03 - Reauthorize cached memory before chat inspection
+
+- Check current canonical status and persona visibility in the same SQLite snapshot as the evidence read. A prior selection or ranked result can't redisclose a forgotten or hidden record. 133 provider-free WSL tests passed. Direct operator inspection and displayed transcript history are unchanged.
+
+## 2026-12-03 - Share one StarFur correction between card and pairing tests
+
+- The offline card and pairing contract now consume one embedded adventure-resource fixture. Tests reject mismatched evidence and distinguish historical belief from corrected recall. 22 WSL Python tests and nine Windows browser mocks passed as one integrated gate. No browser-to-Core route or production memory.
+
+## 2026-12-03 - Verify synthetic local memory-review pairing
+
+- Added an isolated single-operation pairing seam and StarFur adventure-schema fixture. Pairing and preview do not write; stale, altered, revoked, expired and replayed confirmations are refused. 64 provider-free WSL tests passed. No browser route, live data, or provider use.
+
+## 2026-12-03 - Compare live apartment memory authority options
+
+- Documented a CLI-only path versus an explicitly paired local apartment card with separate exact confirmation. The current snapshot and dashboard bearer do not grant memory write authority. Decision pending; no runtime, route, or data change.
+
+## 2026-12-03 - Prototype the apartment memory review card offline
+
+- Added a standalone, network-disabled synthetic correction card with exact confirmation, cancellation and expiry. Eight Windows Node browser-mock tests passed (four card, four apartment). Roger confirmed the separate CLI demo; real-browser card review remains pending. No endpoint, storage or model call.
+
+## 2026-12-03 - Preview timeline changes in a synthetic local CLI
+
+- Added an interactive-only demo for scoped append, correction and forgetting in an in-memory fixture. 59 provider-free WSL tests passed. The apartment card is the intended everyday follow-up; no production command, browser route, or model call added.
+
+## 2026-12-03 - Verify isolated timeline write authority
+
+- Added exact, expiring session confirmations and serialized commit/revoke arbitration for the disposable local bridge. 55 provider-free WSL tests passed. No production CLI, API, migration, or cross-process authority.
+
+## 2026-12-03 - Record the approved local-only timeline write boundary
+
+- Specified exact confirmation binding, current-policy replay checks, and commit/revocation ordering for the first isolated authority bridge. No runtime code, authorization mechanism, or production data changed.
+
+## 2026-12-03 - Verify the isolated SQLite memory timeline adapter
+
+- Added explicit test-owned initialization, immutable evidence append/correction, atomic replay identity, historical selection, and durable timeline forgetting. 51 provider-free WSL tests passed. The injected policy remains a test seam, not production authorization; no existing database or chat path changed.
+
 ## 2026-12-03 - Separate the active roadmap from completion history
 
 - Condensed the authoritative roadmap around remaining gates and kept the full prior text in [roadmap.complete.md](roadmap.complete.md) so mixed milestones retain their qualifications. Carried forward open gates for story replay, document intake, private workers, tools, and foreground performance; updated AGENTS to keep future requirements out of the archive. The living-memory guide and isolated SQLite adapter remain the reference and next implementation step. No feature was promoted or runtime behavior changed.

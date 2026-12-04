@@ -2,9 +2,38 @@
 
 ## Active cycle
 
-Include `roadmap.complete.md` in the next exact checkpoint:
+Latest verified backup: `446dac0739820dbff4d1d3a0460c4bec8497e2cf`. Pending adapter and handoff files for the next authorized checkpoint:
 
-Latest verified backup: `9d9c874648da26a08024c6a722192fb0a538ff24`. Pending design and handoff files for the next authorized checkpoint:
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- pipeline/memory_timeline_store.py
+- tests/test_memory_timeline_store.py
+- pipeline/memory_timeline_authority.py
+- tests/test_memory_timeline_authority.py
+- scripts/memory_timeline_local_demo.py
+- tests/test_memory_timeline_local_demo.py
+- presentation/memory-review-demo.html
+- tests/test_memory_review_demo.cjs
+- pipeline/memory_review_pairing.py
+- tests/test_memory_review_pairing.py
+- tests/test_memory_review_card_contract.py
+- pipeline/memory_history_compat.py
+- tests/test_memory_history_compat.py
+- pipeline/memory_legacy_link.py
+- tests/test_memory_legacy_link.py
+- tests/test_memory_legacy_link_atomic.py
+- pipeline/db.py
+- pipeline/assistant.py
+- tests/test_persona_visibility.py
+- user.smokes.md
+- docs/living-memory.md
+- ROADMAP.md
+- CHANGELOG.md
+
+## Closed cycle — active roadmap and historical archive
+
+GitHub main and WSL HEAD verified at `446dac0739820dbff4d1d3a0460c4bec8497e2cf`. Documentation-only checkpoint; no required run. Exact backup set:
 
 - next.steps.md
 - development.unbacked.md

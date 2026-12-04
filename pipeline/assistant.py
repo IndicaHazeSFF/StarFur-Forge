@@ -478,17 +478,19 @@ class AssistantSession:
         if type(self.retriever) is DeterministicMemoryRetriever:
             policy = self._shared_memory_visibility_policy()
 
-            def eligible(memory):
-                return (
-                    evaluate_shared_memory_visibility(policy, memory["confidence"]).visible
-                    and evaluate_shared_memory_scope_visibility(
-                        policy, memory.get("memory_type"), memory.get("visibility_scope"),
-                    ).visible
-                )
-
             if policy.minimum_shared_memory_confidence > 0 or policy.allowed_memory_scopes is not None:
-                kwargs["eligible"] = eligible
+                kwargs["eligible"] = lambda memory: self._canonical_memory_visible(policy, memory)
         return self.retriever.retrieve(query, domain=self.config.domain, limit=limit, **kwargs)
+
+    @staticmethod
+    def _canonical_memory_visible(policy, memory):
+        return (
+            memory["status"] == "active"
+            and evaluate_shared_memory_visibility(policy, memory["confidence"]).visible
+            and evaluate_shared_memory_scope_visibility(
+                policy, memory.get("memory_type"), memory.get("visibility_scope"),
+            ).visible
+        )
 
     def _apply_shared_memory_visibility(self, retrieved):
         """Filter already-ranked records without changing their ordering or scores."""
@@ -4553,7 +4555,14 @@ class AssistantSession:
             if query is not None:
                 retrieval_items, _ = self._apply_shared_memory_visibility(retrieval_items)
             target_ids = [item["memory"]["id"] for item in retrieval_items]
-            source_memories = {memory_id: inspect_assistant_memory(memory_id, domain=self.config.domain) for memory_id in target_ids}
+            policy = self._shared_memory_visibility_policy()
+            source_memories = {
+                memory_id: inspect_assistant_memory(
+                    memory_id, domain=self.config.domain,
+                    eligible=lambda memory: self._canonical_memory_visible(policy, memory),
+                )
+                for memory_id in target_ids[:self.config.max_memories]
+            }
         else:
             custom = self.memory_loader(domain=self.config.domain, status="active", limit=self.config.max_memories)
             custom_items, _ = self._apply_shared_memory_visibility(

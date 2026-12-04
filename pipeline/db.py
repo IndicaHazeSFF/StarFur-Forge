@@ -1237,12 +1237,18 @@ def approve_assistant_memory_proposal(proposal_id, domain="personal", reviewed_b
         connection.commit()
     return get_assistant_memory(memory_id, domain)
 
-def inspect_assistant_memory(memory_id, domain="personal"):
+def inspect_assistant_memory(memory_id, domain="personal", *, eligible=None):
     with transaction() as connection:
+        # Read the authorization inputs and evidence from one SQLite snapshot.
+        if eligible is not None:
+            connection.execute("BEGIN")
         memory = connection.execute("SELECT * FROM assistant_memories WHERE id = ? AND domain = ?", (memory_id, normalize_domain(domain))).fetchone()
         if not memory: return None
+        memory = dict(memory)
+        if eligible is not None and not eligible(memory):
+            return None
         evidence = connection.execute("SELECT id, proposal_id, memory_id, source, source_reference, evidence_hash, raw_excerpt, observed_at FROM assistant_memory_proposal_evidence WHERE memory_id = ? ORDER BY observed_at, id", (memory_id,)).fetchall()
-    return {"memory": dict(memory), "evidence": [dict(row) for row in evidence]}
+    return {"memory": memory, "evidence": [dict(row) for row in evidence]}
 
 def upsert_assistant_memory_proposal(proposal, domain="personal", source_reference=None, observation_text=None):
     domain = normalize_domain(domain)

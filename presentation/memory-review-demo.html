@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>StarFur — Synthetic memory review</title>
+<style>
+  :root { color-scheme: dark; color: #f4eef6; background: #1c1722; font: 1rem/1.55 system-ui, sans-serif; }
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 37rem; }
+  main { background: #2e2537; border: 1px solid #66546d; border-radius: 1rem; padding: 1.4rem; }
+  h1, h2 { line-height: 1.2; }
+  dt { font-weight: bold; }
+  dd { margin: 0 0 .5rem; }
+  button, input { font: inherit; padding: .5rem; margin: .3rem 0; }
+  input { display: block; box-sizing: border-box; max-width: 100%; }
+  :focus-visible { outline: 3px solid #f2ce8b; outline-offset: 2px; }
+  #status { min-height: 3em; }
+</style>
+</head>
+<body>
+<main>
+  <p><strong>Synthetic demo · no memory access</strong></p>
+  <h1>Review a memory correction</h1>
+  <p>Try the proposed apartment flow. Nothing connects to StarFur or survives this page.</p>
+  <button type="button" id="review">Review synthetic proposal</button>
+  <section id="preview" hidden aria-labelledby="preview-title">
+    <h2 id="preview-title">Proposed correction</h2>
+    <dl>
+      <dt>Owner and timeline</dt><dd id="scope"></dd>
+      <dt>Old belief</dt><dd id="old-value"></dd>
+      <dt>Corrected belief</dt><dd id="new-value"></dd>
+      <dt>Effective time</dt><dd id="effective"></dd>
+      <dt>Evidence</dt><dd id="source"></dd>
+    </dl>
+    <p>This preview expires after two minutes.</p>
+    <label for="phrase">Type <strong>CONFIRM DEMO</strong> to simulate accepting.</label>
+    <input id="phrase" autocomplete="off" spellcheck="false" maxlength="32">
+    <button type="button" id="apply" disabled>Simulate confirmation</button>
+    <button type="button" id="cancel">Cancel review</button>
+  </section>
+  <p id="status" role="status" aria-atomic="true">No proposal is open.</p>
+</main>
+<script type="application/json" id="demo-fixture">
+{
+  "namespace": "demo-persona",
+  "fact": "adventure-resource-review",
+  "operation": "review-001",
+  "predecessor": "E-001",
+  "record": "E-002",
+  "effective_at": "2042-01-01T12:00:00Z",
+  "evidence_ref": "fixture:starfur-adventure-resource-review",
+  "before": "A generated resource candidate updates the hatch as soon as it is reviewed.",
+  "after": "Review does not update the hatch. Core must stage and commit the approved change."
+}
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const review = el('review'), preview = el('preview'), phrase = el('phrase');
+const apply = el('apply'), cancel = el('cancel'), statusLine = el('status');
+const scenario = Object.freeze(JSON.parse(el('demo-fixture').textContent));
+el('scope').textContent = scenario.namespace + ' / ' + scenario.fact;
+el('old-value').textContent = scenario.before;
+el('new-value').textContent = scenario.after;
+el('effective').textContent = scenario.effective_at;
+el('source').textContent = scenario.evidence_ref;
+let deadline = null;
+let timer = null;
+function clearReview(message) {
+  deadline = null;
+  if (timer !== null) clearTimeout(timer);
+  timer = null;
+  phrase.value = '';
+  apply.disabled = true;
+  preview.hidden = true;
+  statusLine.textContent = message;
+}
+function active() {
+  if (deadline === null) return false;
+  if (performance.now() < deadline) return true;
+  clearReview('Preview expired. Review again before confirming.');
+  review.focus();
+  return false;
+}
+review.addEventListener('click', () => {
+  clearReview('Preview opened. No change has been made.');
+  deadline = performance.now() + 120000;
+  preview.hidden = false;
+  timer = setTimeout(active, 120000);
+  phrase.focus();
+});
+phrase.addEventListener('input', () => {
+  apply.disabled = !active() || phrase.value !== 'CONFIRM DEMO';
+});
+apply.addEventListener('click', () => {
+  if (!active() || phrase.value !== 'CONFIRM DEMO') return;
+  clearReview('Confirmed in this preview only. No real memory changed.');
+  review.focus();
+});
+cancel.addEventListener('click', () => {
+  clearReview('Review cancelled. No memory changed.');
+  review.focus();
+});
+window.addEventListener('pagehide', () => clearReview('Preview closed. Review again to confirm.'));
+</script>
+</body>
+</html>

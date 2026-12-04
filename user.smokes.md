@@ -1,5 +1,9 @@
 # Temporary operator smoke handoff
 
+**PASS (Roger-confirmed): synthetic timeline CLI confirmation.** `CONFIRM preview-001` returned “Applied to the synthetic fixture only. The in-memory database is discarded on exit.” Not production memory acceptance.
+
+**PASS (2026-12-03, Roger-confirmed): original standalone synthetic apartment memory review card, confirmation path.** Roger observed “Confirmed in this preview only. No real memory changed.” Real-browser readability, Cancel and refresh were not reported separately. The [updated fixture](presentation/memory-review-demo.html) now uses a StarFur resource example; its wording is browser-mock tested, not separately accepted by Roger. No live write route is approved.
+
 **FAIL (2026-12-02, Roger-confirmed): v3 PAIR-002 during Fortnite lobby.**
 Roger reported 150–200+ FPS before, 7–12 during, and recovery after. The first request timed out at 75.076 s; no other request was sent and unload verified. This is lobby-only coexistence evidence, not in-match acceptance, a controlled latency comparison, or resource attribution. Review foreground protection offline; no repeat on this approval.
 
