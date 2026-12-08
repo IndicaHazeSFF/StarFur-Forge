@@ -1,3 +1,7 @@
+## 2026-12-08 - Prove the GUI-backup reappraisal on disposable SQLite
+
+- One unchanged event supports distinct dated readings after reopen. Current visibility gates the trigger, cross-persona access denies, and repeated reads do not write. 19 focused WSL tests passed; ordinary-chat restart remains open.
+
 ## 2026-12-08 - Retire superseded audit notes after a verified restore
 
 - Verified all 10,282 Windows files by restoring and hashing the local RAR backup. Removed generated cache files with matching Python source and four unreferenced early audit/prototype notes. Kept active plans, linked evidence and runtime files. The private backup is ignored and never synchronized.

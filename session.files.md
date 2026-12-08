@@ -2,7 +2,20 @@
 
 ## Pending files
 
-Cleanup source sync verified; verify this result record before staging. WSL removed 748 cache files and the four backup-matched notes. 12 focused WSL tests passed with bytecode writing disabled.
+None. Exact GUI-backup fixture and result records verified in WSL.
+
+```text
+fdd9e62d00b1798a971df58ed4c6d5e34083a9fc662e3bed6233f5b283a466de session.files.md (queued form)
+0d4b5b26cd04de2251aa83252263d17b996adff6c2e86c548131ac493e3da2df next.steps.md
+6e098df3e7f4895404926957391bc64c6a950b6df55e8577fc35f745ad227ca8 development.unbacked.md
+5bbac8581c25ca767c75ba41ab7a8d9a00aed7e86b79cadadeb114674297ad43 docs/living-memory.md
+19490b9f2e14eaddf518c6feeb2da6e8a3ad8ae7b6f2b9a62311abd9d6d08664 ROADMAP.md
+6461cfdc504c97f2e688b00ec71db5616d2079daa4562bf99c72444f3ead1ae6 CHANGELOG.md
+```
+
+19 focused WSL tests passed with ResourceWarning as error. Fixture SHA-256 `4212290a8ae0b58554582225ce3bef18658d449d4b85e85f76089eebdfa75ba3`. Disposable database only; no provider, installed state or push.
+
+Cleanup published and verified at that commit. WSL removed 748 cache files and the four backup-matched notes. 12 focused WSL tests passed with bytecode writing disabled.
 
 ```text
 de4cb991c33a7056cfde013ddb8cc9df631cf5c80516aa8c2e8e59f4810d189e .gitignore

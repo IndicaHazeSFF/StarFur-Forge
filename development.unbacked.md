@@ -2,7 +2,19 @@
 
 ## Active cycle
 
-Latest verified backup: `7c0bd0a96d8ceab33437b83a54acf13bf00de650`. Active cleanup scope: these text files and four deletions only. Do not stage any cache files or the local backup:
+Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked GUI-backup reappraisal slice:
+
+- tests/test_memory_timeline_restart.py
+- docs/living-memory.md
+- ROADMAP.md
+- CHANGELOG.md
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+
+## Closed cycle — retire obsolete standalone notes
+
+Verified WSL and GitHub main at `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`, exactly the scope below:
 
 - .gitignore
 - CHANGELOG.md

@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next:** [Living memory](docs/living-memory.md) remains ahead of the knowledge library. Plan the narrow GUI-backup interpretation demo across restart. Do not move or expand unrelated systems for this proof. Installed writer stays disabled; no installed-data access, live schema, in-place restore, browser writes, bulk migration or reset.
+**Next:** [Living memory](docs/living-memory.md) remains ahead of the knowledge library. GUI-backup disposable reopen gate passed. Next prove bounded, read-only interpretation context through ordinary chat with a fake provider and test-owned state. No live comparison, installed writer, production schema or private data.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -26,16 +26,16 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 ## Verification and backup — never clear on recap rotation
 
 - Verified WSL commit and GitHub main: `c598d76f042bfc2231228ada13432963e42d9b83`. The exact 18-path batch closed the 10/10 cycle. Only local receipt updates are queued for the next slice; no receipt-only commit.
-- Prior bytecode untracking pushed at `7c0bd0a96d8ceab33437b83a54acf13bf00de650`. Windows `starfur.rar` restored and matched 10,282 file hashes. Windows and WSL cleanup passed 12 tests each. Backup stays private and local. Publish only the exact cleanup allowlist and verify the remote tip separately.
+- Cleanup commit `52f8329de0cbcb3b701b9d602ba8dd77e70254bc` verified on WSL and GitHub main. Windows `starfur.rar` restored and matched 10,282 file hashes; it stays private and ignored. Windows and WSL cleanup passed 12 tests each. Only local receipts are queued for the next slice.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the committed operation without retry.
-2. **Disposable WAL backup/restore** — 25 focused WSL tests passed. The restored file contained the committed timeline but not the then-open transaction.
-3. **WSL read-only readiness** — 25 focused tests passed, including real account and pinned fixture-store checks.
-4. **Synthetic writer admission** — 22 focused WSL tests passed; fake identity and store checks precede the writer spy.
-5. **Independent-process writer proof** — 17 focused tests passed in WSL. Role, ticket, ordering and unexpected-storage checks were fixture-only.
+1. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes. Local slice only, not pushed.
+2. **Repo cleanup** — verified backup restore and 12 tests on each platform; four standalone notes retired.
+3. **Bytecode hygiene** — 714 paths untracked from Git without touching local cache contents.
+4. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the commit without retry.
+5. **Disposable WAL backup/restore** — 25 focused WSL tests passed; restored only committed timeline data.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

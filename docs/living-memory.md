@@ -25,6 +25,10 @@ A correction changes what Murr believes happened. A **reappraisal** changes what
 
 **Planned acceptance:** keep one source event and preserve each dated, persona-scoped interpretation, linked to that event and to the later experience that prompted the new reading. After restart, “How did you take it on Monday?” must not borrow Friday's hindsight; “How do you see it now, and why?” should explain the change from evidence Murr may still access. If either source is forgotten or access is revoked, the explanation must not reveal it indirectly. Recalling either reading must not count as a second event, strengthen factual confidence, or apply a relationship adjustment again. Model wording alone cannot write a new reading.
 
+**First proof passed:** the [disposable SQLite fixture](../tests/test_memory_timeline_restart.py) reopens the unchanged Monday event with different dated readings. Friday cites the rescue; Monday contains no hindsight. Denied sources suppress the affected reading, and repeated reads leave the file bytes unchanged. This is not yet an Assistant restart or chat test.
+
+**Narrow demo gate:** one persona scope, deterministic retrieval and one-hop links, with ordinary chat consuming read-only context. After an Assistant restart, compare the same model in fresh chat, chat given the relevant transcript, and StarFur recovering the record without a retelling. Score then/now distinction, traceability and abstention. Embeddings, score tuning, durable personality stats and an installed writer are not prerequisites for this synthetic proof.
+
 ### Why one score isn't enough
 
 - **Recall strength:** how readily this memory comes to mind for this cue. It can fade with disuse and rise with a good cue or meaningful use. Fading lowers priority; it does not delete the record. Explicit forget, retention, and access rules still win.
