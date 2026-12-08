@@ -4,6 +4,18 @@
 
 No pending copy paths.
 
+## Installed reappraisal boundary review
+
+Exact documentation copies verified in WSL. Initial synced manifest hash included below. No source change or runtime test; installed wiring remains blocked pending review.
+
+```text
+52a7a83bacd576a3072b51c5c8141c34f20f5dfa6289cbb312b035931a149abd docs/memory-reuse.plan.md
+416fdd0eb2d4563879fc845448cb74baddafe24519bcf8160db2b2998978b5ba ROADMAP.md
+3ac5d8bfb9a79f1e4710f5115a295ca52dbac758ec2e04f143b4057ae861932f CHANGELOG.md
+ac79c8608982edc0d156110f164fbae6b957098f809e0ec9d33da4f2a1767ae8 next.steps.md
+97e4214a118c1fe5838e938441cf07f48c61f5f08f86e46c6c7a6bf20b9f4917 session.files.md
+```
+
 ## Memory reuse review and replay prototype
 
 Exact copies verified in WSL. The synced checkout passed 11 focused memory tests with ResourceWarning treated as an error. No live provider, installed data, or operator smoke; the production path is unchanged. Initial synced form of this manifest is included below.

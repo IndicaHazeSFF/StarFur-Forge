@@ -1,3 +1,7 @@
+## 2026-12-08 - Review installed reappraisal disclosure boundaries
+
+- Documented why a chat bearer, persona selection and local-control flag are not installed timeline grants; recorded trace, streaming, proposal and provider-routing risks plus the comparison rubric. No runtime changes.
+
 ## 2026-12-08 - Prove reappraisal context without replaying the evidence-bearing turn
 
 - A disposable fake-provider prototype checks the ordinary-chat outbound request for dated readings, source IDs and denials after revocation or from another fixture viewer. The visible reply is returned, but its entire exchange is omitted from replay; ordinary chat history still replays. No installed path changed.

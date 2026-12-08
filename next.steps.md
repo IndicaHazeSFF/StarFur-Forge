@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next:** review the installed-chat authority and replay boundary before wiring the timeline into production prompts. Freeze the matched comparison questions and evidence rubric separately; no live run or installed data access is authorized by the prototype.
+**Next / design gate:** review the [proposed installed-chat boundary](docs/memory-reuse.plan.md#installed-chat-review--activation-still-blocked): enrolled-owner terminal opt-in, one exact persona/timeline, local-only provider, buffered response, no replay/proposal/raw trace. The next implementation would be a detached provider-free contract. No installed wiring, data access, or live comparison is approved.
 
 **Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
