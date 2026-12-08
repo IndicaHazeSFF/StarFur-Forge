@@ -4,7 +4,9 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next:** [Living memory](docs/living-memory.md) remains ahead of the knowledge library. GUI-backup disposable reopen gate passed. Next prove bounded, read-only interpretation context through ordinary chat with a fake provider and test-owned state. No live comparison, installed writer, production schema or private data.
+**Next:** review the installed-chat authority and replay boundary before wiring the timeline into production prompts. Freeze the matched comparison questions and evidence rubric separately; no live run or installed data access is authorized by the prototype.
+
+**Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -31,11 +33,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes. Local slice only, not pushed.
-2. **Repo cleanup** — verified backup restore and 12 tests on each platform; four standalone notes retired.
-3. **Bytecode hygiene** — 714 paths untracked from Git without touching local cache contents.
-4. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the commit without retry.
-5. **Disposable WAL backup/restore** — 25 focused WSL tests passed; restored only committed timeline data.
+1. **Ordinary-chat reappraisal prototype** — 11 focused tests passed on Windows source under WSL Python; no evidence-bearing replay, live model or installed wiring.
+2. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes. Local slice only, not pushed.
+3. **Repo cleanup** — verified backup restore and 12 tests on each platform; four standalone notes retired.
+4. **Bytecode hygiene** — 714 paths untracked from Git without touching local cache contents.
+5. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the commit without retry.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

@@ -1,3 +1,11 @@
+## 2026-12-08 - Prove reappraisal context without replaying the evidence-bearing turn
+
+- A disposable fake-provider prototype checks the ordinary-chat outbound request for dated readings, source IDs and denials after revocation or from another fixture viewer. The visible reply is returned, but its entire exchange is omitted from replay; ordinary chat history still replays. No installed path changed.
+
+## 2026-12-08 - Review reuse for the reappraisal demo
+
+- Keep the existing SQLite timeline; borrow temporal provenance and benchmark design. Specified the first synthetic ordinary-chat context check without adding dependencies or runtime authority.
+
 ## 2026-12-08 - Prove the GUI-backup reappraisal on disposable SQLite
 
 - One unchanged event supports distinct dated readings after reopen. Current visibility gates the trigger, cross-persona access denies, and repeated reads do not write. 19 focused WSL tests passed; ordinary-chat restart remains open.

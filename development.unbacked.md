@@ -5,6 +5,7 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked GUI-backup reappraisal slice:
 
 - tests/test_memory_timeline_restart.py
+- docs/memory-reuse.plan.md
 - docs/living-memory.md
 - ROADMAP.md
 - CHANGELOG.md

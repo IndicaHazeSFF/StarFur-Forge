@@ -2,7 +2,21 @@
 
 ## Pending files
 
-None. Exact GUI-backup fixture and result records verified in WSL.
+No pending copy paths.
+
+## Memory reuse review and replay prototype
+
+Exact copies verified in WSL. The synced checkout passed 11 focused memory tests with ResourceWarning treated as an error. No live provider, installed data, or operator smoke; the production path is unchanged. Initial synced form of this manifest is included below.
+
+```text
+c8f7f38d162439d0362c0cea1b529895f234937e5c3ba0790386d488cf459b24 docs/memory-reuse.plan.md
+9475386a5029e27c071a95d8033a5f52c180897c39314bf84953e24fd37d9c16 ROADMAP.md
+f222e481b5e37449d3c7f45d0ee5ffeb4d37d28a32b0e244869c7482523fb8ba CHANGELOG.md
+4170e051e2c4e2084ec2f6ccffc4daf7a85e77ddefaf25e0f374a99f4488e394 development.unbacked.md
+53642daa47956bff218560180b419ab3b6a454a31892f93bd19c4c8a33fa86b8 next.steps.md
+25278de3fab911d3f40eeb3bcf6cecd4386b08e475dd1a7b502d742a0bb10190 session.files.md
+9a5c9e229ee269e43e487216d6523ed3ff7ab7d49838dc30bd1f2ca4431adfee tests/test_memory_timeline_restart.py
+```
 
 ```text
 fdd9e62d00b1798a971df58ed4c6d5e34083a9fc662e3bed6233f5b283a466de session.files.md (queued form)

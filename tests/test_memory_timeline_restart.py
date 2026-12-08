@@ -1,6 +1,7 @@
 """Disposable SQLite lifecycle fixture, not a production persistence adapter."""
 
 from contextlib import closing
+from dataclasses import replace
 import json
 from pathlib import Path
 import sqlite3
@@ -137,6 +138,10 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
                 )
 
     def reopen_read(self, cutoff, *, viewer="persona:murr"):
+        row = self.read_evidence(cutoff, cutoff, viewer=viewer)
+        return row[:3] if row else None
+
+    def read_evidence(self, effective, known, *, viewer):
         with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True,
                                      isolation_level=None)) as db:
             store = MemoryTimelineStore(
@@ -147,12 +152,13 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
             # suppresses this view, not just the source text or the link.
             with store._transaction(write=False):
                 selected = store._select_in_transaction(
-                    self.SCOPE, effective_as_of=cutoff, known_as_of=cutoff,
+                    self.SCOPE, effective_as_of=effective, known_as_of=known,
                 )
                 if selected is None:
                     return None
                 return db.execute("""
-                    SELECT r.reading, original.activity, reason.activity
+                    SELECT r.reading, original.activity, reason.activity,
+                           r.id, original.id, reason.id
                     FROM fixture_readings r
                     JOIN fixture_events original ON original.id = r.subject
                     LEFT JOIN fixture_events reason ON reason.id = r.trigger
@@ -160,12 +166,120 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
                       AND original.observed <= ?
                       AND (r.trigger IS NULL OR
                            (reason.owner = ? AND reason.visible = 1 AND reason.observed <= ?))
-                """, (selected.record_id, viewer, cutoff.isoformat(), viewer, cutoff.isoformat())).fetchone()
+                """, (selected.record_id, viewer, min(effective, known).isoformat(),
+                      viewer, min(effective, known).isoformat())).fetchone()
+
+    def test_ordinary_chat_fixture_withholds_evidence_bearing_exchange_from_replay(self):
+        from pipeline.application import AssistantApplication
+        from pipeline.assistant import AssistantConfig, AssistantSession
+
+        then = "How did you take it on Monday?"
+        now = "How do you see it now?"
+        later = "Can you clarify?"
+        neutral = "What is two plus two?"
+        root = self.path.parent
+        config = AssistantConfig("fixture", root / "persona.md", root / "policy.md",
+                                 "personal", 8, 2, "off", "off",
+                                 adventure_root=root / "adventures")
+        read_evidence = self.read_evidence
+        cutoffs = {then: self.MONDAY, now: self.FRIDAY, later: self.FRIDAY}
+        requests = []
+        reply_echo = "I appreciate having a way back (appreciates-backup)."
+
+        def fake_chat(**kwargs):
+            messages = kwargs["messages"]
+            requests.append(messages)
+            reply = reply_echo if "appreciates-backup" in messages[0]["content"] else "Fixture reply."
+            return {"message": {"content": reply}}
+
+        def unexpected_write(*args, **kwargs):
+            self.fail("The read-only fixture attempted a memory or proposal write.")
+
+        class FixtureSession(AssistantSession):
+            # Prototype only: viewer is pinned in the fixture, not from chat.
+            def _context_plan(self, user_text, **kwargs):
+                plan = super()._context_plan(user_text, **kwargs)
+                cutoff = cutoffs.get(user_text)
+                evidence = read_evidence(cutoff, cutoff, viewer=self.fixture_viewer) if cutoff else None
+                if not evidence:
+                    return plan
+                reading, event, trigger, reading_id, event_id, trigger_id = evidence
+                section = (f"Observed event [{event_id}]: {event}\n"
+                           f"Murr's interpretation [{reading_id}] as of {cutoff.date()}: {reading}")
+                if trigger:
+                    section += f"\nLater observed event [{trigger_id}]: {trigger}"
+                if len(section) > 1024:
+                    raise ValueError("Synthetic evidence exceeds its character budget.")
+                self._fixture_evidence_sent = True
+                system, *rest = plan.messages
+                return replace(plan, messages=(
+                    {**system, "content": system["content"] + "\n\nSYNTHETIC TIMELINE DATA\n" + section},
+                    *rest,
+                ))
+
+            def respond(self, user_text, **kwargs):
+                replay_before_turn = self.messages[:]
+                self._fixture_evidence_sent = False
+                try:
+                    return super().respond(user_text, **kwargs)
+                finally:
+                    if self._fixture_evidence_sent:
+                        self.messages = replay_before_turn
+
+        def open_app(viewer="persona:murr"):
+            session = FixtureSession(config, "Synthetic persona", policy="Synthetic test policy.",
+                                     chat=fake_chat, memory_loader=lambda **_: [],
+                                     memory_creator=unexpected_write, memory_updater=unexpected_write,
+                                     proposal_creator=unexpected_write)
+            session.fixture_viewer = viewer
+            return AssistantApplication(session, proposal_creator=unexpected_write), session
+
+        before = self.path.read_bytes()
+        historical, _ = open_app()
+        historical.respond_completion(then)
+        monday = requests[-1][0]["content"]
+        self.assertIn("Observed event [backup-request]", monday)
+        self.assertIn("interpretation [felt-doubted]", monday)
+        self.assertNotIn("appreciates-backup", monday)
+        self.assertNotIn("backup-saved-work", monday)
+
+        current, session = open_app()
+        state_before = (session.persona_state, session.persona_development_state)
+        current.respond_completion(neutral)
+        for _ in range(2):
+            self.assertEqual(current.respond_completion(now).content, reply_echo)
+            friday = requests[-1][0]["content"]
+            self.assertIn("Observed event [backup-request]", friday)
+            self.assertIn("interpretation [appreciates-backup]", friday)
+            self.assertIn("Later observed event [backup-saved-work]", friday)
+            self.assertNotIn("felt-doubted", friday)
+            self.assertIn({"role": "user", "content": neutral}, requests[-1])
+            self.assertNotIn({"role": "assistant", "content": reply_echo}, requests[-1])
+            self.assertEqual(sum(message["content"] == now for message in requests[-1]), 1)
+        self.assertEqual(self.path.read_bytes(), before)
+
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE fixture_events SET visible=0 WHERE id='backup-saved-work'")
+        after_revocation = self.path.read_bytes()
+        different_persona, _ = open_app("persona:other")
+        for app, question in ((current, later), (different_persona, then)):
+            app.respond_completion(question)
+            outbound = "\n".join(message["content"] for message in requests[-1])
+            for forbidden in ("backup-request", "felt-doubted", "appreciates-backup",
+                              "backup-saved-work", "way back",
+                              "Roger asked for a backup before editing the GUI.", now):
+                self.assertNotIn(forbidden, outbound)
+        self.assertEqual(self.path.read_bytes(), after_revocation)
+        self.assertEqual((session.persona_state, session.persona_development_state), state_before)
 
     def test_reopen_keeps_same_event_and_different_readings_without_writing(self):
         original = "Roger asked for a backup before editing the GUI."
         before = self.path.read_bytes()
         self.assertEqual(self.reopen_read(self.MONDAY), ("I felt doubted.", original, None))
+        self.assertEqual(
+            self.read_evidence(self.FRIDAY, self.MONDAY, viewer="persona:murr")[:3],
+            ("I felt doubted.", original, None),
+        )
         current = ("I appreciate having a way back.", original,
                    "The backup recovered the work after an edit failed.")
         self.assertEqual(self.reopen_read(self.FRIDAY), current)

@@ -14,7 +14,7 @@ Start with the [current handoff](next.steps.md) for the exact next slice, stop c
 
 **Continuity gate for recall and resident development:** [How Murr's interpretation changes](docs/living-memory.md#how-murrs-interpretation-changes). Show her original and later readings of one unchanged event after restart, without rewriting the event, importing hindsight into the earlier answer, or treating reflection as new factual evidence.
 
-**First memory demo:** take the GUI-backup case through ordinary chat across restart, after a provider-free context check. Compare fresh chat, transcript-provided chat, and StarFur retrieval with the same model. Use one persona scope and test cross-scope denial. Defer embeddings and stat tuning for this gate; the apartment remains the first product milestone.
+**First memory demo:** the [disposable chat prototype](docs/memory-reuse.plan.md) checks outbound dated evidence and withholds evidence-bearing exchanges from replay. Installed prompt wiring and the ordinary-chat process-restart gate remain open. Compare fresh chat, transcript-provided chat, and StarFur retrieval with the same model only after that boundary is approved. Use one persona scope and test cross-scope denial. Defer embeddings and stat tuning for this gate; the apartment remains the first product milestone.
 
 | Order | Remaining work | Gate before moving on |
 |---|---|---|
