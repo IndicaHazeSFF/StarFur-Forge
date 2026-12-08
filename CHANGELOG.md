@@ -1,3 +1,64 @@
+## 2026-12-08 - Commit each verified slice
+
+- Replaced the ten-check commit cadence with one exact commit per verified slice. Keep furry subjects with a subsystem prefix and a description of what changed. Push approval and out-of-scope file handling remain separate.
+- Final old-cadence gate: full provider-free WSL discovery passed (1,894 tests ran; one skipped), with bytecode writes disabled.
+
+## 2026-12-05 - Reconcile a lost post-commit reply on disposable SQLite
+
+- A test-owned writer exited after committing. A separately authorized receipt check found one exact committed operation without replay; later revocation hid it. 26 focused WSL tests passed. Installed writer remains disabled.
+
+## 2026-12-04 - Verify disposable timeline backup and fresh restore
+
+- SQLite backup captured committed WAL state and excluded an in-flight write. A fresh restore passed integrity, schema and timeline selection checks. 25 focused WSL tests passed. No installed files or in-place restore.
+
+## 2026-12-04 - Verify WSL read-only writer readiness on a fixture
+
+- Checked real/effective account matching against disposable enrollment, read-only schema inspection and refusal of replaced or linked files. 25 focused tests passed. No installed store or OS configuration changed.
+
+## 2026-12-04 - Verify synthetic writer admission ordering
+
+- Fake owner, ingress, freshness, store and schema checks deny before the writer spy; an exact match reaches only the spy. 22 focused provider-free WSL tests passed. No platform adapter, installed storage or runtime route.
+
+## 2026-12-04 - Specify trusted local timeline writer admission
+
+- Documented approved CLI-first direction, enrolled OS principal and store binding, exact confirmation, and separate schema and recovery gates. No runtime behavior changed.
+
+## 2026-12-04 - Exercise synthetic writer ownership across WSL processes
+
+- Verified the private test channel, wrong-role denial, contention, revocation, fresh confirmation after restart, and unexpected-storage refusal in the scoped 17-test run. No installed writer, model or runtime data.
+
+## 2026-12-04 - Specify the disposable writer ownership gate
+
+- Proposed a harness-owned SQLite fixture and process-instance control channel for a later independent-process proof. No launch, runtime authority or schema change. Recorded standing exact-backup authorization at ten successful required checks.
+
+## 2026-12-04 - Roadmap a reusable tool extension gate
+
+- Require one provider-free adapter fixture and a shared broker test harness before expanding the tool catalog. New authority still requires a separate review. Planning only.
+
+## 2026-12-04 - Define visible apartment continuity
+
+- Added a later interrupt/resume/restart acceptance scene, invited rituals, project-specific choices and virtual-room etiquette. Greetings do not require sensing or identifying anyone. Planning only; memory wiring remains first.
+
+## 2026-12-04 - Distinguish hindsight from factual correction
+
+- Added a planned living-memory acceptance case: Murr can explain how later experience changed her reading of the same event. No runtime change.
+
+## 2026-12-04 - Verify durable writer ordering on disposable SQLite
+
+- Two independent connections verified transaction-checked revocation, lock contention, reopen without restored confirmation, and idempotent versus conflicting replay. 47 provider-free WSL tests passed. Policy storage is test-only; no production schema or route.
+
+## 2026-12-04 - Define the durable timeline writer decision
+
+- Compared a designated local writer using transaction-checked policy revisions against a separate authority service. Identified revoke/commit ordering, restart and contention gates for disposable SQLite. Recorded Roger's prior synthetic terminal pass; no runtime authority or schema changed.
+
+## 2026-12-04 - Exercise timeline review through the real local dispatcher
+
+- Added a dedicated, interactive synthetic mode with in-memory SQLite and exact expiring confirmation. Shared ingress, mixed controls and normal runtime options are refused. 158 focused provider-free WSL tests passed. No production storage, browser route or model call.
+
+## 2026-12-04 - Compose legacy binding and timeline selection in isolated SQLite
+
+- The isolated adapter owns commit, rollback, exact retry and the current-policy read snapshot. Denied, changed and forgotten bindings never fall back to legacy. 55 provider-free WSL tests passed; no live state or runtime route changed.
+
 ## 2026-12-03 - Verify atomic legacy linking on disposable SQLite
 
 - A test-owned transaction commits reviewed evidence and its binding together, or leaves neither after a forced failure or stale review. 48 provider-free WSL tests passed. Production storage and existing memories remain untouched.

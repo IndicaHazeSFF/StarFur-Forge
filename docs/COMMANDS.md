@@ -570,6 +570,17 @@ Only `temperature`, `top_k`, `top_p`, and `seed` are accepted to prevent silent 
 
 ## Assistant Memory Associations
 
+### Synthetic timeline review (developer smoke)
+
+Run `python3 -B starfur.py assistant --synthetic-memory-review` from the repository root in an interactive terminal. This mutually excludes normal Assistant runtime flags. The fixture uses SQLite in memory and never loads the configured database or a model.
+
+1. `timeline status` — expect `legacy_undated`.
+2. `timeline preview` — inspect the one StarFur hatch-review binding. It makes no change.
+3. Copy the exact `timeline confirm …` command shown in the preview. It expires after two minutes and is invalidated by reopening/cancelling the preview or using it.
+4. `timeline status` — expect `timeline` after a successful confirm. `quit` discards the database.
+
+`timeline cancel` discards the pending preview. Ordinary Assistant and API requests cannot use these controls; this isn't a production timeline editor.
+
 Assistant-memory associations are currently an engine/API foundation rather than an interactive command. They link two active assistant memories within one domain using explicit provenance, type, and bounded strength. Retrieval may include one-hop related context only when one endpoint directly matches the user request; `context stats` shows the association contribution in its retrieval reasons. Associations are never inferred or mutated during normal chat.
 
 ## External Web UI API

@@ -2,7 +2,155 @@
 
 ## Pending files
 
-None. Atomic fixture and result records copied and hash-verified. Backup due at 10/10; no commit or push authorized. No live model.
+None from the checkpoint source sync. Result-record sync must be verified before staging. All bytecode excluded.
+
+Required run 10: full WSL discovery passed with ResourceWarning as error and bytecode writes disabled (1,894 tests ran; one skipped).
+
+```text
+e0249f0d208e5fce91cf12b668fc5475ca473fb20bbf5efede867e076b4332c4 docs/living-memory.md
+72acb4b922ade63df4a21db9d7f3f71dee40456a2f2e0f10985f611816a386f5 ROADMAP.md
+1512d28e9465e6a5104ff1e0bcadc6c4554b057fd4b0eb311c00c4fd3f8d5c54 CHANGELOG.md
+fc8e7e6025925e186e32722e2e2ae202c0953d37476e5d7224e4bb6f4440eca2 AGENTS.md
+b4f197ed0170f879cda78c3fa196a7cbbb694ac503fd60a2b7b09764936042cf next.steps.md
+f310177151650bda249ab70dfa7872a554c6b9eda2f48fdfe55a1e48580ed018 session.files.md (queued form)
+```
+
+Required run 9: 26 focused WSL tests passed with ResourceWarning as error. Fixture SHA-256 `2354cbf800eaf3f8c623538607de52794753edb908a32d08990c6551d74d4f3d`. The WSL bytecode changes observed during backup preflight are out of scope; left untouched.
+
+```text
+64f30ad3d819fa5da4f922a303bc22e6f95699f7dc1cec285aae85a44824869e docs/living-memory.md
+c7d7f8580cce6a2e7180ff8c64e347b7887b219bf824eb2e22c8000b2ef6d6cd ROADMAP.md
+d5308f23ab9a5b254714670c68e286cc0c86306564c082d88e4a694a7763c960 CHANGELOG.md
+6c507d16e9e84cdbbf74e0d56dc63dc25b2cb13f6b5537a0edc2e97001d46a69 next.steps.md
+521abd57d6d9fa4d61de7990a85c450aa692c604ae067540f9f10393f0ed0357 session.files.md (queued form)
+```
+
+Required run 8: 25 focused WSL tests passed with ResourceWarning as error. Fixture SHA-256 `b8a69178187e781f2ce8fe4326384f98d860b20b1d13e5604668b75118e42530`. Initial test fixture reused an effective timestamp; corrected the fixture before the successful rerun.
+
+```text
+02dfc2f9870aae7a94756fec04fe175f8beba2032ccb7c97772c88016850ad6f docs/living-memory.md
+f73cc4480ef86a3d30e3c8e1d1cea3000001e751bfe7a5e430ebf10b0d8a7924 ROADMAP.md
+529751307e47c3389c74a35115656804268490837e981b44e21c0800f87f2b8d CHANGELOG.md
+769d12da17e05c6c9f0e9ea7a2fe5112ce05b7c587a824475bd3f29584256803 next.steps.md
+611d7348cb354208bf78efef30dcff4469346f7614057de6e0c2c44c4c12ecea session.files.md (queued form)
+```
+
+Required run 7: 25 focused WSL tests passed with ResourceWarning as error. Fixture SHA-256 `7d9a809ed432c0ac47a666854cc081554fc01df02cb7c14bbdc6724e4c0ac058`.
+
+```text
+2fc80aae04ba50acf9fe54d9168c6a515469909b337ba94a61440df6db73346d docs/living-memory.md
+560ec6fbccf49c5aaf2d7e8849129fafd3b112662d28e2beb99d0527aa2c47b1 ROADMAP.md
+a07a253a4f60f5f42e19fb7ee2a9fc0e1a31502a4f7db3a6dac16049d8ac8e67 CHANGELOG.md
+10c7b9dc51df2ef14e6c264c360ff7a83237e9a6399922e6be548c69ae5406c4 next.steps.md
+78512254c9173b9c60b177b97c97afc5f262c0290f7aefc01993eb2a9315d65b session.files.md (queued form)
+```
+
+Required run 6: 22 provider-free WSL tests passed with ResourceWarning as error. Fixture SHA-256 `d05bd8a1a2f95a478fe455be11ac32744aa3f77f6bcea74f4ad88c30c4f30f33`.
+
+```text
+4e325745daad6aadee776df645939893285a6598ef9e8e8360c95bdd7601480d docs/living-memory.md
+50faecd21d90c6791eaf08a6b0ce452aa78fec34bdbb7639129b7f8b09b5bcc4 ROADMAP.md
+8a9374adcce5f185a693729ec7f19a602b7c2ab7bedf71842e59cb2754c035d6 CHANGELOG.md
+5e2338195c465ef3b3b3b1c2b3ec9373358ea33625a12cadf5199560b2d52258 next.steps.md
+df66aae9361c761389518997f9277845bc03446a882c55a25ff66463e8556acc session.files.md (queued form)
+```
+
+```text
+01cbd184db57b5e078123846ae7c822e93a3d9a0204cbf33976aac7380f1abc6 docs/living-memory.md
+7a5bf334ad46d44c172d1e75a235f04f95ff380b298f75698ccb96657eb4c091 ROADMAP.md
+ab1f845c01794254ed4e9f8a1e7b9f766ffed0740c97f11719c70fc87909a115 CHANGELOG.md
+c140032f867be26d11feb21dbeac67ff4b2de35dbd87201b8225533cd7b914a6 next.steps.md
+91ad17bf92653039de85822a6042ce685e217d381b86fa3dc5513bdf004437d9 session.files.md (queued form)
+```
+
+Required run 5: 17 focused WSL tests passed with ResourceWarning as error. Fixture SHA-256 `cd2045e585c9b5e806bd45a687379bcf36fb0ed4af3d39aa2087dc85a0ab4ec5`. First run failed in setup because the test fixture lacked a required clock; corrected before the successful rerun. Disposable data only.
+
+```text
+9f431ced090a5586aae282f0227379d4c4db0773cc2708e2f76fa5df01fad662 docs/living-memory.md
+5d69e15b92fd54840bdc5249fcef8374c06462318b9ecd24d0631113fdc9c110 ROADMAP.md
+84584add3dd600d615f94f415e5966ac68997c7de862b298ee4170980f6a17aa CHANGELOG.md
+60a39af94682b01f7bd5d7f933825b45c6f148723ed73f61db34ee042be6c4af AGENTS.md
+3c47244fd7053a04495fdd478bbedab59abe02ee3046b968dc791c8130895b91 next.steps.md
+514f0e494fb66d59aedd369fb918ab3e02f3726bacba55c33b426e8143721fac development.unbacked.md
+939c609c4a4b002da0fe0ecba1c18d169b033239b1968f749e8fed01fe8171d3 session.files.md (queued form)
+```
+
+Exact durable writer result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 8444f47ee0c67853ca731bf084d40c08a27409a3c8cf96d867b299c867ec2890
+ ROADMAP.md 767c5bb1bd90da50945b1de32296154acd37c1127f29c2957f6b48ca5f44a9f6
+ CHANGELOG.md 4e0aeb6884938c092d426139bf604261dd4918ee48b4d8148bebe2ad4631721a
+ next.steps.md ddd49dd9adaceed0f3ba9950911843336ece6c3fec4600390473ec6bc64e5d83
+ development.unbacked.md dde3417ba4318c8d06c07f16b16539a28fbe6a89537ac06cd111e9957151a0f3
+ session.files.md a4cf60cd88ec60f346769fa2b25a3692a2661c0131750b49e3f2079efa4265ad
+```
+
+Required run 4: 47 provider-free WSL tests passed with ResourceWarning as error. Verified fixture SHA-256 `175e25c62f2410f30e535b082cf8c3c8e85c4a93abaa59cf404a0bfee314f06a`. No installed database, model or native multiprocess run.
+
+Exact durable writer design sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 8e6620b92e985271a5be3bab0b22e2b651b8ce3bc6b36b385fcab48e1b03b807
+ ROADMAP.md eef874178ec30de2734424b7bb5f91bd4dac453f2b46154e001c91d212b5dc15
+ next.steps.md c317554c91961ad598463f861b1f5f2764a5e295225e120a2d6c882812bdc7cf
+ CHANGELOG.md 8d362da531097c41b3b3116961fb214c39836a9cd9e5f6de4cd40ba7cf4f30a1
+ session.files.md 86a08a811c5d5825c4714dd777722e04ec4e4d3a48ce17aec58099af166034cb
+```
+
+Exact operator smoke record sync (manifest hash is its queued form):
+
+```text
+ user.smokes.md 462bc740e314af323c7605ff32329d41fec3323fba7fbc1790c26558b6d06db3
+ next.steps.md 8e47095240960803dd41a040b8a600a43c49d016dc910568cd5f00951d662f14
+ session.files.md f2cb19a16fe021692b39fa970d955ca43a840c1443e7333126b5965023d84dd6
+```
+
+Required run 3: Roger confirmed successful synthetic timeline status and refusal on replay. No production data, model, commit or push.
+
+Exact synthetic dispatcher result sync (manifest hash is its queued form):
+
+```text
+ docs/COMMANDS.md 39260ad349d1cf05af1d936936d77e1933ac8a6c7ea375aaf090116d42188e45
+ docs/living-memory.md acbc9e5d65fc9a8713a529dd573f8b82bab2870466d0038b78f50479f9a4dc0a
+ ROADMAP.md d63a595a6b993af9bc23444a885a65fd3f944b8103c750b2ddad2aa65ee36edf
+ CHANGELOG.md 8ace3d99e1826f65588ded55a1ea56cf82340ae04964294be9ecb0c17046d914
+ next.steps.md 8ece714e17c3a8045d2d34d566c508e7a46b00d5238b72b5a9c6362ca211f0cc
+ development.unbacked.md 3ba6b4ba438b7c245e1e68d5fd53f83105859ef6e1bd1262ecb800f1c98bdf71
+ session.files.md 667395a5599a3a3392c7ee9820c9f96f62983e191df711a183c7e4e3ee27d24e
+ user.smokes.md e63826af7f5f48917bea7f0f466b02c67dfdc26274dce708403f3ba9c42edc86
+```
+
+Required run 2: 158 provider-free WSL tests passed. No production database, provider or browser route. Exact code/test hashes:
+
+```text
+ starfur.py 64224dea782c893403c238ecd82c0fc4ee0581d6fb6ce2e540668d7ec4145930
+ pipeline/application.py 3d0ff3f29b0304d8f87a26e89ca699896a4dd86b85bec6c83c4fca46efbc5b1f
+ pipeline/command_input.py 6a03be1aa8cb6f6e859794e1af7d1794ee7203ce2d81ca7b9c94957feb24a307
+ pipeline/memory_timeline_cli.py 41443878acc5a9cccdadd4b9ccdb66ec6c790e9ed2d251df345b87219cfd1c52
+ tests/test_memory_timeline_cli.py efd7993c57eefdd3aa5bbf7d54629aa41dca7a16e21688356077b6c278a88770
+```
+
+Exact isolated adapter result sync (manifest hash is its queued form):
+
+```text
+ docs/living-memory.md 89a353a8b86e88a47998c2ea9f4f8b307f18cbb067cb2f82328c34dc837e49e9
+ ROADMAP.md b27ebbba908b9dccf2886823f1b6bc2d9843c77222f5b68479c45ae51e4cf5a0
+ CHANGELOG.md 90498c1bc5040818e54e82e63e4cb75a8c461aa1d7f5dbdb1c7086884436936f
+ next.steps.md 2ffbfed48d81f5f02eaa77d36688564b1801a5eeb18bb91a89ba60ecc8dda2a2
+ development.unbacked.md c4829fa07eb8e8ea42d3c689a8b7ed66b3e9b9f2aaa8a3ab7f4fe9576459eca4
+ session.files.md 9906708474878df3337ef0805f69dc68c568a18242d22f690f0fd17c32af4b6f
+```
+
+Required run 1: 55 provider-free WSL tests passed, ResourceWarning as error. Verified sources and test:
+
+```text
+ pipeline/memory_timeline_store.py a3e35aba2b420311bde3b76397915fd9354787fbdb01589c8d435485ca4ae9f5
+ pipeline/memory_legacy_binding_store.py cdf4423342177fe251358257b29bf6e32150b99fb981b3d499e2fd7db4c07fe4
+ tests/test_memory_legacy_link_atomic.py aab0c65d0aea8de76c99fd618beffc961727994f454f1e5d1668278e81894e26
+```
+
+Backup verified: WSL and GitHub main at `796cb8ab8de723694457c667fd7a684a6a83e887`, exactly 26 allowlisted paths, closing the 10/10 cycle.
 
 Exact atomic fixture result sync (manifest hash is its queued form):
 

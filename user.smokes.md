@@ -1,5 +1,7 @@
 # Temporary operator smoke handoff
 
+**PASS (2026-12-04, Roger-confirmed): synthetic timeline dispatcher.** Roger reported successful timeline status after confirming and refusal on replay. The [terminal procedure](docs/COMMANDS.md#synthetic-timeline-review-developer-smoke) uses in-memory SQLite only; no key, service, model, or real memory is needed. This is not production persistence acceptance.
+
 **PASS (Roger-confirmed): synthetic timeline CLI confirmation.** `CONFIRM preview-001` returned “Applied to the synthetic fixture only. The in-memory database is discarded on exit.” Not production memory acceptance.
 
 **PASS (2026-12-03, Roger-confirmed): original standalone synthetic apartment memory review card, confirmation path.** Roger observed “Confirmed in this preview only. No real memory changed.” Real-browser readability, Cancel and refresh were not reported separately. The [updated fixture](presentation/memory-review-demo.html) now uses a StarFur resource example; its wording is browser-mock tested, not separately accepted by Roger. No live write route is approved.

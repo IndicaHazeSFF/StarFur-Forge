@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**Checkpoint:** StarFur maintainer comparison passed 74 offline WSL tests and one live gate. Both arms chose the correct diagnosis and regression test; only seeded cited both required rules. Ollama unloaded. C8l stays parked.
+**Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next:** Backup gate reached at 10/10; await exact commit/push authorization. Then design the Core integration on synthetic data, starting with disposable end-to-end transaction ownership and current-policy read binding. [Living memory](docs/living-memory.md) remains ahead of the knowledge library. No bulk rewrite; recall/reinforcement opens individual review only. Factory reset is later and separately authorized. No live browser route or model call required.
+**Next:** [Living memory](docs/living-memory.md) remains ahead of the knowledge library. Plan the narrow GUI-backup interpretation demo across restart. Do not move or expand unrelated systems for this proof. Installed writer stays disabled; no installed-data access, live schema, in-place restore, browser writes, bulk migration or reset.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -21,20 +21,21 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 - **Manual Ambient Presence toggle PASS (Roger).** Prior apartment switch and disposable annotation workflow passed; Fortnite recheck pending separately. See [operator notes](user.smokes.md).
 - **Manual Murr art preview PASS (Roger).** Actual hair swapping remains pending until a registered clean head and overlays exist.
 - **Manual apartment refresh-pause PASS (Roger).** Independent of forthcoming layered art.
-- **Run limits:** check five-hour quota between slices and reserve 50%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. This backup push was authorized and consumed; no further push authorized.
+- **Run limits:** check five-hour quota between slices and reserve 30%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. Commit each verified slice with a subsystem-prefixed subject; push when authorized. Roger authorized publishing the current exact accumulated batch.
 
 ## Verification and backup — never clear on recap rotation
 
-- Verified GitHub main and WSL HEAD: `446dac0739820dbff4d1d3a0460c4bec8497e2cf`. Current counter 10/10, backup due. Memory work is local and WSL-verified, not pushed. No further push authorized.
+- Prior verified GitHub backup: `796cb8ab8de723694457c667fd7a684a6a83e887`. The successor batch passed 10/10; verify WSL HEAD and GitHub main for its publish status. The exact accumulated scope is listed in [development.unbacked.md](development.unbacked.md).
+- Roger explicitly cleared the bytecode hold for this checkpoint on 2026-12-08: leave all tracked and untracked caches untouched and excluded; sync the exact queue, run the final regression, then commit and push only the verified allowlist. Stop on any further unexpected change.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Atomic legacy link fixture** — 48 provider-free WSL tests passed; rollback and reopen on test-owned SQLite only.
-2. **Per-record legacy review** — 45 provider-free WSL tests passed; exact confirmation and current source required, no bulk rewrite.
-3. **Legacy/timeline compatibility** — 53 provider-free WSL tests passed; no fabricated dates or stale fallback from a bound timeline.
-4. **Stale chat inspection** — 133 provider-free WSL tests passed; cross-session forget and visibility changes block redisclosure.
-5. **Shared offline card/pairing contract** — 22 WSL Python tests and nine Windows browser mocks passed; no transport.
+1. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the committed operation without retry.
+2. **Disposable WAL backup/restore** — 25 focused WSL tests passed. The restored file contained the committed timeline but not the then-open transaction.
+3. **WSL read-only readiness** — 25 focused tests passed, including real account and pinned fixture-store checks.
+4. **Synthetic writer admission** — 22 focused WSL tests passed; fake identity and store checks precede the writer spy.
+5. **Independent-process writer proof** — 17 focused tests passed in WSL. Role, ticket, ordering and unexpected-storage checks were fixture-only.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

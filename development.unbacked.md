@@ -2,7 +2,30 @@
 
 ## Active cycle
 
-Latest verified backup: `446dac0739820dbff4d1d3a0460c4bec8497e2cf`. Pending adapter and handoff files for the next authorized checkpoint:
+Latest verified backup: `796cb8ab8de723694457c667fd7a684a6a83e887`. Pending adapter and handoff files for the next authorized checkpoint:
+
+- next.steps.md
+- AGENTS.md
+- development.unbacked.md
+- session.files.md
+- pipeline/memory_timeline_store.py
+- pipeline/memory_legacy_binding_store.py
+- tests/test_memory_legacy_link_atomic.py
+- starfur.py
+- pipeline/application.py
+- pipeline/command_input.py
+- pipeline/memory_timeline_cli.py
+- tests/test_memory_timeline_cli.py
+- tests/test_memory_durable_writer.py
+- docs/COMMANDS.md
+- user.smokes.md
+- docs/living-memory.md
+- ROADMAP.md
+- CHANGELOG.md
+
+## Closed cycle — verified timeline and legacy guard foundations
+
+GitHub main and WSL HEAD verified at `796cb8ab8de723694457c667fd7a684a6a83e887`. Exact 26-path backup at 10 successful required checks:
 
 - next.steps.md
 - development.unbacked.md

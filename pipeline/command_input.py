@@ -46,6 +46,7 @@ _CONTROL_VERBS = {
     "model": frozenset({"list", "current", "use"}),
     "roleplay": frozenset({"begin", "end", "status"}),
     "memory": frozenset({"list", "search", "inspect", "scope"}),
+    "timeline": frozenset({"preview", "confirm", "cancel", "status"}),
     "proposal": frozenset({"list", "inspect", "approve", "reject", "scope"}),
 }
 _EXACT_CONTROLS = frozenset({

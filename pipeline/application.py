@@ -213,12 +213,15 @@ class AssistantApplication:
         local_web_runtime_factory: Callable[[], object] | None = None,
         local_web_search_runtime_factory: Callable[[], object] | None = None,
         workload_gate: ProviderWorkloadGate | None = None,
+        synthetic_timeline_control: Callable[[str], str] | None = None,
     ):
         if max_conversations <= 0:
             raise ValueError("max_conversations must be positive.")
         if workload_gate is not None and not isinstance(workload_gate, ProviderWorkloadGate):
             raise TypeError("workload_gate must be a ProviderWorkloadGate or None.")
         self.session = session
+        self._synthetic_timeline_control = synthetic_timeline_control
+        self._synthetic_timeline_lock = threading.Lock() if synthetic_timeline_control is not None else None
         self._workload_gate = workload_gate or self._default_workload_gate(session)
         self.retriever = retriever or getattr(session, "retriever", None)
         self.system_metrics_provider = system_metrics_provider or NullSystemMetricsProvider()
@@ -1400,6 +1403,22 @@ class AssistantApplication:
         """Capture response metadata atomically with the request that produced it."""
         if not isinstance(trusted_local_control, bool):
             raise TypeError("trusted_local_control must be a boolean")
+        words = user_text.strip().split(maxsplit=1)
+        timeline_control = bool(words) and words[0].casefold() == "timeline"
+        if self._synthetic_timeline_control is not None or timeline_control:
+            # This fixture is intentionally fail-closed for every other request;
+            # no slot, provider, regular command handler, or database is needed.
+            if has_ambiguous_multiline_controls(user_text):
+                content = MIXED_CONTROL_INPUT_GUIDANCE
+            elif (self._synthetic_timeline_control is None or not trusted_local_control
+                  or conversation_id is not None or external_document_context is not None):
+                content = "Timeline controls require the dedicated synthetic local CLI."
+            elif not timeline_control:
+                content = "Synthetic mode accepts timeline controls only. No chat or model is enabled."
+            else:
+                with self._synthetic_timeline_lock:
+                    content = self._synthetic_timeline_control(user_text)
+            return AssistantResponse(content, "synthetic-no-provider", "stop")
         with self._locked_tool_slot_for(conversation_id) as slot:
             session = slot.session
             session.last_chat_finish_reason = "stop"

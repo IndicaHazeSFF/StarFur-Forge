@@ -318,6 +318,10 @@ def main():
         choices=("off", "summary", "verbose", "trace"),
         help="Retrieval debugging detail level",
     )
+    assistant_parser.add_argument(
+        "--synthetic-memory-review", action="store_true",
+        help="Run only the disposable local memory-review fixture (no model or installed data)",
+    )
     search_provider_group = assistant_parser.add_mutually_exclusive_group()
     search_provider_group.add_argument(
         "--enable-brave-search",
@@ -580,6 +584,12 @@ def main():
         raise SystemExit(run_annotation_job_command(args))
 
     elif args.command == "assistant":
+        if args.synthetic_memory_review:
+            if (args.config or args.debug or args.enable_brave_search or args.enable_tavily_search
+                    or args.enable_cross_process_provider_gate):
+                parser.error("synthetic memory review cannot be combined with runtime options")
+            from pipeline.memory_timeline_cli import run_synthetic_memory_cli
+            raise SystemExit(run_synthetic_memory_cli())
         interactive_options = {
             "debug_level": args.debug,
             "enable_brave_web_search": args.enable_brave_search,

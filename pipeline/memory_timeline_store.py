@@ -84,40 +84,53 @@ class MemoryTimelineStore:
 
     def append(self, namespace, fact, *, operation, record_id, effective_at,
                evidence_ref, corrects=None):
+        with self._transaction(write=True):
+            return self._append_in_transaction(
+                namespace, fact, operation=operation, record_id=record_id,
+                effective_at=effective_at, evidence_ref=evidence_ref, corrects=corrects,
+            )
+
+    def _append_in_transaction(self, namespace, fact, *, operation, record_id, effective_at,
+                               evidence_ref, corrects=None):
+        if not self._connection.in_transaction:
+            raise RuntimeError("timeline append requires an owned transaction")
         scope = (_key(namespace), _key(fact))
         _key(operation)
         if not isinstance(evidence_ref, str) or not 0 < len(evidence_ref) <= 256 or not evidence_ref.isprintable():
             raise ValueError("invalid approved evidence reference")
-        with self._transaction(write=True):
-            if self._authorize("append", *scope) is not True or self._forgotten(scope):
-                raise TimelineDenied("timeline append denied")
-            existing = self._connection.execute("""
-                SELECT id, effective_at, learned_at, corrects, evidence_ref FROM memory_timeline_evidence_v1
-                WHERE namespace=? AND fact=? AND operation=?
-            """, (*scope, operation)).fetchone()
-            learned = datetime.fromisoformat(existing[2]) if existing else self._clock()
-            record = MemoryTimelineRecord(record_id, effective_at, learned, corrects)
-            if existing:
-                if self._record(existing[:4]) != record or existing[4] != evidence_ref:
-                    raise ValueError("conflicting timeline operation replay")
-                return record
-            select_memory_at([*self._records(scope), record],
-                             effective_as_of=record.effective_at, known_as_of=record.learned_at)
-            self._connection.execute("""
-                INSERT INTO memory_timeline_evidence_v1
-                (namespace, fact, operation, id, effective_at, learned_at, corrects, evidence_ref)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """, (*scope, operation, record.record_id, record.effective_at.isoformat(),
-                  record.learned_at.isoformat(), record.corrects, evidence_ref))
+        if self._authorize("append", *scope) is not True or self._forgotten(scope):
+            raise TimelineDenied("timeline append denied")
+        existing = self._connection.execute("""
+            SELECT id, effective_at, learned_at, corrects, evidence_ref FROM memory_timeline_evidence_v1
+            WHERE namespace=? AND fact=? AND operation=?
+        """, (*scope, operation)).fetchone()
+        learned = datetime.fromisoformat(existing[2]) if existing else self._clock()
+        record = MemoryTimelineRecord(record_id, effective_at, learned, corrects)
+        if existing:
+            if self._record(existing[:4]) != record or existing[4] != evidence_ref:
+                raise ValueError("conflicting timeline operation replay")
             return record
+        select_memory_at([*self._records(scope), record],
+                         effective_as_of=record.effective_at, known_as_of=record.learned_at)
+        self._connection.execute("""
+            INSERT INTO memory_timeline_evidence_v1
+            (namespace, fact, operation, id, effective_at, learned_at, corrects, evidence_ref)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (*scope, operation, record.record_id, record.effective_at.isoformat(),
+              record.learned_at.isoformat(), record.corrects, evidence_ref))
+        return record
 
     def select(self, namespace, fact, *, effective_as_of, known_as_of):
         scope = (_key(namespace), _key(fact))
         with self._transaction(write=False):
-            if self._authorize("read", *scope) is not True or self._forgotten(scope):
-                return None
-            return select_memory_at(self._records(scope), effective_as_of=effective_as_of,
-                                    known_as_of=known_as_of)
+            return self._select_in_transaction(scope, effective_as_of=effective_as_of,
+                                               known_as_of=known_as_of)
+
+    def _select_in_transaction(self, scope, *, effective_as_of, known_as_of):
+        if self._authorize("read", *scope) is not True or self._forgotten(scope):
+            return None
+        return select_memory_at(self._records(scope), effective_as_of=effective_as_of,
+                                known_as_of=known_as_of)
 
     def forget(self, namespace, fact):
         scope = (_key(namespace), _key(fact))
