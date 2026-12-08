@@ -1,3 +1,7 @@
+## 2026-12-08 - Keep generated Python bytecode out of version control
+
+- Ignore Python cache directories and compiled bytecode. Remove the existing generated entries from the current Git tree without deleting the local files or rewriting history.
+
 ## 2026-12-08 - Commit each verified slice
 
 - Replaced the ten-check commit cadence with one exact commit per verified slice. Keep furry subjects with a subsystem prefix and a description of what changed. Push approval and out-of-scope file handling remain separate.

@@ -1,2 +1,7 @@
 # Runtime-only persistent adventure workspaces.
 adventures/
+
+# Generated Python bytecode (not source or release artifacts).
+__pycache__/
+*.pyc
+*.pyo

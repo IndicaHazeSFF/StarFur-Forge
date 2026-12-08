@@ -21,12 +21,12 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 - **Manual Ambient Presence toggle PASS (Roger).** Prior apartment switch and disposable annotation workflow passed; Fortnite recheck pending separately. See [operator notes](user.smokes.md).
 - **Manual Murr art preview PASS (Roger).** Actual hair swapping remains pending until a registered clean head and overlays exist.
 - **Manual apartment refresh-pause PASS (Roger).** Independent of forthcoming layered art.
-- **Run limits:** check five-hour quota between slices and reserve 30%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. Commit each verified slice with a subsystem-prefixed subject; push when authorized. Roger authorized publishing the current exact accumulated batch.
+- **Run limits:** check five-hour quota between slices and reserve 30%, or stop earlier at an authority/dependency gate. Leave WSL lifecycle alone. Commit each verified slice with a subsystem-prefixed furry subject; push when authorized. The current checkpoint push approval was used.
 
 ## Verification and backup — never clear on recap rotation
 
-- Prior verified GitHub backup: `796cb8ab8de723694457c667fd7a684a6a83e887`. The successor batch passed 10/10; verify WSL HEAD and GitHub main for its publish status. The exact accumulated scope is listed in [development.unbacked.md](development.unbacked.md).
-- Roger explicitly cleared the bytecode hold for this checkpoint on 2026-12-08: leave all tracked and untracked caches untouched and excluded; sync the exact queue, run the final regression, then commit and push only the verified allowlist. Stop on any further unexpected change.
+- Verified WSL commit and GitHub main: `c598d76f042bfc2231228ada13432963e42d9b83`. The exact 18-path batch closed the 10/10 cycle. Only local receipt updates are queued for the next slice; no receipt-only commit.
+- The current bytecode cleanup is index-only: omit generated Python caches from Git without deleting local files or rewriting history. Do not broaden this to runtime files or other ignore rules.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)

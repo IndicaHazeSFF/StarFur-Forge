@@ -2,7 +2,17 @@
 
 ## Active cycle
 
-Latest verified backup: `796cb8ab8de723694457c667fd7a684a6a83e887`. Pending adapter and handoff files for the next authorized checkpoint:
+Latest verified backup: `c598d76f042bfc2231228ada13432963e42d9b83`. Bytecode hygiene slice: exact source and handoff paths below, plus index-only removals of the 714 `.pyc` paths tracked in that commit under `__pycache__` (enumerate from the pinned tree; no directory or runtime-file deletion).
+
+- .gitignore
+- CHANGELOG.md
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+
+## Closed cycle — timeline writer proof and commit cadence transition
+
+Verified WSL and GitHub main at `c598d76f042bfc2231228ada13432963e42d9b83`, exact 18 paths, after the 10/10 full discovery pass:
 
 - next.steps.md
 - AGENTS.md

@@ -2,7 +2,17 @@
 
 ## Pending files
 
-None from the checkpoint source sync. Result-record sync must be verified before staging. All bytecode excluded.
+No source files pending after verification of the bytecode hygiene sync. Four ignore probes passed. The 714 tracked bytecode paths are pinned by the SHA-256 of their ordered NUL-separated names, including a terminating NUL: `48b6387dd02b37202ac45e4e6cb9aeed51a877cb860e15975ade350cac944bee`. Do not copy or delete local caches.
+
+```text
+cb2b75092ec3e2219d9a725430576bbd92a13db8a8d17d521adbe79faa22111e .gitignore
+486083c881a3ce054b4631105700d3747221ce66a348316dc6537179092fdec6 CHANGELOG.md
+96e89d024ebea80c3ddaf8088964f18a3e48d8a9dc2695c25753c39616bf975f next.steps.md
+2c5f9a486429783929868901baccb53d49fa67e8b2ca0554f82614ac79925626 development.unbacked.md
+7a18d694287445380983b9d6231be9f4367c39a143a99643c7b9cf9de61da2d2 session.files.md (queued form)
+```
+
+Checkpoint source and result records were hash-verified before staging. WSL commit and GitHub main verified at `c598d76f042bfc2231228ada13432963e42d9b83` on 2026-12-08; exactly 18 allowlisted paths, all bytecode excluded and untouched.
 
 Required run 10: full WSL discovery passed with ResourceWarning as error and bytecode writes disabled (1,894 tests ran; one skipped).
 
