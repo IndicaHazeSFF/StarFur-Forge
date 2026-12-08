@@ -2,7 +2,19 @@
 
 ## Pending files
 
-No source files pending after verification of the bytecode hygiene sync. Four ignore probes passed. The 714 tracked bytecode paths are pinned by the SHA-256 of their ordered NUL-separated names, including a terminating NUL: `48b6387dd02b37202ac45e4e6cb9aeed51a877cb860e15975ade350cac944bee`. Do not copy or delete local caches.
+Cleanup source sync verified; verify this result record before staging. WSL removed 748 cache files and the four backup-matched notes. 12 focused WSL tests passed with bytecode writing disabled.
+
+```text
+de4cb991c33a7056cfde013ddb8cc9df631cf5c80516aa8c2e8e59f4810d189e .gitignore
+2067a9b149ce57ae229da0d59697ea08070adbc4c7b6cf106f7054c9c3ba1d9a CHANGELOG.md
+bebbedd8f36a8b11eda426168faf6c9459155a50139ee903be14fb2acc446806 next.steps.md
+f92bb9fe47a80c79941367ac13403a418363722d94c7e7513a4b325b2a7cafed development.unbacked.md
+9992b5a64f04954d0870045fd12721aa3d09b6eafa3aa3a6e6dbd8729aa67b71 session.files.md (queued form)
+```
+
+Local backup `starfur.rar`: SHA-256 `9ed139a32fb448711743f68171c66a40a0dd9ce4bf193bad572579721649ee8b`; 10,282 exact restored filenames and hashes verified. Never copy or stage the archive. Windows cleanup removed 518 cache files and four notes; 12 focused Windows tests passed with bytecode writing disabled.
+
+Bytecode hygiene pushed and verified at that commit. Four ignore probes passed. The 714 removed Git entries are pinned by the SHA-256 of their ordered NUL-separated names, including a terminating NUL: `48b6387dd02b37202ac45e4e6cb9aeed51a877cb860e15975ade350cac944bee`. All local cache hashes matched before and after.
 
 ```text
 cb2b75092ec3e2219d9a725430576bbd92a13db8a8d17d521adbe79faa22111e .gitignore

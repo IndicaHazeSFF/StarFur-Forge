@@ -26,7 +26,7 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 ## Verification and backup — never clear on recap rotation
 
 - Verified WSL commit and GitHub main: `c598d76f042bfc2231228ada13432963e42d9b83`. The exact 18-path batch closed the 10/10 cycle. Only local receipt updates are queued for the next slice; no receipt-only commit.
-- The current bytecode cleanup is index-only: omit generated Python caches from Git without deleting local files or rewriting history. Do not broaden this to runtime files or other ignore rules.
+- Prior bytecode untracking pushed at `7c0bd0a96d8ceab33437b83a54acf13bf00de650`. Windows `starfur.rar` restored and matched 10,282 file hashes. Windows and WSL cleanup passed 12 tests each. Backup stays private and local. Publish only the exact cleanup allowlist and verify the remote tip separately.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)

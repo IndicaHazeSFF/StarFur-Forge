@@ -5,3 +5,6 @@ adventures/
 __pycache__/
 *.pyc
 *.pyo
+
+# Local full-workspace backup; may contain private data.
+/starfur.rar

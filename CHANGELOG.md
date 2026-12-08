@@ -1,3 +1,9 @@
+## 2026-12-08 - Retire superseded audit notes after a verified restore
+
+- Verified all 10,282 Windows files by restoring and hashing the local RAR backup. Removed generated cache files with matching Python source and four unreferenced early audit/prototype notes. Kept active plans, linked evidence and runtime files. The private backup is ignored and never synchronized.
+- Basic Windows provider-free regression: 12 tests passed after adding the checkout to the embedded Python interpreter's test-only import path.
+- WSL removed 748 generated cache files and the same four backup-matched notes; the same 12 tests passed with bytecode writing disabled.
+
 ## 2026-12-08 - Keep generated Python bytecode out of version control
 
 - Ignore Python cache directories and compiled bytecode. Remove the existing generated entries from the current Git tree without deleting the local files or rewriting history.

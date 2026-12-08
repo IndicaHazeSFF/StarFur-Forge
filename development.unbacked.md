@@ -2,7 +2,21 @@
 
 ## Active cycle
 
-Latest verified backup: `c598d76f042bfc2231228ada13432963e42d9b83`. Bytecode hygiene slice: exact source and handoff paths below, plus index-only removals of the 714 `.pyc` paths tracked in that commit under `__pycache__` (enumerate from the pinned tree; no directory or runtime-file deletion).
+Latest verified backup: `7c0bd0a96d8ceab33437b83a54acf13bf00de650`. Active cleanup scope: these text files and four deletions only. Do not stage any cache files or the local backup:
+
+- .gitignore
+- CHANGELOG.md
+- next.steps.md
+- development.unbacked.md
+- session.files.md
+- audit.md (delete)
+- astra.audit.md (delete)
+- sol-pre-smoke-audit.md (delete)
+- assistant sprint.md (delete)
+
+## Closed cycle — Python bytecode hygiene
+
+Verified WSL and GitHub main at `7c0bd0a96d8ceab33437b83a54acf13bf00de650`. Text paths below plus index-only removals of the 714 `.pyc` paths from `c598d76f042bfc2231228ada13432963e42d9b83`. Local bytecode hashes unchanged.
 
 - .gitignore
 - CHANGELOG.md
