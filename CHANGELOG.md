@@ -1,3 +1,7 @@
+## 2026-12-08 - Fence reappraisal context with a detached contract
+
+- Added a bounded v1 data projection for one event, subjective reading and optional trigger; deny ineligible ingress, stale scope and policy/route changes, future or withdrawn evidence, and malformed snapshots. No runtime caller registered.
+
 ## 2026-12-08 - Review installed reappraisal disclosure boundaries
 
 - Documented why a chat bearer, persona selection and local-control flag are not installed timeline grants; recorded trace, streaming, proposal and provider-routing risks plus the comparison rubric. No runtime changes.

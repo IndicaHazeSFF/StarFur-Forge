@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next / design gate:** review the [proposed installed-chat boundary](docs/memory-reuse.plan.md#installed-chat-review--activation-still-blocked): enrolled-owner terminal opt-in, one exact persona/timeline, local-only provider, buffered response, no replay/proposal/raw trace. The next implementation would be a detached provider-free contract. No installed wiring, data access, or live comparison is approved.
+**Next:** exercise the [detached reappraisal contract](docs/memory-reuse.plan.md#installed-chat-review--activation-still-blocked) with a disposable fake transport: test change before submit, interruption of buffered replies, and no fallback, replay, raw trace or proposals. Roger approved the boundary for provider-free work only. No installed wiring, data access, or live comparison is approved.
 
 **Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
@@ -33,11 +33,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **Ordinary-chat reappraisal prototype** — 11 focused tests passed on Windows source under WSL Python; no evidence-bearing replay, live model or installed wiring.
-2. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes. Local slice only, not pushed.
-3. **Repo cleanup** — verified backup restore and 12 tests on each platform; four standalone notes retired.
-4. **Bytecode hygiene** — 714 paths untracked from Git without touching local cache contents.
-5. **Lost post-commit reply** — 26 focused WSL tests passed; authorized receipt resolved the commit without retry.
+1. **Detached reappraisal context contract** — 13 focused tests passed on Windows source under WSL Python. No ingress or provider registered.
+2. **Installed reappraisal review** — documented local-only opt-in, trace, proposals, replay and comparison gates; docs only.
+3. **Ordinary-chat reappraisal prototype** — 11 focused tests passed; no evidence-bearing replay, live model or installed wiring.
+4. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes.
+5. **Repo cleanup** — verified backup restore and 12 tests on each platform; four standalone notes retired.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

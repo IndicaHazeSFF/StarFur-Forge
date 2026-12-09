@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## Detached reappraisal context contract
+
+Exact copies verified. 13 focused tests passed on the synced WSL checkout with ResourceWarning as an error. No installed wiring, live model, or operator smoke. The manifest hash below is its initial queued form.
+
+```text
+00a05208277ec1bf99c8de9f59b1c2cc3603fbbae8a7e999aef55ba3ecb0c1a5 docs/memory-reuse.plan.md
+a930b1b5af2877b798f68de4035be063a2d6f8fcdd3559461e4fe5fdaa94bdab CHANGELOG.md
+70b2287eefbc6201d3e82f6ec30a99739883243ff57f3defe04ef246680f9ee6 next.steps.md
+ef41d3e3d50656320156b0c61aba219d84392ed312223a13992a0a09042bf584 development.unbacked.md
+1ba631267d64f4e9bd97c95fd253464f74b034aa99b488054c4a08be1c1cbbf8 session.files.md
+a5cc9000ff727d98a9edb926dddbd68ef039bbb8871514b656526372be50f458 pipeline/memory_reappraisal_context.py
+b246c1adc880111d808cf958bd0e5f2c1c18698bf0f1aafe2ce7f8c984426898 tests/test_memory_reappraisal_context.py
+```
+
 ## Installed reappraisal boundary review
 
 Exact documentation copies verified in WSL. Initial synced manifest hash included below. No source change or runtime test; installed wiring remains blocked pending review.
