@@ -581,6 +581,17 @@ Run `python3 -B starfur.py assistant --synthetic-memory-review` from the reposit
 
 `timeline cancel` discards the pending preview. Ordinary Assistant and API requests cannot use these controls; this isn't a production timeline editor.
 
+### Synthetic reappraisal demo
+
+From the repository root in an interactive terminal, run `python3 -B -m scripts.memory_reappraisal_demo <case>`:
+
+- `then`: one fake submission; Murr felt doubted.
+- `now`: one fake submission; the backup rescued a failed edit.
+- `revoked`: no submission and no reply.
+- `interrupted`: one fake submission, no partial reply displayed.
+
+The standalone demo accepts only these fixed cases. It does not start Assistant Mode, read or write installed memory, open a server, or run a model. The printed replies are deterministic fixture output, not a model-quality or installed-access test.
+
 Assistant-memory associations are currently an engine/API foundation rather than an interactive command. They link two active assistant memories within one domain using explicit provenance, type, and bounded strength. Retrieval may include one-hop related context only when one endpoint directly matches the user request; `context stats` shows the association contribution in its retrieval reasons. Associations are never inferred or mutated during normal chat.
 
 ## External Web UI API

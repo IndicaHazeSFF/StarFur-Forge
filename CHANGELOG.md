@@ -1,3 +1,7 @@
+## 2026-12-09 - Add the synthetic reappraisal terminal demo
+
+- Explicit interactive developer command exercises then, now, revoked and interrupted scenarios with fabricated evidence and a fake transport. No installed state, server or model access.
+
 ## 2026-12-08 - Buffer reappraisal replies in a detached trial
 
 - Verified one fake submission at most, stale policy and route denial, bounded complete-only reply release after cleanup, and no partial output on interruption, timeout or failure. No production caller, storage, model or transport configured.

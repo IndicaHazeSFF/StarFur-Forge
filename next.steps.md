@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next / decision gate:** whether to expose a dedicated default-off synthetic terminal trial of the [reappraisal lifecycle](docs/memory-reuse.plan.md#installed-chat-review--activation-still-blocked), with generated fixture data and a fake transport only. Keep installed authentication, storage and models disconnected. Roger's earlier approval covers detached provider-free work, not new ingress or a live comparison.
+**Next / security gate:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. Roger approved and the standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented. No installed data, model or new production ingress is approved.
 
 **Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
@@ -33,11 +33,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **Detached reappraisal lifecycle** — 18 focused tests passed on Windows source under WSL Python. Only a complete reply leaves the detached trial; no live runtime connected.
-2. **Detached reappraisal context contract** — 13 focused tests passed; no ingress or provider registered.
-3. **Installed reappraisal review** — documented local-only opt-in, trace, proposals, replay and comparison gates; docs only.
-4. **Ordinary-chat reappraisal prototype** — 11 focused tests passed; no evidence-bearing replay, live model or installed wiring.
-5. **GUI-backup reappraisal fixture** — 19 focused WSL tests passed; same event, distinct dated readings, no recall writes.
+1. **Synthetic reappraisal terminal demo** — 21 focused tests passed on Windows source under WSL Python; no installed state or provider.
+2. **Detached reappraisal lifecycle** — 18 focused tests passed; complete-only reply release.
+3. **Detached reappraisal context contract** — 13 focused tests passed; no ingress or provider registered.
+4. **Installed reappraisal review** — documented local-only opt-in, trace, proposals, replay and comparison gates; docs only.
+5. **Ordinary-chat reappraisal prototype** — 11 focused tests passed; no evidence-bearing replay, live model or installed wiring.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

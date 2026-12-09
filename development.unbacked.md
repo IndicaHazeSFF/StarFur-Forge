@@ -8,6 +8,9 @@ Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unback
 - tests/test_memory_reappraisal_context.py
 - pipeline/memory_reappraisal_context.py
 - pipeline/memory_reappraisal_trial.py
+- scripts/memory_reappraisal_demo.py
+- tests/test_memory_reappraisal_demo.py
+- docs/COMMANDS.md
 - docs/memory-reuse.plan.md
 - docs/living-memory.md
 - ROADMAP.md

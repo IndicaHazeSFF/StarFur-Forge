@@ -4,6 +4,22 @@
 
 No pending copy paths.
 
+## Synthetic reappraisal terminal demo
+
+21 focused tests and all four synthetic pseudo-terminal scenarios passed on the exact synced WSL checkout. No real memory, provider, server or operator acceptance. Initial sync hashes include the queued form of this manifest:
+
+```text
+1658e0a413b4c64671cc8a5027ea946db20a5a4f3bc1560da135a3de86c83a78 docs/memory-reuse.plan.md
+39ec8ce3ae55da9851bf14420e5946c55851afdb86cafbc8373785149e70ed73 ROADMAP.md
+caceed73abb0d85de7a8abf7e31dcbf7b8cccdfec982fc16652d0ba999680a33 CHANGELOG.md
+b4a485b13fa5449d5fdc7f0742bd933854620941596348d68e6450fcc800c978 next.steps.md
+d660fd2d73f02ce8819c5f738fd42a16d3b4363d2fd9be26a15532b196df665b development.unbacked.md
+a8a97d3b29c9c0a9e4ba24ed06c9fac278226dbf678b3e257b9f231396aeb514 session.files.md
+70164e379c9a59fa8b89650336d3568fbeddd1816f5308dac2220693adbc21a2 docs/COMMANDS.md
+ba9c5779b009a13fa19f4aba91c191c8a9f46ada89ddf694b59cb6dc564e4825 scripts/memory_reappraisal_demo.py
+223065054fa0eada5760403fee33e80af7fc4c33edb009c5a7b3bf4222df0b13 tests/test_memory_reappraisal_demo.py
+```
+
 ## Detached reappraisal lifecycle
 
 18 focused tests passed on the exact synced WSL checkout with ResourceWarning as an error. No live provider, installed-data access or operator smoke. Initial sync hashes, including the queued form of this manifest:
