@@ -1,3 +1,7 @@
+## 2026-12-08 - Buffer reappraisal replies in a detached trial
+
+- Verified one fake submission at most, stale policy and route denial, bounded complete-only reply release after cleanup, and no partial output on interruption, timeout or failure. No production caller, storage, model or transport configured.
+
 ## 2026-12-08 - Fence reappraisal context with a detached contract
 
 - Added a bounded v1 data projection for one event, subjective reading and optional trigger; deny ineligible ingress, stale scope and policy/route changes, future or withdrawn evidence, and malformed snapshots. No runtime caller registered.

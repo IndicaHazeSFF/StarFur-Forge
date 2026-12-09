@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## Detached reappraisal lifecycle
+
+18 focused tests passed on the exact synced WSL checkout with ResourceWarning as an error. No live provider, installed-data access or operator smoke. Initial sync hashes, including the queued form of this manifest:
+
+```text
+f2658b969f9296966bf831f0f652468585dd8bf2f714a10e963696e82e74be97 docs/memory-reuse.plan.md
+18c2b441f74540bfb642b6dfc6def364fa29b5a3f576181127b79d0acb46e850 ROADMAP.md
+4e7fb7ff2ad7cb61f785cc9e284394d5ad5b101ec51835672c666e63e43ac470 CHANGELOG.md
+6d5309371b86acd7a8923df3d4c658e71a5f75c3043c16a95db627725fcf2d5c next.steps.md
+658604e94c5db74a7c5e85e11d9c77dc4169de50fe241cc35e99663613ef58d3 development.unbacked.md
+6d1e8f659c26ef36b13460b4a1b5c3f84f1ea6b70c7ed2bff0a0f10ce0d7965a session.files.md
+56fa37ba240b57779bcdff21c4279504005c635794df3ddcd4ca90b68f2bb8e5 pipeline/memory_reappraisal_trial.py
+de10d51b2d6d3575a43d1545984d24054a591589a3604a44d167ee13e007f837 tests/test_memory_reappraisal_context.py
+```
+
 ## Detached reappraisal context contract
 
 Exact copies verified. 13 focused tests passed on the synced WSL checkout with ResourceWarning as an error. No installed wiring, live model, or operator smoke. The manifest hash below is its initial queued form.

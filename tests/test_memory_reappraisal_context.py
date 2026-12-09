@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 import json
@@ -6,6 +7,7 @@ import unittest
 from pipeline.memory_reappraisal_context import (
     Evidence, ReadBinding, ReadState, ReappraisalSnapshot, project_reappraisal,
 )
+from pipeline.memory_reappraisal_trial import ReplyEvent, run_reappraisal_trial
 
 
 class ReappraisalContextTests(unittest.TestCase):
@@ -78,3 +80,106 @@ class ReappraisalContextTests(unittest.TestCase):
             with self.subTest(withdrawn=field):
                 denied = replace(getattr(self.snapshot, field), visible=False)
                 self.assertIsNone(self.project(snapshot=replace(self.snapshot, **{field: denied})))
+
+    def run_trial(self, transport, *, current=None):
+        return run_reappraisal_trial(
+            self.grant, at_read=self.state, current_state=current or (lambda: self.state),
+            snapshot=self.snapshot, effective_as_of=self.friday, known_as_of=self.friday,
+            open_reply=transport,
+        )
+
+    def test_stale_policy_or_route_never_opens_transport(self):
+        def forbidden(_):
+            self.fail("sent a request on a stale route")
+
+        for field in ("policy_revision", "route_revision", "session"):
+            refreshed = replace(self.state, binding=replace(self.grant, **{field: "changed"}))
+            submissions = []
+
+            def opened(packet):
+                submissions.append(packet)
+                return forbidden(packet)
+
+            result = self.run_trial(opened, current=lambda: refreshed)
+            self.assertEqual(result.status, "unavailable")
+            self.assertIsNone(result.reply)
+            self.assertEqual(submissions, [])
+
+    def test_completed_reply_visible_once_after_cleanup(self):
+        operations = []
+
+        @contextmanager
+        def transport(packet):
+            operations.append("open")
+            self.assertIn("rescue", packet.data)
+            self.assertFalse(packet.replay_exchange or packet.extract_proposal or packet.trace_content
+                             or packet.allow_fallback_or_retry)
+            try:
+                yield iter((ReplyEvent("synthetic "), ReplyEvent("answer", finished=True)))
+            finally:
+                operations.append("closed")
+
+        result = self.run_trial(transport)
+        self.assertEqual(operations, ["open", "closed"])
+        self.assertEqual((result.status, result.reply), ("completed", "synthetic answer"))
+        self.assertNotIn("answer", repr(result))
+
+    def test_partial_reply_not_released_after_interruption_timeout_or_cleanup_failure(self):
+        for error, expected, fail_on_close in (
+            (KeyboardInterrupt, "interrupted", False),
+            (TimeoutError, "timed_out", False),
+            (RuntimeError, "failed", True),
+        ):
+            with self.subTest(error=error):
+                operations = []
+
+                def fragments():
+                    yield ReplyEvent("protected fragment", finished=fail_on_close)
+                    if not fail_on_close:
+                        raise error("protected details")
+
+                @contextmanager
+                def transport(_):
+                    operations.append("open")
+                    try:
+                        yield fragments()
+                    finally:
+                        operations.append("closed")
+                        if fail_on_close:
+                            raise error("protected details")
+
+                result = self.run_trial(transport)
+                self.assertEqual(operations, ["open", "closed"])
+                self.assertEqual(result.status, expected)
+                self.assertIsNone(result.reply)
+                self.assertNotIn("protected", repr(result))
+
+    def test_invalid_streams_do_not_release_a_reply(self):
+        for events in (
+            (ReplyEvent("missing terminal"),),
+            (ReplyEvent("a", True), ReplyEvent("b", True)),
+            (ReplyEvent("é" * 3000, True),),
+            (ReplyEvent(),) * 257,
+        ):
+            with self.subTest(length=len(events)):
+                @contextmanager
+                def transport(_):
+                    yield iter(events)
+
+                result = self.run_trial(transport)
+                self.assertEqual((result.status, result.reply), ("invalid_reply", None))
+
+    def test_context_manager_cannot_hide_a_stream_error_and_release_reply(self):
+        def events():
+            yield ReplyEvent("protected fragment", True)
+            raise TimeoutError()
+
+        @contextmanager
+        def transport(_):
+            try:
+                yield events()
+            except TimeoutError:
+                pass
+
+        result = self.run_trial(transport)
+        self.assertEqual((result.status, result.reply), ("invalid_reply", None))
