@@ -12,6 +12,8 @@ Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unback
 - tests/test_memory_reappraisal_demo.py
 - docs/COMMANDS.md
 - docs/fundraiser-demo.sprint.md
+- scripts/fundraiser_memory_demo.py
+- tests/test_fundraiser_memory_demo.py
 - docs/memory-reuse.plan.md
 - docs/living-memory.md
 - ROADMAP.md

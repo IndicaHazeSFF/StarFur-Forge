@@ -592,6 +592,10 @@ From the repository root in an interactive terminal, run `python3 -B -m scripts.
 
 The standalone demo accepts only these fixed cases. It does not start Assistant Mode, read or write installed memory, open a server, or run a model. The printed replies are deterministic fixture output, not a model-quality or installed-access test.
 
+### Fundraiser memory restart rehearsal
+
+From the repository root, run `python3 -B -m scripts.fundraiser_memory_demo`. The command owns and removes its temporary SQLite fixtures; separate processes seed and reopen them. It prints only fixed case status and synthetic evidence IDs. Expect Monday and Friday evidence to differ, the no-history request to contain no evidence, and the withdrawn-source case to capture no request. No model or server is started. This checks context across a process restart, not generated dialogue.
+
 Assistant-memory associations are currently an engine/API foundation rather than an interactive command. They link two active assistant memories within one domain using explicit provenance, type, and bounded strength. Retrieval may include one-hop related context only when one endpoint directly matches the user request; `context stats` shows the association contribution in its retrieval reasons. Associations are never inferred or mutated during normal chat.
 
 ## External Web UI API

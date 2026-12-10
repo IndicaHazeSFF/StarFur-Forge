@@ -1,3 +1,7 @@
+## 2026-12-09 - Rehearse Murr's memory across a process restart
+
+- The disposable SQLite rehearsal seeds in a separate process, captures exact dated context after reopening read-only, and withholds the request for a withdrawn source. No model or production state is involved.
+
 ## 2026-12-09 - Plan the fundraiser memory demo
 
 - Scoped a disposable process-restart harness, separately approved local-model comparison and operator recording. No implementation or live inference.

@@ -4,6 +4,22 @@
 
 No pending copy paths.
 
+## Fundraiser process-restart rehearsal
+
+23 focused tests and the four-case CLI rehearsal passed in the exact synced WSL checkout. No live provider, installed memory or operator acceptance. These are the initial sync hashes, including the queued manifest:
+
+```text
+4d53275e3bc95053bd42c793dedd244e4b4e191b6d8006559944169861e80eab scripts/fundraiser_memory_demo.py
+66d4992a26d7a4d434eb8be56354b0e9e1d1cfcd7937764fc004bf83922c9cfa tests/test_fundraiser_memory_demo.py
+2c920de4d2649e2635c4416dbf34667920f0514a1c97888bc57e32886f27c094 docs/fundraiser-demo.sprint.md
+f9586178571e66fadeabf5b68269a50f88235fd224af04dec9038a0ca03740f3 docs/COMMANDS.md
+5de575af323bf65b8f84e2db31230f5e7cec7d7c2a53ed5b460c48a9dea18396 ROADMAP.md
+6253672268091a59f9f69617816ee1a95599226028220f643ecf44ea50ba8c09 CHANGELOG.md
+54156fcc4f54bc79042be9196f28b041463793acd7b9e0c4f288bba0e9d3226f next.steps.md
+93ed6c92798ea441e82eb9125b70e920d202b780920c71479a48def3ba2e2d5a development.unbacked.md
+d968811dd5862bec22c6cfb26e72eaf16a48f4491d590f181db414e8207340eb session.files.md
+```
+
 ## Fundraiser demo sprint plan
 
 Exact documentation copies verified. No implementation, live provider, or operator acceptance. Initial sync hashes include the queued form of this manifest:

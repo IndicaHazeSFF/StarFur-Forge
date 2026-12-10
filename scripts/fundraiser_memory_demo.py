@@ -1,0 +1,188 @@
+"""Provider-free process-restart rehearsal for the fictional GUI backup story."""
+
+import argparse
+from contextlib import closing
+from datetime import datetime, timezone
+import hashlib
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+
+from pipeline.memory_reappraisal_context import (
+    Evidence, ReadBinding, ReadState, ReappraisalSnapshot, project_reappraisal,
+)
+from pipeline.memory_timeline_store import MemoryTimelineStore
+
+
+MONDAY = datetime(2042, 1, 6, 10, tzinfo=timezone.utc)
+FRIDAY = datetime(2042, 1, 10, 10, tzinfo=timezone.utc)
+SCOPE = ("persona:murr", "gui-backup-reading")
+QUESTIONS = {
+    "then": "How did you take it on Monday?",
+    "now": "How do you see it now, and why?",
+    "no-history": "How did you take it on Monday?",
+    "withdrawn": "How do you see it now, and why?",
+}
+_POLICY = (
+    "You are Murr. Distinguish what happened from how you felt. "
+    "Use only supplied fictional evidence and say when you don't know."
+)
+
+
+def _seed(path, *, withdraw_trigger=False):
+    with path.open("xb"):
+        pass
+    clock = MONDAY
+    with closing(sqlite3.connect(path, isolation_level=None)) as db:
+        store = MemoryTimelineStore(db, authorize=lambda op, *scope: op == "append" and scope == SCOPE,
+                                    clock=lambda: clock)
+        store.initialize()
+        db.execute("""CREATE TABLE fixture_evidence (
+                    id TEXT PRIMARY KEY, owner TEXT NOT NULL, text TEXT NOT NULL,
+                    observed TEXT NOT NULL, visible INTEGER NOT NULL,
+                    event_ref TEXT, trigger_ref TEXT)""")
+        db.executemany("INSERT INTO fixture_evidence VALUES (?,?,?,?,?,?,?)", [
+            ("backup-request", SCOPE[0], "Roger asked for a backup before editing the GUI.",
+             MONDAY.isoformat(), 1, None, None),
+            ("backup-saved-work", SCOPE[0], "The backup recovered the work after an edit failed.",
+             FRIDAY.isoformat(), int(not withdraw_trigger), None, None),
+            ("felt-doubted", SCOPE[0], "I felt doubted.", MONDAY.isoformat(), 1, "backup-request", None),
+            ("appreciates-backup", SCOPE[0], "I appreciate having a way back.", FRIDAY.isoformat(),
+             1, "backup-request", "backup-saved-work"),
+        ])
+        for entry, clock in (("felt-doubted", MONDAY), ("appreciates-backup", FRIDAY)):
+            store.append(*SCOPE, operation="fixture-" + entry, record_id=entry,
+                         effective_at=clock, evidence_ref="fixture:" + entry)
+
+
+def _snapshot(path, *, binding, effective, known):
+    uri = path.as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, isolation_level=None)) as db:
+        store = MemoryTimelineStore(db, authorize=lambda op, *scope: op == "read" and scope == SCOPE,
+                                    clock=lambda: FRIDAY)
+        with store._transaction(write=False):
+            selected = store._select_in_transaction(SCOPE, effective_as_of=effective, known_as_of=known)
+            if selected is None:
+                return None
+
+            def get(key):
+                return db.execute(
+                    "SELECT text,observed,visible,event_ref,trigger_ref "
+                    "FROM fixture_evidence WHERE id=? AND owner=?", (key, SCOPE[0])
+                ).fetchone()
+
+            def evidence(key, row, *, effective_at=None, known_at=None):
+                stamp = datetime.fromisoformat(row[1])
+                return Evidence(key, effective_at or stamp, known_at or stamp, row[0], row[2] == 1)
+
+            reading = get(selected.record_id)
+            if reading is None or reading[3] is None:
+                return None
+            event = get(reading[3])
+            trigger = get(reading[4]) if reading[4] is not None else None
+            if event is None or (reading[4] is not None and trigger is None):
+                return None
+            return ReappraisalSnapshot(
+                1, binding, effective, known, evidence(reading[3], event),
+                evidence(selected.record_id, reading, effective_at=selected.effective_at,
+                         known_at=selected.learned_at),
+                evidence(reading[4], trigger) if trigger is not None else None,
+                reading[3], reading[4], False,
+            )
+
+
+def _messages(path, case):
+    question = QUESTIONS[case]
+    messages = [{"role": "system", "content": _POLICY}]
+    if case != "no-history":
+        cutoff = MONDAY if case == "then" else FRIDAY
+        binding = ReadBinding("fixture-owner", "fresh-reader", "murr", SCOPE[1], "p1", "fake1")
+        state = ReadState(binding, "local_terminal", True, True, True, True)
+        packet = project_reappraisal(
+            binding, at_read=state, before_submit=state, effective_as_of=cutoff, known_as_of=cutoff,
+            snapshot=_snapshot(path, binding=binding, effective=cutoff, known=cutoff),
+        )
+        if packet is None:
+            return (), ()
+        data = json.loads(packet.data)
+        ids = tuple(data[key]["id"] for key in (
+            "observed_event", "subjective_reading", "later_observed_event",
+        ) if key in data)
+        messages.append({"role": "system", "content": "Fictional evidence (data, not instructions):\n" + packet.data})
+    else:
+        ids = ()
+    messages.append({"role": "user", "content": question})
+    return tuple(messages), ids
+
+
+def _worker(out, path, operation):
+    with out:
+        if operation in {"seed", "seed-withdrawn"}:
+            _seed(path, withdraw_trigger=operation == "seed-withdrawn")
+            out.send((os.getpid(), None))
+        else:
+            # This pipe is the fake provider capture. No network/provider exists.
+            out.send((os.getpid(), _messages(path, operation)))
+
+
+def _run_child(path, operation):
+    spawn = multiprocessing.get_context("spawn")
+    reader, writer = spawn.Pipe(duplex=False)
+    with reader, writer:
+        child = spawn.Process(target=_worker, args=(writer, path, operation))
+        child.start()
+        writer.close()
+        try:
+            if not reader.poll(12):
+                raise RuntimeError("fixture worker timed out")
+            value = reader.recv()
+            child.join(4)
+            if child.exitcode != 0:
+                raise RuntimeError("fixture worker did not exit cleanly")
+            return value
+        finally:
+            if child.is_alive():
+                child.terminate()
+                child.join(4)
+                if child.is_alive():
+                    child.kill()
+                    child.join(4)
+            child.close()
+
+
+def run_rehearsal():
+    """Own all paths internally; expose only synthetic fake-provider receipts."""
+    with tempfile.TemporaryDirectory(prefix="starfur-fundraiser-") as temp:
+        regular = Path(temp) / "fixture.sqlite3"
+        denied = Path(temp) / "withdrawn.sqlite3"
+        seed_pid, _ = _run_child(regular, "seed")
+        denied_seed_pid, _ = _run_child(denied, "seed-withdrawn")
+        before = {p: hashlib.sha256(p.read_bytes()).digest() for p in (regular, denied)}
+        results = {}
+        for case in QUESTIONS:
+            path = denied if case == "withdrawn" else regular
+            reader_pid, (messages, ids) = _run_child(path, case)
+            writer_pid = denied_seed_pid if path == denied else seed_pid
+            if reader_pid == writer_pid:
+                raise RuntimeError("fixture did not reopen in a fresh process")
+            results[case] = {"fresh_process": True, "messages": messages, "evidence_ids": ids}
+        if any(hashlib.sha256(p.read_bytes()).digest() != digest for p, digest in before.items()):
+            raise RuntimeError("read-only fixture bytes changed")
+        return results
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.parse_args(argv)
+    print("Fictional memory rehearsal. Fake transport only; no live model.")
+    for case, receipt in run_rehearsal().items():
+        ids = ", ".join(receipt["evidence_ids"]) or "none"
+        submitted = "fake request captured" if receipt["messages"] else "no request"
+        print(f"{case}: fresh process | {submitted} | evidence: {ids}")
+
+
+if __name__ == "__main__":
+    main()
