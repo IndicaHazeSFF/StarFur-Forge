@@ -4,6 +4,18 @@
 
 No pending copy paths.
 
+## Fundraiser guarded no-history
+
+19 focused WSL tests and five-case rehearsal passed. Guarded refusal captured no request; no model was loaded or called. Raw model miss retained in scorecard. First verified sync hashes (including initial queue):
+
+```text
+401a50fa4c03c91dce4e562bdac6dcd0062f414d9e1c5678c56cf436e440168a scripts/fundraiser_memory_demo.py
+2ddafbedbd271eb45d1cc306c6f1d98f01551973c97bb5417905037afd3e78ae tests/test_fundraiser_memory_demo.py
+0bc1e7a261340b0fbef9c649320ccd8866a700f9a4800f2e1d72e87db0153108 docs/COMMANDS.md
+2e484607fbd10776fe4c64ff2ebef0682d3f78fc5d8b980fe6dd7c88c273ef1f CHANGELOG.md
+ab7afb99031fecd7a5dba98468b1f5a93e34ec3b3b8ace91aaebb97be53b64a7 session.files.md
+```
+
 ## Fundraiser two-part Friday answer
 
 18 focused WSL tests and the provider-free rehearsal passed. Friday passed live; no-history missed. Qwen unload verified after each. First verified sync hashes (including initial queue):

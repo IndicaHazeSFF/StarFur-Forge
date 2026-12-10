@@ -1,3 +1,7 @@
+## 2026-12-10 - Refuse unsupported historical recall in the demo fixture
+
+- Added a separate local no-history refusal before any outbound request is captured. The raw benchmark control and its live miss stay on the scorecard. No installed chat or provider change.
+
 ## 2026-12-10 - Separate the fundraiser demo's event and interpretation answers
 
 - Friday's demo-only prompt asks separately what happened and how Murr sees it after the rescue. The evidence and other cases are unchanged; live results are scored separately.

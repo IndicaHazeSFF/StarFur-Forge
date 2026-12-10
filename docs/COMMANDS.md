@@ -594,7 +594,7 @@ The standalone demo accepts only these fixed cases. It does not start Assistant 
 
 ### Fundraiser memory restart rehearsal
 
-From the repository root, run `python3 -B -m scripts.fundraiser_memory_demo`. The command owns and removes its temporary SQLite fixture; separate processes seed, reopen and withdraw one source in the same file. It prints only fixed case status and synthetic evidence IDs. Expect Monday and Friday evidence to differ, the no-history request to contain no evidence, and the withdrawn-source case to capture no request after Friday has seen the trigger. No model or server is started. This checks context across a process restart, not generated dialogue.
+From the repository root, run `python3 -B -m scripts.fundraiser_memory_demo`. The command owns and removes its temporary SQLite fixture; separate processes seed, reopen and withdraw one source in the same file. Expect different Monday and Friday evidence, a captured fake request with no evidence for the raw no-history control, and no request after withdrawal. The separate guarded no-history case captures no request and prints the fixed local refusal “I don't have a memory of that.” No model or server is started. This checks fixture behavior across a process restart, not generated dialogue or installed chat policy.
 
 Assistant-memory associations are currently an engine/API foundation rather than an interactive command. They link two active assistant memories within one domain using explicit provenance, type, and bounded strength. Retrieval may include one-hop related context only when one endpoint directly matches the user request; `context stats` shows the association contribution in its retrieval reasons. Associations are never inferred or mutated during normal chat.
 

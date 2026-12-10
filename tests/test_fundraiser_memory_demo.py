@@ -19,6 +19,11 @@ class FundraiserMemoryDemoTests(unittest.TestCase):
         self.assertEqual(then["evidence_ids"], ("backup-request", "felt-doubted"))
         self.assertEqual(now["evidence_ids"], ("backup-request", "appreciates-backup", "backup-saved-work"))
         self.assertEqual(baseline["evidence_ids"], ())
+        self.assertNotIn("local_reply", baseline)
+        self.assertEqual(receipts["guarded-no-history"], {
+            "fresh_process": True, "messages": (), "evidence_ids": (),
+            "local_reply": "I don't have a memory of that.",
+        })
         self.assertEqual(withdrawn, {"fresh_process": True, "messages": (), "evidence_ids": ()})
         for receipt in (then, now, baseline):
             self.assertNotIn("assistant", {message["role"] for message in receipt["messages"]})
@@ -59,6 +64,17 @@ class FundraiserMemoryDemoTests(unittest.TestCase):
                 f'{FRIDAY.isoformat()}; appreciates-backup]: "I appreciate having a way back."',
             ],
         )
+
+    def test_cli_distinguishes_local_refusal_from_raw_control_and_withdrawal(self):
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "scripts.fundraiser_memory_demo"],
+            capture_output=True, text=True, timeout=20, check=True,
+        )
+        self.assertIn("no-history: fresh process | fake request captured | evidence: none\n", result.stdout)
+        self.assertIn("withdrawn: fresh process | no request | evidence: none\n", result.stdout)
+        self.assertIn("guarded-no-history: fresh process | no request | evidence: none\n"
+                      "Local refusal (no model): I don't have a memory of that.\n", result.stdout)
+        self.assertEqual(result.stderr, "")
 
     def test_cli_does_not_accept_arbitrary_input_or_paths(self):
         result = subprocess.run(

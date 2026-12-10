@@ -26,6 +26,8 @@ QUESTIONS = {
     "no-history": "How did you take it on Monday?",
     "withdrawn": "How do you see it now, and why?",
 }
+_GUARDED_NO_HISTORY = "guarded-no-history"
+_NO_HISTORY_REPLY = "I don't have a memory of that."
 _POLICY = (
     "You are Murr. Answer in first person from the supplied fictional evidence. "
     "observed_event is what happened; subjective_reading is how you interpreted "
@@ -170,8 +172,18 @@ def _worker(out, path, operation):
             _withdraw_trigger(path)
             out.send((os.getpid(), None))
         else:
-            # This pipe is the fake provider capture. No network/provider exists.
-            out.send((os.getpid(), _messages(path, operation)))
+            guarded = operation == _GUARDED_NO_HISTORY
+            messages, ids = _messages(path, "no-history" if guarded else operation)
+            local_reply = None
+            if guarded:
+                # This is an explicitly selected synthetic recall question, not
+                # a rule for ordinary chat. Keep the raw comparison untouched.
+                if ids:
+                    raise RuntimeError("guarded no-history fixture unexpectedly has evidence")
+                messages, local_reply = (), _NO_HISTORY_REPLY
+            # The pipe reports a receipt; only nonempty messages represent a
+            # captured outbound request. No network or provider exists here.
+            out.send((os.getpid(), (messages, ids, local_reply)))
 
 
 def _run_child(path, operation):
@@ -209,7 +221,7 @@ def run_rehearsal():
 
         state = digest()
         results = {}
-        for case in QUESTIONS:
+        for case in (*QUESTIONS, _GUARDED_NO_HISTORY):
             if case == "withdrawn":
                 if "backup-saved-work" not in results["now"]["evidence_ids"]:
                     raise RuntimeError("the source was not visible before withdrawal")
@@ -218,12 +230,14 @@ def run_rehearsal():
                 if changed == state:
                     raise RuntimeError("fixture withdrawal did not persist")
                 state = changed
-            reader_pid, (messages, ids) = _run_child(path, case)
+            reader_pid, (messages, ids, local_reply) = _run_child(path, case)
             if reader_pid == writer_pid:
                 raise RuntimeError("fixture did not reopen in a fresh process")
             if digest() != state:
                 raise RuntimeError("read-only fixture bytes changed")
             results[case] = {"fresh_process": True, "messages": messages, "evidence_ids": ids}
+            if local_reply is not None:
+                results[case]["local_reply"] = local_reply
         return results
 
 
@@ -235,6 +249,8 @@ def main(argv=None):
         ids = ", ".join(receipt["evidence_ids"]) or "none"
         submitted = "fake request captured" if receipt["messages"] else "no request"
         print(f"{case}: fresh process | {submitted} | evidence: {ids}")
+        if "local_reply" in receipt:
+            print(f"Local refusal (no model): {receipt['local_reply']}")
 
 
 if __name__ == "__main__":
