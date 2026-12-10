@@ -4,6 +4,17 @@
 
 No pending copy paths.
 
+## Fundraiser two-part Friday answer
+
+18 focused WSL tests and the provider-free rehearsal passed. Friday passed live; no-history missed. Qwen unload verified after each. First verified sync hashes (including initial queue):
+
+```text
+d60a273882d53d5b951e687ebbe4f7f4d854e2525e382afc8e70f3b137890e91 CHANGELOG.md
+49b341bed67fac5adf7bf3211a5cc6d533a03bcac15f7b7b0b2ee30a7557e8ea scripts/fundraiser_memory_demo.py
+1a44ec9c1ede2aa668c19bf516a2679b465d52e02896a1ea07f252632fbe0046 tests/test_fundraiser_memory_demo.py
+d99291edf22ab125b7459ee2abf9ed2e4db4e01e2e2d6a2ffbc16c5f8435657c session.files.md
+```
+
 ## Fundraiser ordered Friday evidence
 
 18 focused WSL tests and a four-case provider-free rehearsal passed. Friday live timing still missed; Qwen unloaded and no-history was not run. First verified sync hashes (including initial queue):

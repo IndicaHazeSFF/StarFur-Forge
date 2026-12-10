@@ -145,8 +145,11 @@ def _messages(path, case):
                 )
             evidence_text = "\n".join(lines)
             guidance = (
-                "Describe the third record as your view now, and link it to the second record. "
-                "Do not treat that view as your earlier reaction or as Roger's reason for asking.\n"
+                "Answer in two short lines:\n"
+                "What happened: Use the first two records to say what was requested and what happened later.\n"
+                "How I see it now: In first person, state the third record as your view after the "
+                "consequence, and say how that consequence led to this view.\n"
+                "Do not add an earlier reaction or speculate about Roger's reasons.\n"
             )
         messages.append({
             "role": "system",

@@ -1,3 +1,7 @@
+## 2026-12-10 - Separate the fundraiser demo's event and interpretation answers
+
+- Friday's demo-only prompt asks separately what happened and how Murr sees it after the rescue. The evidence and other cases are unchanged; live results are scored separately.
+
 ## 2026-12-10 - Present the fundraiser fixture's Friday evidence in order
 
 - The disposable demo presents the original event, rescue, and dated later interpretation as separate ordered records. Monday, no-history, withdrawal, and Core evidence selection are unchanged.
