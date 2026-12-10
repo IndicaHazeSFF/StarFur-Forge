@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## Fundraiser withdrawal rehearsal and shot list
+
+24 focused tests and the sequential CLI rehearsal passed in the exact synced WSL checkout. No live provider, installed memory or operator acceptance. Initial sync hashes include the queued manifest:
+
+```text
+643d597a76b01b1ce66e4826c2eb96b83c3795ff1e45e4380466069241968310 scripts/fundraiser_memory_demo.py
+c37f1834a7845ac97ab4dd1d2a40c04b69fcfb1de0142f4b241a8d4d1555ed61 tests/test_fundraiser_memory_demo.py
+2af751bcd2fdc79b7cb38ec06dd67f44bd4ceff59046e2b6e9568b95c006a8b4 docs/fundraiser-demo.sprint.md
+8ca5b8276e8c3c21927c7b384cd7292a92ab24f290b3252bbaf48469d4da3c51 docs/COMMANDS.md
+1202bd98fb502a7ae73640aea9b2fd8c48e210af7e19813561fa12cd657e4c4f ROADMAP.md
+2cca82edc68e8f97d86ee650a79ba679591a72039a05b0c85d43a9d83f19ba60 CHANGELOG.md
+9c6bdf46156442dcaf8405d72f8ac1174b457e78fc416b540858b3e2d8864e05 next.steps.md
+dad952e7fc8562fb30681e3faa01cbc94e8917910980e4e1dbc9f56db05eb27d session.files.md
+```
+
 ## Fundraiser process-restart rehearsal
 
 23 focused tests and the four-case CLI rehearsal passed in the exact synced WSL checkout. No live provider, installed memory or operator acceptance. These are the initial sync hashes, including the queued manifest:

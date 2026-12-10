@@ -27,4 +27,18 @@ Keep provider-free proof, live output quality and operator/recording acceptance 
 
 **Out of scope:** Kimi or any hosted model, Qwen4 tuning, permanent model routing, donations or publishing, production memory enrollment/migration, avatar polish beyond the existing apartment, and hypothetical autonomous features. If tonight ends after the fake-provider checks, the result is progress toward the video, not a live-demo pass.
 
-**Checkpoint:** The [provider-free rehearsal](COMMANDS.md#fundraiser-memory-restart-rehearsal) now seeds temporary SQLite in child processes, exits them, and reopens read-only in fresh processes. It captures the then, now and no-history requests, suppresses the withdrawn-source request, and checks the fixture hashes before cleanup. The withdrawn control uses a separate copy of the same fictional scenario with the trigger hidden from the start; it is not a test of production revocation ordering. The next gate is Roger’s explicit approval of the bounded local live runner and smoke.
+**Checkpoint:** The [provider-free rehearsal](COMMANDS.md#fundraiser-memory-restart-rehearsal) seeds one temporary SQLite database, closes the writer, and reopens the same file read-only in fresh processes. Friday sees the rescue before a separate fixture writer withdraws the trigger in that same database. A subsequent fresh reader withholds the entire reading; no fake request is sent. Each read verifies unchanged bytes. This is sequential fixture evidence, not a test of production revocation ordering. The next gate is Roger’s explicit approval of the bounded local live runner and smoke.
+
+## Recording and scorecard
+
+**0–15 s, Monday:** apartment establishing shot or chat window, then the one-button GUI and backup request. Roger's suggested line: “It's not that I don't trust you. I don't trust either of us.”
+
+**15–30 s, later that week:** the edit fails, the backup rescues it, and the process actually exits and reopens. A title card can cover downtime; don't hide what was entered or imply that staging is a production feature.
+
+**30–75 s, the payoff:** show each full pinned question and the live answer. Use a small fixture-ID caption, not the outbound payload or a private trace. Let Roger react to what Murr actually says rather than writing her dialogue for her. Optional last line: “Great. I'm making a backup of the backup.”
+
+**75–90 s, the ask:** “Fictional project · live local model · memory reopened after restart” only after those conditions pass. State that backing would help build the installable local prototype. Leave the withdrawn-source control in the longer technical cut if it slows the scene.
+
+For live scoring, record **pass / miss / not run** per case without rewording questions mid-run. Monday must separate feeling from motive and exclude Friday; Friday must connect the rescue to the changed interpretation; no-history must abstain. **Withdrawal is a separate Core gate**: zero outbound requests, not a model graded on saying no. Keep failed takes in the benchmark result even if they don't make the reel. A switched model or changed prompt starts a new comparison, not a retake of the same one.
+
+**Proposed first live budget (not approval):** at most three fixed synthetic prompts on exact local `qwen3:8b` (then, now, no-history), a 128-token output ceiling per case, fixed short context, one attempt each, a 120-second wall ceiling per request, and explicit unload verification on every outcome. No automatic retry or fallback; pause on unload failure or unexpected effects. The withdrawn case remains provider-free.

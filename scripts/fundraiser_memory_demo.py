@@ -32,7 +32,7 @@ _POLICY = (
 )
 
 
-def _seed(path, *, withdraw_trigger=False):
+def _seed(path):
     with path.open("xb"):
         pass
     clock = MONDAY
@@ -48,7 +48,7 @@ def _seed(path, *, withdraw_trigger=False):
             ("backup-request", SCOPE[0], "Roger asked for a backup before editing the GUI.",
              MONDAY.isoformat(), 1, None, None),
             ("backup-saved-work", SCOPE[0], "The backup recovered the work after an edit failed.",
-             FRIDAY.isoformat(), int(not withdraw_trigger), None, None),
+             FRIDAY.isoformat(), 1, None, None),
             ("felt-doubted", SCOPE[0], "I felt doubted.", MONDAY.isoformat(), 1, "backup-request", None),
             ("appreciates-backup", SCOPE[0], "I appreciate having a way back.", FRIDAY.isoformat(),
              1, "backup-request", "backup-saved-work"),
@@ -56,6 +56,17 @@ def _seed(path, *, withdraw_trigger=False):
         for entry, clock in (("felt-doubted", MONDAY), ("appreciates-backup", FRIDAY)):
             store.append(*SCOPE, operation="fixture-" + entry, record_id=entry,
                          effective_at=clock, evidence_ref="fixture:" + entry)
+
+
+def _withdraw_trigger(path):
+    # Internal synthetic mutation only. mode=rw refuses to create another DB.
+    with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True)) as db, db:
+        changed = db.execute(
+            "UPDATE fixture_evidence SET visible=0 WHERE id=? AND owner=? AND visible=1",
+            ("backup-saved-work", SCOPE[0]),
+        )
+        if changed.rowcount != 1:
+            raise RuntimeError("fixture withdrawal did not change exactly one source")
 
 
 def _snapshot(path, *, binding, effective, known):
@@ -120,8 +131,11 @@ def _messages(path, case):
 
 def _worker(out, path, operation):
     with out:
-        if operation in {"seed", "seed-withdrawn"}:
-            _seed(path, withdraw_trigger=operation == "seed-withdrawn")
+        if operation == "seed":
+            _seed(path)
+            out.send((os.getpid(), None))
+        elif operation == "withdraw-trigger":
+            _withdraw_trigger(path)
             out.send((os.getpid(), None))
         else:
             # This pipe is the fake provider capture. No network/provider exists.
@@ -156,21 +170,28 @@ def _run_child(path, operation):
 def run_rehearsal():
     """Own all paths internally; expose only synthetic fake-provider receipts."""
     with tempfile.TemporaryDirectory(prefix="starfur-fundraiser-") as temp:
-        regular = Path(temp) / "fixture.sqlite3"
-        denied = Path(temp) / "withdrawn.sqlite3"
-        seed_pid, _ = _run_child(regular, "seed")
-        denied_seed_pid, _ = _run_child(denied, "seed-withdrawn")
-        before = {p: hashlib.sha256(p.read_bytes()).digest() for p in (regular, denied)}
+        path = Path(temp) / "fixture.sqlite3"
+        writer_pid, _ = _run_child(path, "seed")
+        def digest():
+            return hashlib.sha256(path.read_bytes()).digest()
+
+        state = digest()
         results = {}
         for case in QUESTIONS:
-            path = denied if case == "withdrawn" else regular
+            if case == "withdrawn":
+                if "backup-saved-work" not in results["now"]["evidence_ids"]:
+                    raise RuntimeError("the source was not visible before withdrawal")
+                writer_pid, _ = _run_child(path, "withdraw-trigger")
+                changed = digest()
+                if changed == state:
+                    raise RuntimeError("fixture withdrawal did not persist")
+                state = changed
             reader_pid, (messages, ids) = _run_child(path, case)
-            writer_pid = denied_seed_pid if path == denied else seed_pid
             if reader_pid == writer_pid:
                 raise RuntimeError("fixture did not reopen in a fresh process")
+            if digest() != state:
+                raise RuntimeError("read-only fixture bytes changed")
             results[case] = {"fresh_process": True, "messages": messages, "evidence_ids": ids}
-        if any(hashlib.sha256(p.read_bytes()).digest() != digest for p, digest in before.items()):
-            raise RuntimeError("read-only fixture bytes changed")
         return results
 
 

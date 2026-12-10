@@ -1,3 +1,7 @@
+## 2026-12-09 - Rehearse withdrawal after successful recall
+
+- The fundraiser rehearsal now verifies the visible Friday source, persists withdrawal of just that trigger in the same disposable database, and reopens to verify that no request is captured. Added a sitcom shot list and a bounded live scorecard; no live run.
+
 ## 2026-12-09 - Rehearse Murr's memory across a process restart
 
 - The disposable SQLite rehearsal seeds in a separate process, captures exact dated context after reopening read-only, and withholds the request for a withdrawn source. No model or production state is involved.

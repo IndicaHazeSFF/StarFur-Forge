@@ -1,8 +1,12 @@
+from contextlib import closing
+from pathlib import Path
+import sqlite3
 import subprocess
 import sys
+import tempfile
 import unittest
 
-from scripts.fundraiser_memory_demo import run_rehearsal
+from scripts.fundraiser_memory_demo import _seed, _withdraw_trigger, run_rehearsal
 
 
 class FundraiserMemoryDemoTests(unittest.TestCase):
@@ -34,3 +38,20 @@ class FundraiserMemoryDemoTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
+
+    def test_withdrawal_changes_only_trigger_visibility_and_cannot_replay(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "fixture.sqlite3"
+            _seed(path)
+            def rows():
+                with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+                    return db.execute("SELECT * FROM fixture_evidence ORDER BY id").fetchall()
+
+            before = rows()
+            _withdraw_trigger(path)
+            expected = [row[:4] + (0,) + row[5:] if row[0] == "backup-saved-work" else row
+                        for row in before]
+            self.assertEqual(rows(), expected)
+            with self.assertRaisesRegex(RuntimeError, "exactly one source"):
+                _withdraw_trigger(path)
+            self.assertEqual(rows(), expected)
