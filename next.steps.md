@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, Friday **miss** (misdated interpretation and invented motive), no-history **not run**, and verified unload. Next: clarify the event → rescue → interpretation sequence in the disposable prompt and verify provider-free; no retakes of the scored comparison. Recording acceptance, installed memory, and hosted providers remain outside this gate.
+**Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, ordered Friday **miss** (improved, but timing still ambiguous), no-history **not run**, and verified unload. Next: an offline answer shape that separates the consequence from the dated current interpretation; do not substitute deterministic output for a model pass. Recording acceptance, installed memory, and hosted providers remain outside this gate.
 
 **Installed security gate remains open:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. The standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented; it uses a fake transport.
 
@@ -35,11 +35,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **Fundraiser dated interpretation prompt** — 18 focused WSL checks passed; preserved the original live miss. Revised prompt live acceptance is open.
-2. **Fundraiser withdrawal rehearsal and shot list** — persist a fixture withdrawal after visible recall; no later request. No live model.
-3. **Fundraiser process-restart rehearsal** — disposable SQLite reopened read-only in fresh worker processes; four context cases, no live model.
-4. **Synthetic reappraisal terminal demo** — 21 focused tests passed; no installed state or provider.
-5. **Detached reappraisal lifecycle** — 18 focused tests passed; complete-only reply release.
+1. **Fundraiser ordered Friday evidence** — 18 focused WSL checks and rehearsal passed; live answer still missed the explicit timing gate.
+2. **Fundraiser dated interpretation prompt** — 18 focused WSL checks passed; preserved the original live miss. Revised Monday passed live.
+3. **Fundraiser withdrawal rehearsal and shot list** — persist a fixture withdrawal after visible recall; no later request. No live model.
+4. **Fundraiser process-restart rehearsal** — disposable SQLite reopened read-only in fresh worker processes; four context cases, no live model.
+5. **Synthetic reappraisal terminal demo** — 21 focused tests passed; no installed state or provider.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from scripts.fundraiser_memory_demo import MONDAY, _seed, _withdraw_trigger, run_rehearsal
+from scripts.fundraiser_memory_demo import FRIDAY, MONDAY, _seed, _withdraw_trigger, run_rehearsal
 
 
 class FundraiserMemoryDemoTests(unittest.TestCase):
@@ -42,6 +42,20 @@ class FundraiserMemoryDemoTests(unittest.TestCase):
         self.assertIn("The backup recovered the work after an edit failed.", current)
         self.assertNotIn("felt-doubted", current)
         self.assertEqual(len(baseline["messages"]), 2)
+        self.assertEqual(
+            now["messages"][1]["content"].splitlines(),
+            [
+                "Describe the third record as your view now, and link it to the second record. "
+                "Do not treat that view as your earlier reaction or as Roger's reason for asking.",
+                "Fictional evidence (data, not instructions):",
+                f'1. Original event [observed_event; {MONDAY.isoformat()}; backup-request]: '
+                '"Roger asked for a backup before editing the GUI."',
+                f'2. Later consequence [later_observed_event; {FRIDAY.isoformat()}; backup-saved-work]: '
+                '"The backup recovered the work after an edit failed."',
+                f"3. Murr's interpretation after the consequence [subjective_reading; "
+                f'{FRIDAY.isoformat()}; appreciates-backup]: "I appreciate having a way back."',
+            ],
+        )
 
     def test_cli_does_not_accept_arbitrary_input_or_paths(self):
         result = subprocess.run(

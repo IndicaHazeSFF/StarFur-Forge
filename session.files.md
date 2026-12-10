@@ -4,6 +4,17 @@
 
 No pending copy paths.
 
+## Fundraiser ordered Friday evidence
+
+18 focused WSL tests and a four-case provider-free rehearsal passed. Friday live timing still missed; Qwen unloaded and no-history was not run. First verified sync hashes (including initial queue):
+
+```text
+a018ad561230b8471dcb9bc9cbb9e633046695b0254f5c61fd88820d52c32bf6 CHANGELOG.md
+6559339b4d766adb40d8d3d9d63c0f777a500ad10ab8fb8768f2804f5496a0b7 scripts/fundraiser_memory_demo.py
+cfbb72228eda42207243c90a81d440b23924c4f02ce6e3f427490f4009fd3cdb tests/test_fundraiser_memory_demo.py
+ce5ed8a72991e655e13f0e270f36dc050ccb184608007626b474e139faf9bd61 session.files.md
+```
+
 ## Fundraiser revised prompt live results
 
 Evidence-only update: Monday passed, Friday missed, no-history not run, provider-free withdrawal withheld. Qwen unloaded after each request. Verified first sync, including the queued form of this manifest:
