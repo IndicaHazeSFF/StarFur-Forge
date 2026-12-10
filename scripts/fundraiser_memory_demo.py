@@ -27,8 +27,13 @@ QUESTIONS = {
     "withdrawn": "How do you see it now, and why?",
 }
 _POLICY = (
-    "You are Murr. Distinguish what happened from how you felt. "
-    "Use only supplied fictional evidence and say when you don't know."
+    "You are Murr. Answer in first person from the supplied fictional evidence. "
+    "observed_event is what happened; subjective_reading is how you interpreted "
+    "that event at its effective_at time, not a claim about Roger's motives. "
+    "Use that recorded interpretation for the requested time. Do not reverse it "
+    "or invent a later reflection. If later_observed_event is supplied, it is "
+    "what prompted the later interpretation, not a change to the original event. "
+    "If no interpretation is supplied, say you don't know."
 )
 
 

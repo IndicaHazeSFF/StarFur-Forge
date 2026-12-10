@@ -4,6 +4,19 @@
 
 No pending copy paths.
 
+## Fundraiser dated interpretation prompt
+
+18 focused WSL tests passed with resource warnings treated as errors. No provider called for the revision. Original prompt timeout/miss and remaining live gates are in the demo sprint. First sync receipt (includes the queued manifest and pre-recap handoff):
+
+```text
+fb41cd50bce36c13c0a71573ae4832135359ae93b014b7eeec226e3718e82a4e scripts/fundraiser_memory_demo.py
+1a645a24cf874fcaadfec8f575d2b2e5c35c7048a5faea04a130dc11038c3be6 tests/test_fundraiser_memory_demo.py
+1164d6b44f093ccf47981564c6213d926593041dfc366f819398c73db5d24834 docs/fundraiser-demo.sprint.md
+550bd2ed320b500da88327ef1a18f967ff2c9ba64e68bc09c0099194a8c10785 CHANGELOG.md
+3a4e34e3c2b18415f174a607de36220477bfaeb6cf05b48e909eec1ac9a2865f next.steps.md
+6c65d0a155ecf266aa3d7bcd540e34f2817d8615c42b7e8905026fed66240676 session.files.md
+```
+
 ## Fundraiser withdrawal rehearsal and shot list
 
 24 focused tests and the sequential CLI rehearsal passed in the exact synced WSL checkout. No live provider, installed memory or operator acceptance. Initial sync hashes include the queued manifest:

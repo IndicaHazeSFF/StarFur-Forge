@@ -1,4 +1,5 @@
 from contextlib import closing
+import json
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -6,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from scripts.fundraiser_memory_demo import _seed, _withdraw_trigger, run_rehearsal
+from scripts.fundraiser_memory_demo import MONDAY, _seed, _withdraw_trigger, run_rehearsal
 
 
 class FundraiserMemoryDemoTests(unittest.TestCase):
@@ -22,6 +23,17 @@ class FundraiserMemoryDemoTests(unittest.TestCase):
         for receipt in (then, now, baseline):
             self.assertNotIn("assistant", {message["role"] for message in receipt["messages"]})
         self.assertEqual(then["messages"][-1], baseline["messages"][-1])
+        policy = then["messages"][0]
+        self.assertEqual(now["messages"][0], policy)
+        self.assertEqual(baseline["messages"][0], policy)
+        self.assertIn("how you interpreted that event at its effective_at time", policy["content"])
+        self.assertIn("not a claim about Roger's motives", policy["content"])
+        self.assertIn("If no interpretation is supplied, say you don't know.", policy["content"])
+        self.assertNotIn("I felt doubted", policy["content"])
+        monday_packet = json.loads(then["messages"][1]["content"].split("\n", 1)[1])
+        self.assertEqual(monday_packet["subjective_reading"]["effective_at"], MONDAY.isoformat())
+        self.assertEqual(monday_packet["subjective_reading"]["text"], "I felt doubted.")
+        self.assertNotIn("later_observed_event", monday_packet)
         historical = str(then["messages"])
         current = str(now["messages"])
         self.assertIn("I felt doubted.", historical)

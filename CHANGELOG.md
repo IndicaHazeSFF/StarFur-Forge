@@ -1,3 +1,7 @@
+## 2026-12-10 - Clarify dated interpretations in the fundraiser fixture
+
+- The demo-only prompt now says how to interpret the dated subjective reading and distinguishes it from the observed event and another person's motives. Preserved the live baseline miss; the revised prompt still needs live validation.
+
 ## 2026-12-09 - Rehearse withdrawal after successful recall
 
 - The fundraiser rehearsal now verifies the visible Friday source, persists withdrawal of just that trigger in the same disposable database, and reopens to verify that no request is captured. Added a sitcom shot list and a bounded live scorecard; no live run.
