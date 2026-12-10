@@ -4,6 +4,19 @@
 
 No pending copy paths.
 
+## Fundraiser demo sprint plan
+
+Exact documentation copies verified. No implementation, live provider, or operator acceptance. Initial sync hashes include the queued form of this manifest:
+
+```text
+6d491dfb858caa9a923c55632ef081dcb4987d37d5e4579166dfb93e19b065f3 docs/fundraiser-demo.sprint.md
+df3ecfbe6dd9b69c47d0200eb429d28d5b72b3a2f39a5fbc34baa1915a78e8ea ROADMAP.md
+16f66212663b4306b82d1cda5560959143c0e9da12fd4efbe108a857c3144504 CHANGELOG.md
+91d6e9f1be19c82669a8a89cc63a10c4c33c6a88e6e05e0cf3acf285534ad911 next.steps.md
+4d61cd07e3f678b4fb66e04cb53ff17fa7353bdc90d22f4175b75428a263da63 development.unbacked.md
+b4b81b58a09e25cf040abeb410178d4e94e86237ce23de42a738fa352317ce26 session.files.md
+```
+
 ## Synthetic reappraisal terminal demo
 
 21 focused tests and all four synthetic pseudo-terminal scenarios passed on the exact synced WSL checkout. No real memory, provider, server or operator acceptance. Initial sync hashes include the queued form of this manifest:

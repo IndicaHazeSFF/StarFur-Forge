@@ -4,7 +4,9 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Next / security gate:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. Roger approved and the standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented. No installed data, model or new production ingress is approved.
+**Tonight / next slice:** follow the [fundraiser demo sprint](docs/fundraiser-demo.sprint.md). First build and verify the provider-free disposable process-restart harness. Pause before a live local model call; no hosted provider, installed data or new production ingress is approved.
+
+**Installed security gate remains open:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. The standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented; it uses a fake transport.
 
 **Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
