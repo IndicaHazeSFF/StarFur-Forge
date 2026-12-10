@@ -4,7 +4,7 @@
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
-**Tonight / approval gate:** the [fundraiser demo sprint](docs/fundraiser-demo.sprint.md) records the baseline Monday timeout and streamed answer miss. The fixture now clarifies that the dated subjective reading is Murr's interpretation. Next: separately approve one streamed Monday comparison with the unchanged question, evidence, model, budget and unload gate. Friday and no-history remain untested live. No hosted provider, installed data or new production ingress is approved.
+**Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, Friday **miss** (misdated interpretation and invented motive), no-history **not run**, and verified unload. Next: clarify the event → rescue → interpretation sequence in the disposable prompt and verify provider-free; no retakes of the scored comparison. Recording acceptance, installed memory, and hosted providers remain outside this gate.
 
 **Installed security gate remains open:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. The standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented; it uses a fake transport.
 

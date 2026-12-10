@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## Fundraiser revised prompt live results
+
+Evidence-only update: Monday passed, Friday missed, no-history not run, provider-free withdrawal withheld. Qwen unloaded after each request. Verified first sync, including the queued form of this manifest:
+
+```text
+482ebcbcf86be304c5903a6d473daff9a1e96d7b7db08a06ae1fa29a390f1f76 docs/fundraiser-demo.sprint.md
+5e1f8c62692a39a6c64a63d9204b794048d6135ca3bad6b26e5dd16b8c82bba0 next.steps.md
+80000a2c0a9b81450879df3e4a9e54224c2e994c716aa95e9b47bbe964bc57f8 session.files.md
+```
+
 ## Fundraiser dated interpretation prompt
 
 18 focused WSL tests passed with resource warnings treated as errors. No provider called for the revision. Original prompt timeout/miss and remaining live gates are in the demo sprint. First sync receipt (includes the queued manifest and pre-recap handoff):
