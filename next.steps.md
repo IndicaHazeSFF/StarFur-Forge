@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Review proposal:** [inclusive sequence](ROADMAP.inclusive.md), [completed register](ROADMAP.completed.md) and [audit](docs/memory-architecture-audit.md). ROADMAP.md still governs. Next engineering slice: M01, a disposable same-session replay regression, not installed activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M01**, a disposable ordinary-session replay regression with a second session forgetting the marker, fresh-session and neutral-history controls, and inspection of the next outbound request. No installed activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -31,17 +31,17 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Verification and backup — never clear on recap rotation
 
-- Verified WSL commit and GitHub main: `c598d76f042bfc2231228ada13432963e42d9b83`. The exact 18-path batch closed the 10/10 cycle. Only local receipt updates are queued for the next slice; no receipt-only commit.
-- Cleanup commit `52f8329de0cbcb3b701b9d602ba8dd77e70254bc` verified on WSL and GitHub main. Windows `starfur.rar` restored and matched 10,282 file hashes; it stays private and ignored. Windows and WSL cleanup passed 12 tests each. Only local receipts are queued for the next slice.
+- Historical ten-check batch: `c598d76f042bfc2231228ada13432963e42d9b83` verified on WSL and GitHub main. The later audit and roadmap adoption are local work; use the active unbacked list before any authorized push.
+- Cleanup commit `52f8329de0cbcb3b701b9d602ba8dd77e70254bc` verified on WSL and GitHub main. Windows `starfur.rar` restored and matched 10,282 file hashes; it stays private and ignored. Windows and WSL cleanup passed 12 tests each.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 
 ## Last five completed slices (newest first)
 
-1. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
-2. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
-3. **Fundraiser two-part Friday answer** — 18 focused WSL tests and rehearsal passed; live Friday passed, no-history missed.
-4. **Fundraiser ordered Friday evidence** — 18 focused WSL checks and rehearsal passed; live answer still missed the explicit timing gate.
-5. **Fundraiser dated interpretation prompt** — 18 focused WSL checks passed; preserved the original live miss. Revised Monday passed live.
+1. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
+2. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
+3. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
+4. **Fundraiser two-part Friday answer** — 18 focused WSL tests and rehearsal passed; live Friday passed, no-history missed.
+5. **Fundraiser ordered Friday evidence** — 18 focused WSL checks and rehearsal passed; live answer still missed the explicit timing gate.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

@@ -1,6 +1,6 @@
 # StarFur Forge — inclusive build sequence
 
-11 December 2026 · proposal for review, not an activation or replacement of current instructions. This is the remaining work, not a progress percentage. Each row is a separately verifiable change. Existing history stays intact. No implementation, real-data access, model call, deployment or publication is authorized by a row.
+**Adopted 11 December 2026 · sole active roadmap.** This is the remaining work, not a progress percentage. Each row is a separately verifiable change. Historical plans are reference only. No implementation, real-data access, model call, deployment or publication is authorized by a row.
 
 ## Destination and shortest useful path
 
@@ -12,7 +12,7 @@ Murr is the default character, not the architecture. A new installation starts a
 
 ### Reading and shipping a slice
 
-- The **After** column names prerequisites; a dash means independent of new work. IDs are stable, not release numbers. When a row says review, its deliverable is a decision and testable contract, not permission to turn it on. If a platform or decision remains unresolved, ship the disabled path or stop that lane. Split platform-specific implementations separately and repeat the indicated check per platform.
+- The **After** column names outstanding prerequisites; a dash means none remain. Keep partial or blocked rows here. Once all gates pass, transfer the row and evidence to the completed register, remove the row here and update dependent cells and queue prose. Never recycle an ID. IDs are stable, not release numbers. When a row says review, its deliverable is a decision and testable contract, not permission to turn it on. If a platform or decision remains unresolved, ship the disabled path or stop that lane. Split platform-specific implementations separately and repeat the indicated check per platform.
 - **F** = deterministic, provider-free fixtures or contract tests. **I** = application/CLI/API integration with temporary state and fakes. **W** = scoped WSL acceptance. **N** = separate native Windows acceptance. **L** = explicitly approved, bounded live comparison, one attempt per cell, pinned model, ceiling and verified unload. **H** = human observation/acceptance. **D** = decision before implementation or activation. Combined gates require all named checks. A fake pass does not satisfy L, N or H.
 - For each change record version, source revision, exact fixture, limits, intended/actual outcome and unresolved risks. Demonstrate the negative case as well as success. Keep failed and unrun cells visible. Verify exact files and test in the intended environment before committing. No unrelated file copies, broad backfills, provider calls, private runs or automatic retries of uncertain effects.
 - **Default queue:** M01–M03, M04–M07, then M08–M13 for the first authorized path. In parallel: D01–D03, E01–E04, R01–R04, A01–A03 and P01–P02 on fixtures. Then close R05, P03–P08 and A04–A10 for the apartment milestone. Expand recall and development by measured need; finish memory gates before scaling knowledge. Later lanes join only at their explicit dependencies. Capability work can proceed on test doubles before deployment, never by silently enabling a dependent feature.

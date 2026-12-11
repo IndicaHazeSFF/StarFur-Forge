@@ -30,7 +30,7 @@ Reconstructed 2026-10-31 from repository guidance, roadmap, implementation, test
 
 ## 1. StarFur in one paragraph
 
-StarFur Forge is a **local-first Resident Intelligence Platform**: a persistent, inspectable continuity system around replaceable reasoning, language and eventually media providers. Core owns approved memory, provenance, retrieval, permissions, validated fictional-world transitions and presentation read models; models supply language and untrusted proposals. Murr is the flagship resident, but the architecture supports other personas and eventually multiple residents. The intended experience is someone visibly inhabiting the computer through a lightweight apartment and useful shared services, rather than identity depending on one model or an indefinitely surviving chat. Persistent companions, assistants, governed NPCs and research/coding roles are the direction; durable persona self-memory, autonomous work and full zero-provider continuity are not all implemented today. See the authoritative [mission and end state](ROADMAP.md), and the separately proposed [v5 productization/world direction](ROADMAP.v5.md).
+StarFur Forge is a **local-first Resident Intelligence Platform**: a persistent, inspectable continuity system around replaceable reasoning, language and eventually media providers. Core owns approved memory, provenance, retrieval, permissions, validated fictional-world transitions and presentation read models; models supply language and untrusted proposals. Murr is the flagship resident, but the architecture supports other personas and eventually multiple residents. The intended experience is someone visibly inhabiting the computer through a lightweight apartment and useful shared services, rather than identity depending on one model or an indefinitely surviving chat. Persistent companions, assistants, governed NPCs and research/coding roles are the direction; durable persona self-memory, autonomous work and full zero-provider continuity are not all implemented today. See the authoritative [mission and end state](ROADMAP.inclusive.md), and the separately proposed [v5 productization/world direction](ROADMAP.v5.md).
 
 ## 2. Non-negotiable architecture
 
@@ -244,7 +244,7 @@ After the design review, implement the agreed small pure identity/codec boundary
 
 **Operator acceptance:** [user.smokes.md](user.smokes.md) contains the temporary concise workflow runbook; Roger's results are pending. Developer helper success does not substitute for that review. A live private-processing smoke is unavailable while processing remains disconnected.
 
-**Later product work:** durable persona-local continuity and zero-provider resident actions; richer apartment/ambient presence; permissioned perception/media/voice; safe package installation/Workshop/Steam; bounded scheduling and verified learning. Persistent spatial worlds/engine orchestration build on adventure truth/replay, not a parallel prose-owned world. Their order is governed by `ROADMAP.md`, with proposed v5 offering additional design context.
+**Later product work:** durable persona-local continuity and zero-provider resident actions; richer apartment/ambient presence; permissioned perception/media/voice; safe package installation/Workshop/Steam; bounded scheduling and verified learning. Persistent spatial worlds/engine orchestration build on adventure truth/replay, not a parallel prose-owned world. Their order is governed by `ROADMAP.inclusive.md`, with proposed v5 offering additional design context.
 
 **Research only:** controlled cognition ablations, broader model portability/size studies, richer autonomous residents and multi-agent worlds. Existing primitives are not a promise that these loops are complete.
 
@@ -260,7 +260,7 @@ After the design review, implement the agreed small pure identity/codec boundary
 - Older `AGENTS.md` intake paragraphs call document intake future work and uploads unintegrated; later module guidance, `integrations/openwebui/README.md`, the Filter and API tests describe the implemented optional bridge. Its existence does not attest the operator's currently installed Filter version.
 - Some module descriptions retain historical “future/dormant” language after later callers were added. For example, research coordinators remain nonpublishing primitives, but a separate explicit unverified answer presentation exists. Read the composed application path, not one module's historical description, before declaring a whole feature absent or complete.
 - Roadmap heading dates and broad dependency summaries lag later appended completion records. The October 31 “current recovery checkpoint” paragraph preserves an earlier 3/10 counter; `next.steps.md` records the later 8/10 checkpoint. Treat dated outcomes as history and the rotating handoff as the current operational counter. v5's “ACTIVE NEXT GATE” umbrella headings are not authority to redo completed C3 slices or adopt v5.
-- The root authoritative roadmap is `ROADMAP.md` v4. `ROADMAP.v4.md` is a preserved earlier design document despite the similar name; `ROADMAP.v5.md` explicitly remains proposed. Earlier versions, `docs/ROADMAP.md`, `docs/StarFur Forge Roadmap.md` and backup files are context, not parallel authorities.
+- [ROADMAP.inclusive.md](ROADMAP.inclusive.md) governs remaining work. [ROADMAP.completed.md](ROADMAP.completed.md) records verified outcomes. ROADMAP.md, roadmap.complete.md and earlier or proposed versions are historical context, not parallel authorities.
 
 This slice records these discrepancies rather than mass-rewriting development rules or historical evidence. Resolve a disputed ownership rule explicitly before changing its behavior.
 
@@ -274,7 +274,7 @@ Local WSL HEAD and local `origin/main` were read as `eade99aa73aeac847fc679b135a
 
 Existing user instructions and [AGENTS.md](AGENTS.md) remain canonical. The recovery brief and this file grant no additional execution authority and do not change commit cadence.
 
-Use Windows as the editing source -> record exact changed paths/pre-copy baselines -> verify/copy only that queue to the exact WSL checkout -> required provider-free WSL tests -> scoped GitHub backup at the established ten-successful-required-run cadence. Keep `CHANGELOG.md`, roadmap completion/dependencies, guidance and durable sprint evidence current; record unchanged reviews when no factual update is needed. A clear copy queue is not a backup. Never infer commit scope from the whole dirty tree.
+Use Windows as the editing source → record exact changed paths and baselines → verify and sync only that queue to WSL → run required checks → commit each verified slice locally. Push only when authorized. Follow AGENTS.md for moving fully verified rows out of the active plan, retaining open gates and maintaining evidence. A clear copy queue is not a backup. Never infer commit scope from the whole dirty tree.
 
 Read `next.steps.md` and `session.files.md` after interruption; inspect actual state before assuming a copy, test or commit completed. Keep `user.smokes.md` until Roger revokes it. No optional test is needed for this documentation-only slice; required-run accounting stays in the rotating handoff. Preserve existing runtime stores/configuration, and never mirror/reset a checkout or convert a synthetic passing test into deployment proof.
 
@@ -315,7 +315,7 @@ These reasons are supported by the roadmap invariants, module contracts and impl
 
 1. **Current source and tests establish implemented behavior**, with test code distinguished from recorded execution and live deployment evidence. Disagreement with a rule is a discrepancy to resolve, not permission to bypass the rule.
 2. **Current user instructions and `AGENTS.md` govern development, ownership and safety.** Applicable nested guidance also matters; this reconstruction found only the root `AGENTS.md` in the repository file inventory.
-3. **`ROADMAP.md` governs intended direction and milestone dependencies.** Read appended completion records alongside broad stage headings. v5 remains proposed unless Roger explicitly adopts it.
+3. **ROADMAP.inclusive.md governs intended direction and open dependencies.** Check ROADMAP.completed.md for what passed and under which conditions. Neither file authorizes a new effect.
 4. **`CHANGELOG.md` and sprint records preserve implementation/test history.** `next.steps.md` and `session.files.md` distinguish active work, pending copies and backup state; `user.smokes.md` tracks temporary operator acceptance.
 5. **Proposed/historical roadmaps and command/integration docs provide context.** They do not override current rules, grant effects or establish current deployment.
 6. **`starfur.context.md` is the map.** Update it for material ownership, authority, persistence, data-flow or product-loop changes. Small fixes belong in the changelog; milestone changes in the roadmap; development rules in AGENTS. Do not grow this into another chronological log.

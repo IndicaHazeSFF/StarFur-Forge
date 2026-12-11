@@ -1,6 +1,6 @@
 # StarFur Forge — completion archive and prior roadmap
 
-**Reference only, frozen 2026-12-03.** The prior roadmap follows intact, including its original headings, statuses, open caveats and historical authority wording. Only work explicitly marked verified was verified under the conditions stated. A “remaining,” “planned,” “blocked,” or operator-pending item is **not** completed by appearing here. For active priorities use [ROADMAP.md](ROADMAP.md); for current approvals use [next.steps.md](next.steps.md). Do not infer authority from archived decisions.
+**Reference only, frozen 2026-12-03.** The prior roadmap follows intact, including its original headings, statuses, open caveats and historical authority wording. Only work explicitly marked verified was verified under the conditions stated. A “remaining,” “planned,” “blocked,” or operator-pending item is **not** completed by appearing here. For active priorities use [the inclusive roadmap](ROADMAP.inclusive.md); for new completions use [the maintained register](ROADMAP.completed.md); for current approvals use [next.steps.md](next.steps.md). Do not infer authority from archived decisions.
 
 # StarFur Forge Roadmap v4
 

@@ -1,8 +1,10 @@
-# StarFur Forge — active roadmap
+# StarFur Forge — previous roadmap (reference only)
 
-**Authoritative plan · 2026-12-03.** The first product milestone is **Murr's local apartment**: a resident who can be present without a model, continue meaningful activities when permitted, and help when asked. A persona's continuity belongs to Core, not to a particular LLM. Companionship is optional and relationship-neutral; useful assistance is the default.
+**Superseded 11 December 2026.** Use [the active build sequence](ROADMAP.inclusive.md) for remaining work and [the completion register](ROADMAP.completed.md) for verified outcomes. The historical plan below is preserved for context; it does not govern priorities or grant approval.
 
-Start with the [current handoff](next.steps.md) for the exact next slice, stop conditions and approvals. Use the [completion archive](roadmap.complete.md) for prior stage labels, detailed requirements and verification evidence, the [changelog](CHANGELOG.md) for changes, and [operator smokes](user.smokes.md) for checks still owed. Historical v2/v3/v4 files and proposed v5 do not override this file. Keep completed receipts out of this plan. A provider-free test, an installed-model smoke, and human acceptance are different claims.
+**Previous plan · 2026-12-03.** The first product milestone is **Murr's local apartment**: a resident who can be present without a model, continue meaningful activities when permitted, and help when asked. A persona's continuity belongs to Core, not to a particular LLM. Companionship is optional and relationship-neutral; useful assistance is the default.
+
+Start with the [current handoff](next.steps.md) for the exact next slice, stop conditions and approvals. Use the [completion archive](roadmap.complete.md) for prior stage labels, detailed requirements and verification evidence, the [changelog](CHANGELOG.md) for changes, and [operator smokes](user.smokes.md) for checks still owed. A provider-free test, an installed-model smoke, and human acceptance are different claims.
 
 ## 1. Living memory before expanding the knowledge library
 

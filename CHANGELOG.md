@@ -1,3 +1,7 @@
+## 2026-12-11 - Adopt the inclusive roadmap
+
+- ROADMAP.inclusive.md now governs remaining work. Move each fully verified row to ROADMAP.completed.md with its evidence and retire its satisfied dependencies. Preserve incomplete gates and historical plans. M01 remains next.
+
 ## 2026-12-11 - Audit living memory and map the resident build
 
 - Added a proposed standalone build sequence, a completed-work register and a memory/modularity audit. Reproduced same-session replay after removal and two retrieval limits; no runtime changes. The fundraiser now opens in chat, not the apartment.

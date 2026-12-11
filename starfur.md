@@ -1,6 +1,6 @@
 # StarFur Forge: Resident Intelligence Platform Project Brief
 
-This document is a fact-dense companion to ROADMAP.md for document-intake and retrieval testing. It describes the current StarFur Forge architecture, completed foundation, active implementation order, future systems, and intended end state. ROADMAP.md remains authoritative; this article is a structured test corpus, not a second source of truth.
+This document is a fact-dense test corpus for document intake and retrieval. Its architecture and milestone descriptions are a snapshot, not instructions. ROADMAP.inclusive.md governs remaining work; ROADMAP.completed.md records verified outcomes.
 
 ## Mission and product identity
 

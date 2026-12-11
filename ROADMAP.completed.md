@@ -1,6 +1,14 @@
 # StarFur Forge — completed work by evidence
 
-11 December 2026 · consolidated milestones through 3ef12ef. This is a review register, not a competing work queue. Older detailed records and raw receipts are preserved. A completed component is not a claim that its surrounding feature shipped. “Fixture” means controlled inputs, “live” means a particular real-provider run, and “operator” means a person observed the stated behavior. None implies the others.
+**Maintained completion register · adopted 11 December 2026.** This is evidence, not a work queue or permission to activate anything. Older detailed records and raw receipts are preserved. A completed component is not a claim that its surrounding feature shipped. “Fixture” means controlled inputs, “live” means a particular real-provider run, and “operator” means a person observed the stated behavior. None implies the others.
+
+## Verified slices since adoption
+
+Record one entry per closed ID, grouped by subsystem. Retain the original row (ID, prerequisites, change and gates), closure date, evidence by gate, limits and follow-up IDs. Note which downstream prerequisites were retired so the original dependency history can be reconstructed. Never close a row on the strength of a partial pass. Regressions get a new active ID with a cross-reference; do not erase the earlier result.
+
+## Baseline through 3ef12ef
+
+The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
 
 ## Memory and the fundraising demonstration
 

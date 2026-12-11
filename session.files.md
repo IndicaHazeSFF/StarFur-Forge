@@ -4,6 +4,25 @@
 
 No pending copy paths.
 
+## 2026-12-11 — roadmap adoption
+
+WSL baseline 0af7675. All 119 active rows unchanged, unique and acyclic; no missing prerequisites or inline roadmap links. Documentation only. Exact sync hashes below (manifest before receipt); remote backup pending.
+
+```text
+b43d842e51a6012b7f20123cf73ebe956a1c75e96e5120bf229cc44b73707f1d docs/living-memory.md
+31ebdaaa81e8245e9496d323b3e0537ebce6477b033a5e60251a7e21713f0932 ROADMAP.md
+63e0390cff39b1c1f4a48b712dff0a97fa3a6f6218274a832fedc7f9f8ec26d6 CHANGELOG.md
+634659bda68d2267d370228ce639ff6dad24d2effe36da7cdd47329448559a75 ROADMAP.completed.md
+b8d58b754050048d4c07a664ac09a0a97dc8e98db6441665ce9b1dcc5bea568d development.unbacked.md
+4c6fbd6967f8d60cd781818366e93777b444f2d4dcaa8d36b90e50ca3be958b3 session.files.md
+73f44556288292895376772eb21ccd7c8a4ff3a1bb7bd82cc5525114591b7b5f roadmap.complete.md
+ca271c89bd030c328fc556c25ebe1d30acc57d253cfb63249fb6bbe74cf56aa7 next.steps.md
+28bf48d228595957e00ae6123d5a5b01cc3191c7da0b3d09967c1f5b1a579a5a starfur.md
+c1047bf56d1d9a116e21ead9cf68ae2bc247dd98efc03ebfc7687c4bd435a52c ROADMAP.inclusive.md
+c32650eea8b18392e33fd6408808ce63a5d783b75211487f3f175a9f1dc2da48 AGENTS.md
+a3da71d7e892adc1251e062dc87cc8ba9daf64303e6e284eccfce54389b93919 starfur.context.md
+```
+
 ## 2026-12-11 — resident build proposal and review
 
 WSL baseline 3ef12ef. Reviewed 28 modules (184 focused tests passed); disposable recall probes recorded in the audit. All 119 proposed slice IDs unique, prerequisites resolved without cycles. No installed changes or live calls. Exact initial sync SHA-256 values below; the manifest hash is for the queued state before this receipt. Local commit only; remote backup remains pending.
