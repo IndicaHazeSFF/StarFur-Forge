@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**Review proposal:** [inclusive sequence](ROADMAP.inclusive.md), [completed register](ROADMAP.completed.md) and [audit](docs/memory-architecture-audit.md). ROADMAP.md still governs. Next engineering slice: M01, a disposable same-session replay regression, not installed activation. Video only: start in chat; apartment remains the first product milestone.
+
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
 **Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, two-part Friday **pass**, raw no-history **miss**, and the separate guarded no-history **provider-free pass** (local refusal, no request). Next: operator review of the recording flow; label the deterministic refusal separately from live model dialogue. Installed memory and hosted providers remain outside this gate.
@@ -35,11 +37,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
-2. **Fundraiser two-part Friday answer** — 18 focused WSL tests and rehearsal passed; live Friday passed, no-history missed.
-3. **Fundraiser ordered Friday evidence** — 18 focused WSL checks and rehearsal passed; live answer still missed the explicit timing gate.
-4. **Fundraiser dated interpretation prompt** — 18 focused WSL checks passed; preserved the original live miss. Revised Monday passed live.
-5. **Fundraiser withdrawal rehearsal and shot list** — persist a fixture withdrawal after visible recall; no later request. No live model.
+1. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
+2. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
+3. **Fundraiser two-part Friday answer** — 18 focused WSL tests and rehearsal passed; live Friday passed, no-history missed.
+4. **Fundraiser ordered Friday evidence** — 18 focused WSL checks and rehearsal passed; live answer still missed the explicit timing gate.
+5. **Fundraiser dated interpretation prompt** — 18 focused WSL checks passed; preserved the original live miss. Revised Monday passed live.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

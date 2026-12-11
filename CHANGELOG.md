@@ -1,3 +1,7 @@
+## 2026-12-11 - Audit living memory and map the resident build
+
+- Added a proposed standalone build sequence, a completed-work register and a memory/modularity audit. Reproduced same-session replay after removal and two retrieval limits; no runtime changes. The fundraiser now opens in chat, not the apartment.
+
 ## 2026-12-10 - Refuse unsupported historical recall in the demo fixture
 
 - Added a separate local no-history refusal before any outbound request is captured. The raw benchmark control and its live miss stay on the scorecard. No installed chat or provider change.

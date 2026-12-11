@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## 2026-12-11 — resident build proposal and review
+
+WSL baseline 3ef12ef. Reviewed 28 modules (184 focused tests passed); disposable recall probes recorded in the audit. All 119 proposed slice IDs unique, prerequisites resolved without cycles. No installed changes or live calls. Exact initial sync SHA-256 values below; the manifest hash is for the queued state before this receipt. Local commit only; remote backup remains pending.
+
+```text
+e3e3dd170df79e953ae22ebc6c579dfeafa0769abfafe3ea989073e00c08288f ROADMAP.completed.md
+196471167c7c504a960e249a9a4cdd0117bc6a164548df066a495737b8d4d020 ROADMAP.inclusive.md
+f800f73f1cab91ff297a0d62abd3434b921b9b0998d1164a85f54c045e3a406c session.files.md
+b296194b91f961b0c5ce8d13f470e8c4fee0a78dec4c59aeed9db6e98a9955d1 CHANGELOG.md
+0b423d58f7052504a38f4405c6edb8d30512a12bd64c06e37a88d97abfdb93d1 next.steps.md
+87ea309a94135258407330b5c0058c116ddcaee0047707d86eb962c374b2817b development.unbacked.md
+9cf576439ba3c62a42565c3de0bab8ef33fd0609b35c1a9939ae19f3ef3105a2 docs/fundraiser-demo.sprint.md
+7e54bb32eb93a39389b7f19be95311cbc049b32e4591cec5bd185a8317e301e7 docs/memory-architecture-audit.md
+```
+
 ## Fundraiser guarded no-history
 
 19 focused WSL tests and five-case rehearsal passed. Guarded refusal captured no request; no model was loaded or called. Raw model miss retained in scorecard. First verified sync hashes (including initial queue):

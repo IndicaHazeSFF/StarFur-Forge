@@ -4,6 +4,9 @@
 
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked GUI-backup reappraisal slice:
 
+- ROADMAP.inclusive.md
+- ROADMAP.completed.md
+- docs/memory-architecture-audit.md
 - tests/test_memory_timeline_restart.py
 - tests/test_memory_reappraisal_context.py
 - pipeline/memory_reappraisal_context.py

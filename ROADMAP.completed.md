@@ -1,0 +1,33 @@
+# StarFur Forge — completed work by evidence
+
+11 December 2026 · consolidated milestones through 3ef12ef. This is a review register, not a competing work queue. Older detailed records and raw receipts are preserved. A completed component is not a claim that its surrounding feature shipped. “Fixture” means controlled inputs, “live” means a particular real-provider run, and “operator” means a person observed the stated behavior. None implies the others.
+
+## Memory and the fundraising demonstration
+
+| Delivered | Evidence and exact boundary |
+|---|---|
+| Explicit assistant memory and legacy recall | Core commands, SQLite records, scoped search, inspect, forget and proposal review. Existing IDs remain valid without invented dates. Active-status checks protect direct reads, not every copy in conversation history. |
+| Time-aware evidence | Isolated timeline records distinguish event, observation, interpretation and later correction. Tests cover reopening, competing writes, receipts and removal. This is not an installed history migration. |
+| Review and confirmation | Synthetic preview and exact confirmation work on disposable data. Explicit refusal and stale-state handling were exercised. These controls confer no installed write authority. |
+| Interpretation across restart | A fictional GUI backup request has a Monday reaction and a later rescue. Fresh readers reconstruct different views from one temporary database. Withdrawing the trigger blocks the protected reading before a request. |
+| Prompt sequencing | Earlier misses are retained. The revised Monday answer passed; ordered Friday evidence alone did not resolve timing. The two-part prompt passed the bounded Friday check. These were separate local model observations, not a continuous ordinary chat. |
+| Missing history | The raw live control invented an office context and missed. The **separate** deterministic demo guard refused without a model request. Roger reproduced all five fake-transport cases. This does not repair the model or prove general abstention. |
+
+Key recording checkpoints: ec9e639 (dated question), 8a1af7c (ordering), 060e117 (two-part answer), 3ef12ef (guard). The guarded build had 19 focused checks. No recording, publication or audience acceptance is claimed.
+
+## Reusable product components
+
+| Area | Delivered and demonstrated | Boundary |
+|---|---|---|
+| Core and routing | Explicit commands, separate task profiles, route preview, Focus Mode, workload admission, busy response and recovery; interrupted proposal extraction preserved the finished reply. | A cancellation report is not proof of provider stop. |
+| Persona | Authored profiles, runtime traits, mood, bounded context and presentation cues. | Current style is not proof of durable relationship development. |
+| Apartment | Browser snapshot, bundled Murr art, explicit Ambient Presence switch and reviewed idle cues. Roger observed toggle, refresh pause and resumption. | No claim of independent background work, screen access or a Godot apartment. |
+| Adventures | Workspace manifests, append-only events, corrections, typed projections and resources, staged turns, provenance, participant proposals and separately recorded transcript pairs. | Live local smokes distinguished review, abort, explicit commit and reload. Transcript alone does not establish canon. |
+| Documents and lore | Chunked processing, review proposals, retry reporting, local job lifecycle and disposable workflow checks. | Controlled jobs and synthetic worker checks are not authorization or proof of native private processing. |
+| Tools | Inert proposal, preview, grant, approval, revocation, audit, quarantine and denial paths. A sandbox smoke verified non-materialization. | Descriptors and readiness inspection do not provide hostile-code isolation. |
+| Public research | Local Tavily discovery, selected-link fetch, prepared HTML text, cited claim review and deterministic presentation exercised. Relationship review also exercised after a rejected response. | Search results are not evidence. No general verification, automatic learning or live Brave result claimed. |
+| Evaluation | Versioned benchmarks, experiment ledger, controlled knowledge-seed prompts and matched order plans. Tiny-Py and StarFur maintainer pilots produced replies with unload checks. | Valid replies do not establish skill. The closed-game run did not erase the severe Fortnite lobby slowdown. |
+
+## Audit checkpoint
+
+At 3ef12ef, 184 focused WSL tests passed across 28 modules. Disposable probes distinguished direct recall from chat replay, literal retrieval from a paraphrase, and stored rows from the newest-1,000 search window. These are observations, not fixes. The earlier full-suite checkpoint ran 1,894 tests with one skip; it was not rerun for this documentation review. No model, private document, production memory, native worker or game was required.

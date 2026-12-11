@@ -1,6 +1,6 @@
 # StarFur fundraiser demo sprint
 
-**Goal:** Record a 60–90 second demonstration of Murr remembering one fictional event across a real process restart and explaining why her interpretation changed. The apartment opens the video; the memory behavior earns the pitch. A successful demo is not an installable release or permission to enable production memory.
+**Goal:** Record a 60–90 second demonstration of Murr remembering one fictional event across a real process restart and explaining why her interpretation changed. Open in chat. Skip the apartment in this cut; it remains the first product milestone. A successful demo is not an installable release or permission to enable production memory.
 
 ## What can be shown now
 
@@ -12,7 +12,7 @@
 
 1. **Build the disposable restart harness first.** Reuse the Monday/Friday GUI-backup fixture and existing selector. Explicitly seed one test-owned SQLite file with an unchanged backup request, Murr’s initial reading, a later failed edit rescued by the backup, and her later reading. Split seed and ask into separate process invocations; reopen read-only and start each question without prior chat replay. Use fixed cases and explicit effective/known cutoffs. Capture fake outbound messages to prove the model would get only the selected evidence; check denial and byte-for-byte unchanged storage. Do not accept an arbitrary file, private text, model endpoint, or production database path.
 2. **Get separate approval for a bounded live local run.** Use the already-installed Qwen3 8B through an explicitly scoped local Assistant smoke or a separately approved standalone fixture runner. Pin the model, loopback endpoint, prompts, deadline, output budget and unload verification; no hosted provider, fallback, automatic retry, real memory write or unrelated work while the model is resident. Reuse the same short prompts and score all answers, including misses. A second run reopens the same fixture from a fresh process, not just a new conversation ID. If local live behavior fails, stop and keep the recording labeled as a prototype.
-3. **Record only after the checks pass.** Open on Murr’s apartment with Ambient Presence on, then show the disposable scenario, stop and restart the process, and ask the two questions without retelling the story. Show a small source label or fixture evidence ID for each answer. Show one refusal to invent a missing memory. Clearly label fictional data, the real local model, and anything shown separately from the integrated flow. End with what donations would fund, not a promise of premium access.
+3. **Record only after the checks pass.** Open on the fictional backup request in chat, show the disposable scenario, stop and restart the process, and ask the two questions without retelling the story. Show a small source label or fixture evidence ID for each answer. Show one refusal to invent a missing memory. Clearly label fictional data, the real local model, and anything shown separately from the integrated flow. End with what donations would fund, not a promise of premium access.
 
 ## Acceptance and claim limits
 
@@ -27,11 +27,11 @@ Keep provider-free proof, live output quality and operator/recording acceptance 
 
 **Out of scope:** Kimi or any hosted model, Qwen4 tuning, permanent model routing, donations or publishing, production memory enrollment/migration, avatar polish beyond the existing apartment, and hypothetical autonomous features. If tonight ends after the fake-provider checks, the result is progress toward the video, not a live-demo pass.
 
-**Checkpoint:** The [provider-free rehearsal](COMMANDS.md#fundraiser-memory-restart-rehearsal) seeds one temporary SQLite database, closes the writer, and reopens the same file read-only in fresh processes. Friday sees the rescue before a separate fixture writer withdraws the trigger in that same database. A subsequent fresh reader withholds the entire reading; no fake request is sent. Each read verifies unchanged bytes. This is sequential fixture evidence, not a test of production revocation ordering. The next gate is Roger’s explicit approval of the bounded local live runner and smoke.
+**Checkpoint:** The [provider-free rehearsal](COMMANDS.md#fundraiser-memory-restart-rehearsal) seeds one temporary SQLite database, closes the writer, and reopens the same file read-only in fresh processes. Friday sees the rescue before a separate fixture writer withdraws the trigger in that same database. A subsequent fresh reader withholds the entire reading; no fake request is sent. Each read verifies unchanged bytes. This is sequential fixture evidence, not a test of production revocation ordering. The subsequent bounded results are recorded below. Next: operator review of the cut. Label separate captures and the local guard; do not imply one integrated live session or repeat calls without approval.
 
 ## Recording and scorecard
 
-**0–15 s, Monday:** apartment establishing shot or chat window, then the one-button GUI and backup request. Roger's suggested line: “It's not that I don't trust you. I don't trust either of us.”
+**0–15 s, Monday:** chat window, then the one-button GUI and backup request. Roger's suggested line: “It's not that I don't trust you. I don't trust either of us.”
 
 **15–30 s, later that week:** the edit fails, the backup rescues it, and the process actually exits and reopens. A title card can cover downtime; don't hide what was entered or imply that staging is a production feature.
 
