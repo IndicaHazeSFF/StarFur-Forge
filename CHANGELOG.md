@@ -1,3 +1,7 @@
+## 2026-12-12 - Pin the ordinary-session memory replay regression
+
+- Added a disposable SQLite and fake-provider integration test showing that forgetting stops direct recall but does not yet revoke prior assistant text in the same session. The no-echo assertion remains an expected failure pending M04. Closed M01 only.
+
 ## 2026-12-11 - Adopt the inclusive roadmap
 
 - ROADMAP.inclusive.md now governs remaining work. Move each fully verified row to ROADMAP.completed.md with its evidence and retire its satisfied dependencies. Preserve incomplete gates and historical plans. M01 remains next.

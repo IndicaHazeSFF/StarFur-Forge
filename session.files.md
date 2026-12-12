@@ -4,6 +4,19 @@
 
 No pending copy paths.
 
+## 2026-12-12 — M01 ordinary-session replay characterization
+
+WSL baseline 0f95f2e; 11 focused tests, one expected failure. No installed data or runtime changes. Expected SHA-256 for the exact verified slice below (manifest excluded to avoid self-reference). Local commit only.
+
+```text
+c2927aed5b428fb68fc68bc5ddf26d037bde8820aa5ae8aa6040bda2feb72265 tests/test_memory_session_replay.py
+8cb40af9ad712a6e56bcc2a840280a72680cc44488230fe2c4c0b7b3724e024a ROADMAP.inclusive.md
+20d1da6142408a3c743c2c87380612d51069a54a8d7a4326acd3717ef0be8ecd ROADMAP.completed.md
+57e1cb595b8d4200b2599127a6ca978b23b45b021e39ffdfb977c9023469b698 next.steps.md
+3aae0476e65243a77a7e3a6931e5e4ca61e994f30f316e1bbc19b7c301e77910 CHANGELOG.md
+f7b78916ee012a6bc59a637f2381ed8ad707371d6c051fd838d1930fb8697b4c development.unbacked.md
+```
+
 ## 2026-12-11 — roadmap adoption
 
 WSL baseline 0af7675. All 119 active rows unchanged, unique and acyclic; no missing prerequisites or inline roadmap links. Documentation only. Exact sync hashes below (manifest before receipt); remote backup pending.

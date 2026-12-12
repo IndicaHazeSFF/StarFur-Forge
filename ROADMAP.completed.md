@@ -6,6 +6,14 @@
 
 Record one entry per closed ID, grouped by subsystem. Retain the original row (ID, prerequisites, change and gates), closure date, evidence by gate, limits and follow-up IDs. Note which downstream prerequisites were retired so the original dependency history can be reconstructed. Never close a row on the strength of a partial pass. Regressions get a new active ID with a cross-reference; do not erase the earlier result.
 
+### M01 · Ordinary-session replay baseline — 2026-12-12
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M01 | — | Capture ordinary session behavior with fake provider A, test SQLite, distinct marker and independent forget in session B. Inspect the next outbound request, not just a search result. | I: characterize current echo, fresh-session negative and neutral-history control. Make the corrected behavior the acceptance test; no real records. |
+
+WSL: 11 focused tests ran (10 passed, 1 expected failure). A second session forgot the SQLite fixture marker via the local command. Direct recall and a fresh session excluded it; the same session still sent it as a prior assistant reply while retaining neutral history. The desired no-echo assertion is an expected failure, not a privacy pass. No live provider, installed data or runtime change. Retired M01 from M02's prerequisites; M04 owns the fix and conversion to a passing regression.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
