@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M07 disposable platform readiness
+
+WSL baseline 7dd7a2e. Native Windows: 7 tests, one WSL-only skip. WSL: 37 tests, one native-only skip. Exact slice hashes (manifest excluded):
+
+```text
+fca1610313319a624208eaa7bf9ab54ead39a52ab3c283eb29780387305b252e pipeline/memory_store_readiness.py
+6d88edf8ad57fd22720df9b167779a826d561ecb88c7da07aa8c2a565a1a4f78 tests/test_memory_store_readiness.py
+951555d9758d8b9f08e1d2fe113f95255faa11e6c6d873496fbe8a750e95abad docs/memory-store-readiness.md
+ba52e400fb7b0fc113a8d048aff33cfddcf07509dbe522cb195e1ec907a93ebd ROADMAP.inclusive.md
+8ad3211e3c90fae01a9537d04b4199e51a09e3ae437c1f0ac1f0d63805f876a8 ROADMAP.completed.md
+b452d2654a89493afcfe00a5fd5d702bc0997718a96876e0c4308a112e1e3104 next.steps.md
+de24b661e0dc5917525137b4deab8066cbc9a211025a217bbf7d4e913ec77502 CHANGELOG.md
+2766b635b5e30edf4bdb38bdae91d4b17d9af73fcbc99bb39bfb4b993fd42a33 development.unbacked.md
+```
+
 ## 2026-12-13 — M06 ordered local disclosure
 
 WSL baseline 735b5c2. 34 provider-free tests passed. Exact verified slice hashes (manifest excluded):

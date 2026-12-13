@@ -1,3 +1,7 @@
+## 2026-12-13 - Verify read-only fixture readiness on Windows and WSL
+
+- Added a pinned read-only readiness check for an enrolled OS account, installation, exact store and known fixture schema. Inspects a bounded private SQLite image; no database migration, content write or model call.
+
 ## 2026-12-13 - Prove protected disclosure ordering with disposable processes
 
 - Added a provider-free cross-process fixture for final route/policy rechecks, one-shot send and reply release, revocation and uncertain delivery. Unsupported real transports remain disabled.

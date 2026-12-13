@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M07**, design read-only readiness for the exact OS account, installation and store. Requires separate native Windows and WSL evidence on disposable fixtures. M06 is verified only with fake callbacks. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M08**, decide local backup location, retention, removal, and restore scope before building the disposable backup workflow. M07 passed separate native Windows and WSL checks. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -14,7 +14,7 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **M07 native verification not yet authorized:** complete disposable read-only readiness checks on WSL and native Windows before closing the slice. No actual enrollment, installed database checks, migrations, service changes, or provider calls.
+- **M08 backup policy decision pending:** recommend explicit, local, owner-only snapshots outside the live store, in private per-install app data, excluded from git/cloud. Keep one verified recovery snapshot per store; never retire it until the replacement verifies. No timed deletion by default; offer explicit backup removal and separate exports. Restore a disposable sibling first, never overwrite installed data in this slice. Do not confuse these backups with private annotation job retention.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -39,11 +39,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
-2. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
-3. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
-4. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
-5. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
+1. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
+2. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
+3. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
+4. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
+5. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

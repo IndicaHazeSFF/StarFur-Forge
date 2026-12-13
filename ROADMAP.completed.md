@@ -54,6 +54,14 @@ Roger approved the one-account, one-installation, one-store threat boundary. WSL
 
 Roger approved the bounded actual-send and release order. WSL: 34 focused tests passed. Disposable competing processes verified revoke-first and send-first ordering, route revision changes, denied reply release after revoke, and no resend or release after interruption/crash. The fixture relies on trusted bounded callbacks and does not enforce deadlines for a real transport. No runtime wiring, installed authority, service, or live model. Retired the M06 prerequisite from M07.
 
+### M07 · Pinned read-only platform readiness — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M07 | — | Implement read-only platform readiness on disposable stores, binding OS identity, owner, installation, schema, path and exact store. | W/N: reject replacement, links, missing enrollment or schema drift before opening for writes. No auto-creation, config override or enrollment at normal startup. |
+
+Native Windows: 7 tests ran, 6 passed and the WSL-only symlink test skipped. WSL: 37 focused tests ran, 36 passed and the Windows-only junction test skipped. The actual Windows process SID and fixture owners, and WSL effective/real UID and fixture owners, were checked. Both accepted the pinned closed fixture without modifying it and denied replacement, links and schema drift. No installed database, enrollment, service or model. This is disposable readiness, not a write grant or live/WAL adapter. Retired M07 from M08's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
