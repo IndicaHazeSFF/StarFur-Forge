@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M12 verification
+
+WSL baseline a9cdaa2. 41 provider-free focused tests passed. Exact slice hashes (manifest excluded):
+
+```text
+1c33e3a9959825f94d1a2da173f7e9cc6f149009f094369ef5c1aaec5540220d pipeline/memory_recall_snapshot.py
+228e8c03724dfae981798c0cf0ddd76afe734230f905ac29004aca192bf060a0 tests/test_memory_recall_snapshot.py
+340e5c72dc330af1b3496840d8e98e3853882f1bb18315090ed8dbe61939ae60 ROADMAP.inclusive.md
+f74931ebf7d363df7e9a34d2f6fa6f1d8c106c9fb3528ccc6b565d7b442c36cd ROADMAP.completed.md
+1b4152a66800509d1f4284a9a132eb618bd9b9f9c820c9bec37eb52aa552eaca next.steps.md
+9cd2678ad2a1b9433ce5bc6496b3a4d7ac97fa8475c3a546c23fcdb3aa9685c1 CHANGELOG.md
+78e6f8f67825f1df8eca008b3ef3617802908b550d5574590690413341029ce7 development.unbacked.md
+```
+
 ## 2026-12-13 — M11 verification
 
 WSL baseline 8eb9133. 29 provider-free focused tests passed. Exact slice hashes (manifest excluded):

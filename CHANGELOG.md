@@ -1,3 +1,7 @@
+## 2026-12-13 - Resolve protected historical evidence in one read snapshot
+
+- Added the disposable resolver for a selected reading, original event and required trigger. Exact scope and model bindings, revision checks and graph limits fail closed. No live transport or installed recall.
+
 ## 2026-12-13 - Exercise correction and forget across recovery
 
 - Added separately authorized fixture correction and forget with exact disambiguation and transactional invalidation. Older backups stay manually managed, and no verified current withdrawal authority means diagnostic-only.

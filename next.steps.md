@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M12**, resolve one reading, original event and optional trigger in one authorized disposable snapshot. M11 correction, forget and restore checks passed. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **R01 then R04**, inventory provider controls and prepare protected local route attestation. M12 passed its same-snapshot recall fixture. M13 also needs an authorized live/native/operator acceptance design. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -40,11 +40,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M11 correction and withdrawal** — 29 provider-free WSL tests; older disposable copy refused forgotten recall after reconciliation.
-2. **M10 exact remember** — 31 provider-free WSL tests; one-shot receipt-bearing write and separate reconciliation. No installed writer.
-3. **M09 detached schema enablement** — 39 provider-free WSL tests; read-only inspection, rollback and one reviewed legacy link. No installed migration.
-4. **M08 backup and restore** — 3 native Windows and 25 WSL tests (one native-only skip); temporary databases and ACLs only.
-5. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
+1. **M12 same-snapshot recall** — 41 provider-free WSL tests, including restart and stale-dispatch denial.
+2. **M11 correction and withdrawal** — 29 provider-free WSL tests; older disposable copy refused forgotten recall after reconciliation.
+3. **M10 exact remember** — 31 provider-free WSL tests; one-shot receipt-bearing write and separate reconciliation. No installed writer.
+4. **M09 detached schema enablement** — 39 provider-free WSL tests; read-only inspection, rollback and one reviewed legacy link. No installed migration.
+5. **M08 backup and restore** — 3 native Windows and 25 WSL tests (one native-only skip); temporary databases and ACLs only.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

@@ -94,6 +94,14 @@ WSL: 31 provider-free tests passed. Tested one-shot expiring confirmation, exact
 
 Roger approved keeping manually managed backups while requiring current tombstones before usable recall. WSL: 29 provider-free tests passed. Correction preserves effective time and advances known time; competing correction conflicts. Forget requires the exact single target at preview and commit; a forgotten receipt/selection stays denied after reopen. Correction and forget commit scope-only invalidation records atomically; installed index/association consumers are not enabled. Older backups stay unchanged, no current authority means diagnostic-only, and reconciled fixtures refuse forgotten recall. Retired M11 from M12, M14, K01, U01's prerequisites.
 
+### M12 · Same-snapshot historical recall — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M12 | — | Resolve one reading, its original event and optional trigger in one authorized snapshot. Use existing bounded projection and timeline selector; bind local-only route and exact model. | I: fresh process, interleaved withdrawal, missing trigger, same ID in another scope, excessive timeline and malformed lineage fail closed. No silent truncation. |
+
+WSL: 41 focused provider-free tests passed. Verified fresh-process selection, missing/withdrawn trigger, wrong scope, malformed and overlong timelines, model retargeting denial, and an interleaved withdrawal that invalidates the read before dispatch. Exact route and policy are supplied attestations in the fixture. No live transport, runtime wiring or model call. Retired the M12 prerequisite from M13, K03, P05.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
