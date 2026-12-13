@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
 import re
+from typing import Literal
 
 
 SCHEMA_VERSION = 1
@@ -71,6 +72,32 @@ class ProtectedContext:
     extract_proposal = False
     trace_content = False
     allow_fallback_or_retry = False
+
+
+@dataclass(frozen=True)
+class HistoricalRecallIntent:
+    """Explicit Core input, never inferred from ordinary chat or model output.
+
+    None means the corresponding cutoff has not been resolved unambiguously.
+    A caller must not substitute the current time or a legacy record timestamp.
+    """
+
+    effective_as_of: datetime | None
+    known_as_of: datetime | None
+
+
+@dataclass(frozen=True)
+class HistoricalRecallDecision:
+    disposition: Literal["eligible_packet", "clarify", "no_evidence"]
+    packet: ProtectedContext | None = field(default=None, repr=False)
+
+    @property
+    def local_reply(self) -> str | None:
+        if self.disposition == "clarify":
+            return "Which point in time do you mean, and what information should count as known then?"
+        if self.disposition == "no_evidence":
+            return "I don't have available evidence to answer that historical memory question."
+        return None
 
 
 def _valid_key(value):
@@ -158,3 +185,38 @@ def project_reappraisal(
         return None
     encoded = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
     return ProtectedContext(encoded) if len(encoded) <= MAX_CONTEXT_BYTES else None
+
+
+def decide_historical_recall(
+    intent: HistoricalRecallIntent | None, *, grant: ReadBinding,
+    at_read: ReadState, before_submit: ReadState,
+    snapshot: ReappraisalSnapshot | None = None,
+) -> HistoricalRecallDecision | None:
+    """Decide a typed request without storage, inference, transport or fallback.
+
+    None is reserved for ordinary input that never requested this path.
+    Every explicit request is handled here, including denials. The two supplied
+    attestations are not proof of identity or atomic permission at submission.
+    """
+    if intent is None:
+        return None
+    unavailable = HistoricalRecallDecision("no_evidence")
+    if (
+        type(intent) is not HistoricalRecallIntent
+        or not _valid_binding(grant)
+        or not _eligible(at_read, grant)
+        or not _eligible(before_submit, grant)
+    ):
+        return unavailable
+    cutoffs = (intent.effective_as_of, intent.known_as_of)
+    if any(point is not None and not _utc(point) for point in cutoffs):
+        return unavailable
+    if any(point is None for point in cutoffs):
+        return HistoricalRecallDecision("clarify")
+    packet = project_reappraisal(
+        grant, at_read=at_read, before_submit=before_submit, snapshot=snapshot,
+        effective_as_of=intent.effective_as_of, known_as_of=intent.known_as_of,
+    )
+    if packet is None:
+        return unavailable
+    return HistoricalRecallDecision("eligible_packet", packet)

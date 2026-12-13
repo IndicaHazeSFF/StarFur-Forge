@@ -5,7 +5,8 @@ import json
 import unittest
 
 from pipeline.memory_reappraisal_context import (
-    Evidence, ReadBinding, ReadState, ReappraisalSnapshot, project_reappraisal,
+    Evidence, HistoricalRecallIntent, ReadBinding, ReadState, ReappraisalSnapshot,
+    decide_historical_recall, project_reappraisal,
 )
 from pipeline.memory_reappraisal_trial import ReplyEvent, run_reappraisal_trial
 
@@ -87,6 +88,57 @@ class ReappraisalContextTests(unittest.TestCase):
             snapshot=self.snapshot, effective_as_of=self.friday, known_as_of=self.friday,
             open_reply=transport,
         )
+
+    def decide(self, intent, **overrides):
+        return decide_historical_recall(intent, **({
+            "grant": self.grant, "at_read": self.state, "before_submit": self.state,
+            "snapshot": self.snapshot,
+        } | overrides))
+
+    def test_only_explicit_intent_consumes_the_request(self):
+        self.assertIsNone(self.decide(None))
+        # Raw prose cannot turn itself into a protected read.
+        raw = self.decide("How did you feel on Friday?")
+        self.assertEqual((raw.disposition, raw.packet), ("no_evidence", None))
+
+    def test_unresolved_cutoffs_clarify_without_a_packet_or_disclosure(self):
+        for intent in (HistoricalRecallIntent(None, self.friday),
+                       HistoricalRecallIntent(self.friday, None),
+                       HistoricalRecallIntent(None, None)):
+            result = self.decide(intent)
+            self.assertEqual((result.disposition, result.packet), ("clarify", None))
+            self.assertIn("Which point in time", result.local_reply)
+            self.assertNotIn(self.event.text, result.local_reply)
+        bad = self.decide(HistoricalRecallIntent(datetime(2042, 1, 10), None))
+        self.assertEqual((bad.disposition, bad.packet), ("no_evidence", None))
+
+    def test_resolved_intent_reuses_protected_projection(self):
+        result = self.decide(HistoricalRecallIntent(self.friday, self.friday))
+        self.assertEqual((result.disposition, result.packet), ("eligible_packet", self.project()))
+        self.assertIsNone(result.local_reply)
+        self.assertNotIn(self.event.text, repr(result))
+        self.assertFalse(result.packet.allow_fallback_or_retry or result.packet.replay_exchange)
+
+    def test_denied_stale_forgotten_and_empty_are_indistinguishable(self):
+        intent = HistoricalRecallIntent(self.friday, self.friday)
+        absent = self.decide(intent, snapshot=None)
+        self.assertEqual((absent.disposition, absent.packet), ("no_evidence", None))
+        self.assertIn("don't have available evidence", absent.local_reply)
+        for reason, changes in (
+            ("wrong owner", {"grant": replace(self.grant, owner="other-owner")}),
+            ("revoked", {"before_submit": replace(self.state, opted_in=False)}),
+            ("stale policy", {"before_submit": replace(
+                self.state, binding=replace(self.grant, policy_revision="policy-2"))}),
+            ("stale route", {"at_read": replace(
+                self.state, binding=replace(self.grant, route_revision="route-0"))}),
+            ("wrong cutoff", {"snapshot": replace(self.snapshot, known_as_of=self.monday)}),
+            ("forgotten", {"snapshot": replace(self.snapshot, forgotten=True)}),
+            ("withdrawn", {"snapshot": replace(self.snapshot, reading=replace(self.reading, visible=False))}),
+        ):
+            with self.subTest(reason=reason):
+                self.assertEqual(self.decide(intent, **changes), absent)
+        self.assertEqual(self.decide(HistoricalRecallIntent(None, None),
+                                     at_read=replace(self.state, enrolled=False)), absent)
 
     def test_stale_policy_or_route_never_opens_transport(self):
         def forbidden(_):

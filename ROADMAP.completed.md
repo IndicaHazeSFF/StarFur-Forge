@@ -14,6 +14,14 @@ Record one entry per closed ID, grouped by subsystem. Retain the original row (I
 
 WSL: 11 focused tests ran (10 passed, 1 expected failure). A second session forgot the SQLite fixture marker via the local command. Direct recall and a fresh session excluded it; the same session still sent it as a prior assistant reply while retaining neutral history. The desired no-echo assertion is an expected failure, not a privacy pass. No live provider, installed data or runtime change. Retired M01 from M02's prerequisites; M04 owns the fix and conversion to a passing regression.
 
+### M02 · Explicit historical recall decision — 2026-12-12
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M02 | — | Define explicit historical recall intent and a Core decision: eligible packet, ask for clarification, or local no-evidence reply. Keep the raw benchmark control separate. | F: ambiguous date, no evidence, stale, revoked, wrong owner and forgotten yield no protected data or fallback. Ordinary creative chat unchanged. |
+
+WSL: 31 focused tests, including the existing M01 expected failure. Typed intent goes through current supplied read attestations and the bounded projection; clarification and indistinguishable denial are local-only. No runtime caller, prose parser, storage, transport, or fallback. Ordinary chat and the raw demo control are unchanged. Retired M02 from M03's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-12 — M02 explicit historical recall decision
+
+WSL baseline de0a107. 31 provider-free focused tests: 30 passes and the existing M01 expected failure. Exact slice hashes (excluding this self-referencing manifest):
+
+```text
+db31ae59677cdb558f44ccff7e23a7f1c622b54ab3630f1934d6ca8895a571c8 pipeline/memory_reappraisal_context.py
+d14dc25080697732a7ebae4cbd025504b2456e00ec2f1b55bf16b1b13bbe9b74 tests/test_memory_reappraisal_context.py
+61dab68f9951109a738c73a722d2ff81b5a151c66edd21e979adf8cf40246cd0 ROADMAP.inclusive.md
+9b1e2a8e575ec65e009172ed7c610d176cc980fd1fb7224fee501895127d05ac ROADMAP.completed.md
+21aee1c270bbd8f0c0f2e9f71983d0d3bd422a85183f06be682c1ac18494cbd6 next.steps.md
+b185b5fb971dd411615a34b9b497da4268bbeb0579a1dd717d2239cd35fd17eb CHANGELOG.md
+f7b78916ee012a6bc59a637f2381ed8ad707371d6c051fd838d1930fb8697b4c development.unbacked.md
+```
+
 ## 2026-12-12 — M01 ordinary-session replay characterization
 
 WSL baseline 0f95f2e; 11 focused tests, one expected failure. No installed data or runtime changes. Expected SHA-256 for the exact verified slice below (manifest excluded to avoid self-reference). Local commit only.

@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M02**, define explicit historical recall intent and the Core choice of eligible packet, clarification, or local no-evidence reply. M01 characterized the same-session echo; M04 is still open. No installed activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M03**, integrate a detached protected turn at the AssistantSession boundary with fake policy, resolver and transport; reuse M02 and publish only a complete reply. M04 still owns ordinary-session replay. No installed activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -37,11 +37,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
-2. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
-3. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
-4. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
-5. **Fundraiser two-part Friday answer** — 18 focused WSL tests and rehearsal passed; live Friday passed, no-history missed.
+1. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
+2. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
+3. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
+4. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
+5. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

@@ -1,3 +1,7 @@
+## 2026-12-12 - Decide explicit historical recall without a provider
+
+- Added a detached Core decision for an eligible evidence packet, a clarification, or a local refusal. Missing and disallowed evidence are indistinguishable. Ordinary chat and demo controls are unchanged.
+
 ## 2026-12-12 - Pin the ordinary-session memory replay regression
 
 - Added a disposable SQLite and fake-provider integration test showing that forgetting stops direct recall but does not yet revoke prior assistant text in the same session. The no-echo assertion remains an expected failure pending M04. Closed M01 only.
