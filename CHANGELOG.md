@@ -1,3 +1,7 @@
+## 2026-12-13 - Validate the private memory backup workflow on WSL
+
+- Disposable SQLite backup captures committed WAL evidence and receipts, verifies the candidate before replacing the previous snapshot, and restores only to a fresh fixture. Rehearsed interruption and corruption refusal. Native owner-only ACL gate remains open.
+
 ## 2026-12-13 - Verify read-only fixture readiness on Windows and WSL
 
 - Added a pinned read-only readiness check for an enrolled OS account, installation, exact store and known fixture schema. Inspects a bounded private SQLite image; no database migration, content write or model call.

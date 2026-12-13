@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M08**, decide local backup location, retention, removal, and restore scope before building the disposable backup workflow. M07 passed separate native Windows and WSL checks. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M08 native half**, add and verify disposable native Windows owner-only ACL setup, then run the SQLite snapshot/restore rehearsal on that fixture. WSL passed and Roger approved the policy. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -14,7 +14,7 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **M08 backup policy decision pending:** recommend explicit, local, owner-only snapshots outside the live store, in private per-install app data, excluded from git/cloud. Keep one verified recovery snapshot per store; never retire it until the replacement verifies. No timed deletion by default; offer explicit backup removal and separate exports. Restore a disposable sibling first, never overwrite installed data in this slice. Do not confuse these backups with private annotation job retention.
+- **M08 native verification not yet authorized:** Roger approved one owner-only snapshot per store in private local app data, no Git/cloud, no automatic expiry, explicit removal only, and disposable restore. WSL verified 25 tests (native-only junction skip). Need separate approval for native Windows test execution and ACL changes confined to its temporary test directory. No installed path or real data.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
