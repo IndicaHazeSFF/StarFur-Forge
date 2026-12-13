@@ -1,3 +1,7 @@
+## 2026-12-13 - Exercise correction and forget across recovery
+
+- Added separately authorized fixture correction and forget with exact disambiguation and transactional invalidation. Older backups stay manually managed, and no verified current withdrawal authority means diagnostic-only.
+
 ## 2026-12-13 - Exercise explicit remember and separate receipt reconciliation
 
 - Added a disposable writer seam. Expiring exact confirmation is consumed once; evidence and the receipt commit together. An uncertain response is reconciled by a separate receipt check, never an automatic write retry.

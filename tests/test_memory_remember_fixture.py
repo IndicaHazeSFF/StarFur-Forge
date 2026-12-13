@@ -1,6 +1,6 @@
 from contextlib import closing
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -10,6 +10,7 @@ from pipeline.memory_local_owner import (
     LocalOwnerAttestation, LocalOwnerIdentity, OwnerEnrollment, begin_enrollment_session,
 )
 from pipeline.memory_remember_fixture import DisposableRememberWriter, RememberRequest
+from pipeline.memory_restore_withdrawals import RestoreBinding, reconcile_fixture_withdrawals
 from pipeline.memory_timeline_authority import TimelineWrite
 from pipeline.memory_timeline_store import MemoryTimelineStore
 
@@ -124,3 +125,77 @@ class MemoryRememberFixtureTests(unittest.TestCase):
         self.enrollment = replace(self.enrollment, revision=2, active=False)
         self.assertIsNone(self.writer.read_receipt(request))
         self.assertIsNone(self.writer.preview(request))
+
+    def test_explicit_correction_keeps_effective_time_and_rejects_competing_predecessor(self):
+        self.assertEqual(self.writer.confirm(self.writer.preview(self.request), self.request), "committed")
+        then = self.now
+        self.now += timedelta(days=1)
+        correction = replace(self.request, write=replace(
+            self.request.write, operation="op-correct", record_id="E2", action="correct",
+            corrects="E1", evidence_ref="fixture:new-reviewed-evidence",
+        ))
+        self.assertEqual(self.writer.confirm(self.writer.preview(correction), correction), "committed")
+        store = self.writer._store
+        scope = correction.write.namespace, correction.write.fact
+        self.assertEqual(store.select(*scope, effective_as_of=then, known_as_of=then).record_id, "E1")
+        self.assertEqual(store.select(*scope, effective_as_of=then, known_as_of=self.now).record_id, "E2")
+        competing = replace(correction, write=replace(correction.write, operation="op-competing", record_id="E3"))
+        other = self.adapter(self.connection(), "one")
+        self.assertEqual(other.confirm(other.preview(competing), competing), "conflict")
+        self.assertEqual(self.counts(), (2, 2))
+        self.assertEqual(self.conn.execute("SELECT action FROM fixture_memory_invalidations").fetchall(),
+                         [("correct",)])
+
+    def test_ambiguous_or_changed_forget_scope_does_not_consume_any_memory(self):
+        w = self.request.write
+        forget = replace(self.request, write=TimelineWrite(
+            w.principal, w.session, w.namespace, w.fact, "op-forget", "forget",
+        ))
+        one = [(w.namespace, w.fact)]
+
+        def resolve(conn, _):
+            self.assertTrue(conn.in_transaction)
+            return tuple(one)
+
+        self.assertIsNone(self.writer.preview(forget))
+        token = self.writer.preview(forget, resolve_forget=resolve)
+        self.assertIsNotNone(token)
+        one.append((w.namespace, "confusable-fact"))
+        self.assertEqual(self.writer.confirm(token, forget), "denied")
+        self.assertIsNone(self.writer.preview(forget, resolve_forget=resolve))
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM memory_timeline_forgotten_v1").fetchone(), (0,))
+
+    def test_restore_is_diagnostic_without_current_authority_and_cannot_resurrect_forget(self):
+        self.assertEqual(self.writer.confirm(self.writer.preview(self.request), self.request), "committed")
+        copy_path = self.path.with_name("restored-fixture.sqlite")
+        copy = self.enterContext(closing(sqlite3.connect(copy_path, isolation_level=None)))
+        self.conn.backup(copy)
+        store = MemoryTimelineStore(copy, authorize=lambda *_: True, clock=lambda: self.now)
+        w = self.request.write
+        scope = w.namespace, w.fact
+        forget = replace(self.request, write=TimelineWrite(
+            w.principal, w.session, *scope, "op-forget", "forget",
+        ))
+        token = self.writer.preview(forget, resolve_forget=lambda *_: (scope,))
+        self.assertEqual(self.writer.confirm(token, forget), "committed")
+        current = self.adapter(self.connection(), "one")
+        self.assertIsNone(current.read_receipt(self.request))
+        self.assertEqual(current.read_receipt(forget), "forgotten")
+        cutoff = dict(effective_as_of=self.now, known_as_of=self.now)
+        self.assertIsNone(current._store.select(*scope, **cutoff))
+        self.assertEqual(store.select(*scope, **cutoff).record_id, "E1")
+        binding = RestoreBinding(self.identity, "restore-one")
+        self.assertEqual(reconcile_fixture_withdrawals(
+            current._store, store, binding=binding, attest_current=lambda *_: False,
+        ), "diagnostic_only")
+
+        def exact(authority, target, operation):
+            return (authority is current._db and authority.in_transaction
+                    and target is copy and operation is binding)
+
+        self.assertEqual(reconcile_fixture_withdrawals(
+            current._store, store, binding=binding, attest_current=exact,
+        ), "reconciled_fixture")
+        self.assertIsNone(store.select(*scope, **cutoff))
+        self.assertEqual(self.conn.execute("SELECT action FROM fixture_memory_invalidations").fetchall(),
+                         [("forget",)])

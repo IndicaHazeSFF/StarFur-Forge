@@ -4,6 +4,23 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M11 verification
+
+WSL baseline 8eb9133. 29 provider-free focused tests passed. Exact slice hashes (manifest excluded):
+
+```text
+e7746d70198efa727cc9eb09c3087696298b00d0e063b6ce4b67573dc9a493d5 pipeline/memory_timeline_store.py
+e544993d20a80075915a607f0baae730153bf2bfeb85f72934e8125378ad2186 pipeline/memory_remember_fixture.py
+75827d87084fac60f45c65d902a0500dea52bacaeec6021b7a5f5aedbccad3f3 pipeline/memory_restore_withdrawals.py
+af5617a441a5aec777afdda16ead1611c98968e9da240e7738666372abf278a6 tests/test_memory_remember_fixture.py
+0822da8e9f89c996e685874305870581d5e2bf5db63dc1e59548c9aeb66b0926 docs/memory-backup-policy.md
+0c9cbcd2f58d71eb13859126e22b11de60991f90f38245790414246dc0b5c7f0 ROADMAP.inclusive.md
+2cdbcdae3659bbb7018dc6da18d3e28d4a385345c79a09d6bfc870cd6c4f5b71 ROADMAP.completed.md
+c4ca468134e8d97426df5e967dbbfc3eca063023172d5c4b3bf7d7e4b603fa6a next.steps.md
+064d952dd6583d9276c20338f1e68752ae5354db83ebf2968bfa65bc39083a45 CHANGELOG.md
+67fdcd30094b80bef8182b9649e5e8ef598199f49b919b8ca1aa381aa446bf14 development.unbacked.md
+```
+
 ## 2026-12-13 — M10 exact remember and receipt
 
 WSL baseline 5f926b3. 31 provider-free tests passed. Exact verified slice hashes (manifest excluded):

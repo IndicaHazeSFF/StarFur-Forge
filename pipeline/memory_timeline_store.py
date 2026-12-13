@@ -140,8 +140,14 @@ class MemoryTimelineStore:
     def forget(self, namespace, fact):
         scope = (_key(namespace), _key(fact))
         with self._transaction(write=True):
-            if self._authorize("forget", *scope) is not True:
-                raise TimelineDenied("timeline forget denied")
-            self._connection.execute("""
-                INSERT OR IGNORE INTO memory_timeline_forgotten_v1 (namespace, fact) VALUES (?, ?)
-            """, scope)
+            self._forget_in_transaction(*scope)
+
+    def _forget_in_transaction(self, namespace, fact):
+        if not self._connection.in_transaction:
+            raise RuntimeError("timeline forget requires an owned transaction")
+        scope = (_key(namespace), _key(fact))
+        if self._authorize("forget", *scope) is not True:
+            raise TimelineDenied("timeline forget denied")
+        self._connection.execute("""
+            INSERT OR IGNORE INTO memory_timeline_forgotten_v1 (namespace, fact) VALUES (?, ?)
+        """, scope)

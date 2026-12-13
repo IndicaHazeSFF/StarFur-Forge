@@ -86,6 +86,14 @@ WSL: 39 provider-free tests passed. Read-only startup inspection, exact confirma
 
 WSL: 31 provider-free tests passed. Tested one-shot expiring confirmation, exact effect/store/owner/session and same-transaction policy, duplicate/conflict outcomes, busy, atomic receipt rollback, and separately authorized reconciliation after a lost acknowledgement/reopen. No runtime command, installed writer, content or live provider. Retired M10 from M11 and P03's prerequisites.
 
+### M11 · Correction, withdrawal and restore reconciliation — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M11 | — | Add explicit correction and separate forget with disambiguation. Publish invalidation for caches, associations and future indexes; specify backup expiry and retention exceptions. | I: different effective/known times, competing correction, ambiguous name and tombstone after restart. No stale explanation or resurrection; no promise of immediate erasure. |
+
+Roger approved keeping manually managed backups while requiring current tombstones before usable recall. WSL: 29 provider-free tests passed. Correction preserves effective time and advances known time; competing correction conflicts. Forget requires the exact single target at preview and commit; a forgotten receipt/selection stays denied after reopen. Correction and forget commit scope-only invalidation records atomically; installed index/association consumers are not enabled. Older backups stay unchanged, no current authority means diagnostic-only, and reconciled fixtures refuse forgotten recall. Retired M11 from M12, M14, K01, U01's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
