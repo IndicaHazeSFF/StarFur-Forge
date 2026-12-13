@@ -102,6 +102,14 @@ Roger approved keeping manually managed backups while requiring current tombston
 
 WSL: 41 focused provider-free tests passed. Verified fresh-process selection, missing/withdrawn trigger, wrong scope, malformed and overlong timelines, model retargeting denial, and an interleaved withdrawal that invalidates the read before dispatch. Exact route and policy are supplied attestations in the fixture. No live transport, runtime wiring or model call. Retired the M12 prerequisite from M13, K03, P05.
 
+### R01 · Provider contract and offline inventory — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| R01 | — | Inventory each task's provider contract, budgets, cancellation and residency capabilities. Include CLI, API, assistant proposals, adventure, annotation and research; distinguish configured, unavailable, unhealthy and unprobed. | F: disabled means no probe, hidden fallback or queued generation; status works offline. |
+
+Documented configured profile budgets, capabilities, cancellation and residency, fallback distinctions and the limited meaning of health or lifecycle states across CLI, API, chat, proposals, adventures, annotation and research. WSL: 125 provider-free routing/application tests passed, including offline status and disabled-provider denial. No provider probe or change. Retired the R01 prerequisite from R02, R04.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

@@ -1,3 +1,7 @@
+## 2026-12-13 - Inventory provider controls without probing
+
+- Documented task budgets, capability and fallback boundaries, health/status, cancellation and model residency across the existing routes. No runtime change.
+
 ## 2026-12-13 - Resolve protected historical evidence in one read snapshot
 
 - Added the disposable resolver for a selected reading, original event and required trigger. Exact scope and model bindings, revision checks and graph limits fail closed. No live transport or installed recall.

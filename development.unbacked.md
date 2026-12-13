@@ -5,6 +5,7 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
 
 - AGENTS.md
+- docs/provider-routing-inventory.md
 - pipeline/memory_recall_snapshot.py
 - tests/test_memory_recall_snapshot.py
 - pipeline/memory_restore_withdrawals.py

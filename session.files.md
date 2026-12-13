@@ -4,6 +4,19 @@
 
 No pending copy paths.
 
+## 2026-12-13 — R01 verification
+
+WSL baseline a4a667d. 125 provider-free focused tests passed. Exact slice hashes (manifest excluded):
+
+```text
+c6da6a9247457999e65ba46600fc4cf484bc8737d9e0f4f245b0d6e27fef773f docs/provider-routing-inventory.md
+7c250f8914a975769e7607c6973acbc946b9fcbfb2790d6a4f7a59f4d1f3738a ROADMAP.inclusive.md
+bb2283522fc6678576cba1ebf0f95fc18ee659db14b6e0e2a705d7c2c04281d3 ROADMAP.completed.md
+7b88bd88d3bf6840a08f0c50ae98e90c38b64383ead161dee3091e2b17440f93 next.steps.md
+f0d40ae81c7ec79215b86940944a6dc92475a6695addf15cf6f425213a443108 CHANGELOG.md
+3be827f45de70f89a7a3fc9472f988044d3ce6e227cc00f51b96a560c39fa23e development.unbacked.md
+```
+
 ## 2026-12-13 — M12 verification
 
 WSL baseline a9cdaa2. 41 provider-free focused tests passed. Exact slice hashes (manifest excluded):
