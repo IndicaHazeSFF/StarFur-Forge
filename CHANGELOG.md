@@ -1,3 +1,7 @@
+## 2026-12-13 - Verify the owner-only memory backup on native Windows
+
+- The native fixture now establishes and checks its own owner-only ACLs, including on the published snapshot and restored file. SQLite WAL, interruption and corruption checks passed on both Windows and WSL. Installed storage remains out of scope.
+
 ## 2026-12-13 - Validate the private memory backup workflow on WSL
 
 - Disposable SQLite backup captures committed WAL evidence and receipts, verifies the candidate before replacing the previous snapshot, and restores only to a fresh fixture. Rehearsed interruption and corruption refusal. Native owner-only ACL gate remains open.

@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M08 native backup and restore acceptance
+
+WSL baseline b9fc787. Native Windows: three tests passed. WSL: 25 tests, one native-only skip. Exact slice hashes (manifest excluded):
+
+```text
+e1f85354df424b99b42b8e29a363c1525c2cf02f8e4674b68de6f763be954ebe pipeline/memory_backup_fixture.py
+b4052805b3c06e13b50bbd7c86d5a42b9542a7111b93ef1808bc66afbd3d6bec tests/test_memory_backup_fixture.py
+19f5ebe7baaf3133fabcc1f58f997f81c2351d296bc5aa29e8620eed8447df7a docs/memory-backup-policy.md
+a1f332a7700a241be6c3f60c3f050744161655b5995a12edde07b30a07f7e2af ROADMAP.inclusive.md
+7c733f0b045b626e6e028a5793318110ff594c3c4f485ab5a5e51c67236a2fed ROADMAP.completed.md
+5fcff96a59a4e406a702aab8fed0adf87282ede5ec3e6cf576619bf0b956d7b8 next.steps.md
+23c3ba5bd379acc336adb309e7070d64c846397f884c21ac19eb5f8e19722d5f CHANGELOG.md
+```
+
 ## 2026-12-13 — M08 WSL backup checkpoint
 
 WSL baseline 2cd116c. 25 provider-free tests, one native-only skip. M08 remains open for native ACL and SQLite recovery verification. Exact verified slice hashes (manifest excluded):

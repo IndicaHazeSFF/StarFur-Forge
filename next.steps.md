@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M08 native half**, add and verify disposable native Windows owner-only ACL setup, then run the SQLite snapshot/restore rehearsal on that fixture. WSL passed and Roger approved the policy. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M09**, reconcile read-only startup with a separate reviewed schema enablement action; use disposable fixtures only. M08 passed native and WSL. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -14,7 +14,7 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **M08 native verification not yet authorized:** Roger approved one owner-only snapshot per store in private local app data, no Git/cloud, no automatic expiry, explicit removal only, and disposable restore. WSL verified 25 tests (native-only junction skip). Need separate approval for native Windows test execution and ACL changes confined to its temporary test directory. No installed path or real data.
+- **M09 authority limit:** do not enroll or activate a schema in an installed store without separate approval. Provider-free reconciliation on disposable stores only; preserve old IDs, sources and unknown dates, with no bulk backfill.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -39,11 +39,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
-2. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
-3. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
-4. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
-5. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
+1. **M08 backup and restore** — 3 native Windows and 25 WSL tests (one native-only skip); temporary databases and ACLs only.
+2. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
+3. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
+4. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
+5. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

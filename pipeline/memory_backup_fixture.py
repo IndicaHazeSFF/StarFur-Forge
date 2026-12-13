@@ -1,12 +1,12 @@
 """M08 disposable SQLite backup and restore; no installed/runtime caller."""
 
-from contextlib import closing
+from contextlib import closing, contextmanager
 from hashlib import sha256
 from pathlib import Path
 import os
+from secrets import token_hex
 import sqlite3
 import stat
-import tempfile
 from time import monotonic
 
 
@@ -20,10 +20,10 @@ class BackupFixtureError(RuntimeError):
     pass
 
 
-def _identity(path, *, directory):
+def _identity(path, *, directory, ancestor=False):
     info = path.lstat()
     expected = stat.S_ISDIR if directory else stat.S_ISREG
-    if (not expected(info.st_mode) or not info.st_ino
+    if (not expected(info.st_mode) or (not ancestor and not info.st_ino)
             or getattr(info, "st_file_attributes", 0) & 0x400
             or (not directory and info.st_nlink != 1)):
         raise BackupFixtureError("Fixture object unavailable.")
@@ -33,8 +33,8 @@ def _identity(path, *, directory):
 def _safe_area(path, attest_private):
     if not path.is_absolute() or ".." in path.parts:
         raise BackupFixtureError("Fixture area unavailable.")
-    for parent in (*reversed(path.parents), path):
-        _identity(parent, directory=True)
+    for parent in reversed(path.parents):
+        _identity(parent, directory=True, ancestor=True)
     if not attest_private(path):
         raise BackupFixtureError("Private fixture area unavailable.")
     return _identity(path, directory=True)
@@ -59,6 +59,23 @@ def _validate_image(path, verify):
         check.execute("PRAGMA query_only = ON")
         if check.execute("PRAGMA integrity_check").fetchmany(2) != [("ok",)] or verify(check) is not True:
             raise BackupFixtureError("Fixture snapshot validation failed.")
+
+
+@contextmanager
+def _scratch(root, attest, prefix, names):
+    """Create under the pinned private parent; inherit its ACL on Windows."""
+    stage = root / (prefix + token_hex(16))
+    stage.mkdir(mode=0o777 if os.name == "nt" else 0o700)
+    try:
+        _safe_area(stage, attest)
+        yield stage
+    finally:
+        for name in names:
+            path = stage / name
+            if os.path.lexists(path):
+                _identity(path, directory=False)
+                path.unlink()
+        stage.rmdir()
 
 
 class DisposableBackupSlot:
@@ -97,8 +114,10 @@ class DisposableBackupSlot:
             raise BackupFixtureError("Expected a separate disposable source.")
         slot = self._area / _SNAPSHOT
         old = _identity(slot, directory=False) if os.path.lexists(slot) else None
-        with tempfile.TemporaryDirectory(prefix="candidate-", dir=self._area) as tmp:
-            staging = Path(tmp)
+        with _scratch(self._area, self._attest, "candidate-", (
+            "snapshot.sqlite", "snapshot.sqlite-wal", "snapshot.sqlite-shm",
+            "snapshot.sqlite-journal", "bundle",
+        )) as staging:
             candidate = staging / "snapshot.sqlite"
             deadline = monotonic() + 3.0
 
@@ -142,9 +161,10 @@ class DisposableBackupSlot:
         digest, sep, image = raw[len(_MAGIC):].partition(b"\n")
         if not raw.startswith(_MAGIC) or not sep or sha256(image).hexdigest().encode("ascii") != digest:
             raise BackupFixtureError("Snapshot digest mismatch.")
-        with tempfile.TemporaryDirectory(prefix="restore-", dir=root) as tmp:
-            candidate = Path(tmp) / "copy.sqlite"
-            with candidate.open("xb") as file:
+        with _scratch(root, self._attest, "restore-", ("copy.sqlite",)) as stage:
+            candidate = stage / "copy.sqlite"
+            fd = os.open(candidate, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0), 0o600)
+            with os.fdopen(fd, "wb") as file:
                 file.write(image)
                 file.flush()
                 os.fsync(file.fileno())
@@ -153,4 +173,5 @@ class DisposableBackupSlot:
                 raise BackupFixtureError("Restore fixture area changed.")
             # Atomic no-replace publication; temporary link is removed by scoped fixture cleanup.
             os.link(candidate, root / _RESTORE)
+            candidate.unlink()
         return root / _RESTORE

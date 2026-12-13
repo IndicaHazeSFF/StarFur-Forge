@@ -62,6 +62,14 @@ Roger approved the bounded actual-send and release order. WSL: 34 focused tests 
 
 Native Windows: 7 tests ran, 6 passed and the WSL-only symlink test skipped. WSL: 37 focused tests ran, 36 passed and the Windows-only junction test skipped. The actual Windows process SID and fixture owners, and WSL effective/real UID and fixture owners, were checked. Both accepted the pinned closed fixture without modifying it and denied replacement, links and schema drift. No installed database, enrollment, service or model. This is disposable readiness, not a write grant or live/WAL adapter. Retired M07 from M08's prerequisites.
 
+### M08 · Private one-slot backup and disposable restore — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M08 | — | Apply the approved one-slot owner-only local policy: no timed expiry, Git/cloud or in-place restore. Exercise SQLite-consistent snapshot and restore to disposable copies including WAL, old schema, interrupted upgrade and integrity checks. | D/W/N: recover exact evidence and receipts; no copying only the main DB, in-place restore, production repair or implicit factory reset. |
+
+Roger approved the local owner-only one-slot policy and temporary native ACL rehearsal. Three native Windows tests passed, including owner-only ACLs of the published backup and restore files. The same files ran 25 WSL tests (one native-only junction skip). Committed WAL evidence and receipts survived, uncommitted rows did not; corruption and in-place restore were refused, an interrupted replacement kept the earlier snapshot, and a disposable upgrade rolled back. No installed backup area, real data, services, provider call or power-loss durability claim. Retired M08 from M09's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
