@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M10 exact remember and receipt
+
+WSL baseline 5f926b3. 31 provider-free tests passed. Exact verified slice hashes (manifest excluded):
+
+```text
+fc854cdc46b6c442c0b718072140fca5755155dc91955ec0f3063c80493c9ccc pipeline/memory_remember_fixture.py
+fc1f1205cb6ca6cbf784448a2e38714c1e0f969b3fb0d7d7c4072903e8df1e8d tests/test_memory_remember_fixture.py
+24863d774fed4d78591e775d49bab76cdbbd4bb8bf542a111ebf872e7a161ce4 ROADMAP.inclusive.md
+0f71ae97c6945faeaaabcf1187822cf473f33d9735574f625f52179445ac9cdd ROADMAP.completed.md
+a02c8dde82bc8376f7b18795611671f169917aeb98edc15217afffcca6fb332f next.steps.md
+7281250dc869e457b77844d4b838a97a48a9fca88058ed6bbddb233c055d6521 CHANGELOG.md
+f94bee17ac337da0057d5836c3723c62009cd16d5661ed82c0c151c5e4b1f83e development.unbacked.md
+```
+
 ## 2026-12-13 — M09 detached schema enablement
 
 WSL baseline 6fa35d7. 39 provider-free tests passed. Exact verified slice hashes (manifest excluded):

@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M10**, wire an exact explicit remember confirmation through the designated writer with disposable data and separately authorized receipt reconciliation. M09 passed on disposable stores. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M11**, decide how forget interacts with older backups, then add separately confirmed correction and forget on disposable fixtures. M10 passed its exact remember and receipt checks. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -14,7 +14,8 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **Installed authority limit:** no installed enrollment, schema enablement, migration or writer routing without separate approval. M10 may exercise only a provider-free, disposable writer path. Prompt prose and shared-API commands cannot confer authority.
+- **M11 forget/backup decision pending:** recommend keeping the approved manually managed snapshot, warning that it can contain older data, and refusing any usable restore until newer forget tombstones can be reapplied from current authority; if that proof is missing, only an isolated diagnostic restore is allowed. Keep explicit backup deletion separate; no automatic purge or physical erasure claim.
+- **Installed authority limit:** no installed enrollment, schema enablement, migration or writer routing without separate approval. Future tests may use only provider-free, disposable writer paths. Prompt prose and shared-API commands cannot confer authority.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -39,11 +40,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M09 detached schema enablement** — 39 provider-free WSL tests; read-only inspection, rollback and one reviewed legacy link. No installed migration.
-2. **M08 backup and restore** — 3 native Windows and 25 WSL tests (one native-only skip); temporary databases and ACLs only.
-3. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
-4. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
-5. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
+1. **M10 exact remember** — 31 provider-free WSL tests; one-shot receipt-bearing write and separate reconciliation. No installed writer.
+2. **M09 detached schema enablement** — 39 provider-free WSL tests; read-only inspection, rollback and one reviewed legacy link. No installed migration.
+3. **M08 backup and restore** — 3 native Windows and 25 WSL tests (one native-only skip); temporary databases and ACLs only.
+4. **M07 read-only platform readiness** — Windows 7 with one WSL-only skip; WSL 37 with one Windows-only skip. Disposable databases only.
+5. **M06 disclosure ordering** — 34 focused provider-free WSL tests; separate processes cover both orders, crash and no retry. No installed transport.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

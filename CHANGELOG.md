@@ -1,3 +1,7 @@
+## 2026-12-13 - Exercise explicit remember and separate receipt reconciliation
+
+- Added a disposable writer seam. Expiring exact confirmation is consumed once; evidence and the receipt commit together. An uncertain response is reconciled by a separate receipt check, never an automatic write retry.
+
 ## 2026-12-13 - Separate memory schema inspection from enablement
 
 - Added a disposable read-only schema check and exact-confirmation enablement transaction reusing the existing timeline and legacy DDL. Interrupted changes roll back; old records remain undated unless one exact link is reviewed. No installed startup or migration change.

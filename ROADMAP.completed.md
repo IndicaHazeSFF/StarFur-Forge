@@ -78,6 +78,14 @@ Roger approved the local owner-only one-slot policy and temporary native ACL reh
 
 WSL: 39 provider-free tests passed. Read-only startup inspection, exact confirmation and in-transaction current policy check, rollback on interrupted second schema write, and rejection of drift or shadow tables. One reviewed link reused the existing atomic linker; legacy IDs, sources and unknown dates stayed intact, with no fallback from hidden history. No installed startup change, real enrollment or schema activation. Retired M09 from M10's prerequisites.
 
+### M10 · Exact remember confirmation and receipt — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M10 | — | Route one exact explicit remember through the designated writer. Bind expiring preview/confirmation to effect, principal, fact, session, store and policy revision; commit evidence with operation receipt. | I/W: duplicate vs conflicting retry, lock contention, lost reply and restart. Reconcile by authorized receipt read, never automatic repeat. |
+
+WSL: 31 provider-free tests passed. Tested one-shot expiring confirmation, exact effect/store/owner/session and same-transaction policy, duplicate/conflict outcomes, busy, atomic receipt rollback, and separately authorized reconciliation after a lost acknowledgement/reopen. No runtime command, installed writer, content or live provider. Retired M10 from M11 and P03's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
