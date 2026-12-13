@@ -6,6 +6,8 @@ Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unback
 
 - AGENTS.md
 - pipeline/assistant.py
+- pipeline/application.py
+- pipeline/db.py
 - tests/test_memory_session_replay.py
 - roadmap.complete.md
 - starfur.context.md

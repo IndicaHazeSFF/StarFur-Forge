@@ -1,5 +1,5 @@
 from pathlib import Path
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import hashlib
 import re
 import sqlite3
@@ -808,6 +808,23 @@ def get_assistant_memory(memory_id, domain="personal"):
             (memory_id, normalize_domain(domain)),
         ).fetchone()
     return dict(row) if row else None
+
+
+def read_assistant_replay_rows(memory_ids, *, domain):
+    """Read bounded replay evidence without creating or migrating a database."""
+    ids = tuple(memory_ids)
+    if not ids or len(ids) > 512 or any(type(key) is not int or key < 1 for key in ids):
+        raise ValueError("Invalid replay evidence IDs")
+    uri = Path(DB_PATH).absolute().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True, timeout=0.1)) as connection:
+        connection.row_factory = sqlite3.Row
+        placeholders = ",".join("?" for _ in ids)
+        return {
+            row["id"]: dict(row) for row in connection.execute(
+                f"SELECT * FROM assistant_memories WHERE domain = ? AND id IN ({placeholders})",
+                (normalize_domain(domain), *ids),
+            )
+        }
 
 
 def _select_memory_rows(connection, sql, params, limit, eligible):

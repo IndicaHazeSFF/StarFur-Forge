@@ -1,8 +1,10 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import hashlib
 import json
 import re
 import secrets
+import sqlite3
 import time
 from pathlib import Path
 
@@ -16,6 +18,7 @@ from pipeline.db import (
     inspect_assistant_memory_proposal, inspect_assistant_memory,
     assistant_public_id, resolve_assistant_id,
     get_assistant_memory,
+    read_assistant_replay_rows,
     get_assistant_memory_proposal,
     list_assistant_memories,
     search_assistant_memories,
@@ -389,6 +392,9 @@ class AssistantSession:
         self.stream_writer = stream_writer
         self.last_chat_finish_reason = None
         self.messages = []
+        self._replay_marks = []
+        self._diagnostic_evidence = ()
+        self._replay_selection_invalidated = False
         self.roleplay_state = RoleplaySessionState.inactive()
         # A roleplay label alone is not an adventure binding.  Only the
         # explicit adventure-begin lifecycle path may set this session-local
@@ -493,6 +499,112 @@ class AssistantSession:
                 policy, memory.get("memory_type"), memory.get("visibility_scope"),
             ).visible
         )
+
+    @staticmethod
+    def _replay_digest(row):
+        # Include row content as well as metadata: SQLite timestamps alone can
+        # conflate a correction and its predecessor within one second.
+        data = json.dumps(row, sort_keys=True, separators=(",", ":")).encode()
+        return hashlib.sha256(data).digest()
+
+    def _replay_stamp(self, rows):
+        values = tuple(rows)
+        if not values:
+            return ()
+        if (type(self.retriever) is not DeterministicMemoryRetriever or
+                len(values) > 512 or any(type(row.get("id")) is not int for row in values)):
+            return None
+        policy = self._shared_memory_visibility_policy()
+        return (self.config.domain, self.resident_selection_id, policy,
+                frozenset((row["id"], self._replay_digest(row)) for row in values))
+
+    def _clear_replay_diagnostics(self):
+        # Keep only the fact that a selection was invalidated, never its IDs.
+        self._replay_selection_invalidated |= bool(self.last_memory_ids)
+        self.last_memory_ids = []
+        self.last_turn_diagnostics = None
+        self._current_context_diagnostics = None
+        self._current_proposal_diagnostics = {"ran": False, "outcome": "skipped"}
+        self._current_task_routes = []
+        self.trace = RetrievalTrace(self.debug_level)
+        self._diagnostic_evidence = ()
+
+    def _revalidate_replay(self):
+        """Drop affected replay before request assembly or diagnostic rendering.
+
+        This is a read-snapshot check, not atomic ordering against provider
+        submission. Custom loader compatibility does not confer durable
+        memory lineage.
+        """
+        if not self._uses_default_memory_store:
+            return
+        if not self.messages:
+            self._replay_marks.clear()
+        marks = self._replay_marks
+        if len(marks) != len(self.messages) or any(
+            fingerprint != (msg["role"], msg["content"])
+            for (fingerprint, _), msg in zip(marks, self.messages)
+        ):
+            self.messages.clear()
+            marks.clear()
+            self._clear_replay_diagnostics()
+            return
+
+        stamps = [stamp for _, stamp in marks]
+        ids = {key for stamp in [*stamps, self._diagnostic_evidence]
+               if stamp for key, _ in stamp[3]}
+        if len(ids) > 512 or None in stamps:
+            self.messages.clear()
+            marks.clear()
+            self._clear_replay_diagnostics()
+            return
+        try:
+            rows = read_assistant_replay_rows(sorted(ids), domain=self.config.domain) if ids else {}
+            policy = self._shared_memory_visibility_policy()
+            current = {key: self._replay_digest(row) for key, row in rows.items()
+                       if self._canonical_memory_visible(policy, row)}
+        except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+            self.messages.clear()
+            marks.clear()
+            self._clear_replay_diagnostics()
+            return
+        def eligible(stamp):
+            return stamp == () or (
+                stamp is not None
+                and stamp[:3] == (self.config.domain, self.resident_selection_id, policy)
+                and all(current.get(key) == digest for key, digest in stamp[3])
+            )
+
+        for idx, stamp in enumerate(stamps):
+            if not eligible(stamp):
+                del self.messages[idx:]
+                del marks[idx:]
+                self._clear_replay_diagnostics()
+                break
+        if not eligible(self._diagnostic_evidence):
+            self._clear_replay_diagnostics()
+
+    def _inherited_replay_stamp(self, stamp):
+        previous = self._replay_marks[-1][1] if self._replay_marks else ()
+        if previous == ():
+            return stamp
+        if stamp == ():
+            return previous
+        if previous and stamp and previous[:3] == stamp[:3]:
+            keys = previous[3] | stamp[3]
+            if len(keys) <= 512:
+                return (*stamp[:3], keys)
+        return None
+
+    def _remember_chat_exchange(self, user_text, content):
+        pair = [{"role": "user", "content": user_text}, {"role": "assistant", "content": content}]
+        if self._uses_default_memory_store:
+            self._replay_marks.extend(
+                ((m["role"], m["content"]), self._diagnostic_evidence) for m in pair
+            )
+            self._replay_marks = self._replay_marks[-self.config.max_session_messages:]
+        self.messages.extend(pair)
+        self.messages = self.messages[-self.config.max_session_messages:]
 
     def _apply_shared_memory_visibility(self, retrieved):
         """Filter already-ranked records without changing their ordering or scores."""
@@ -613,7 +725,8 @@ class AssistantSession:
         self._turn_started_at = None
 
     def context_stats(self):
-        """Render the bounded diagnostics snapshot without touching any service."""
+        """Render bounded diagnostics after any local replay revalidation."""
+        self._revalidate_replay()
         snapshot = self.last_turn_diagnostics
         if snapshot is None:
             return "No turn diagnostics are available yet."
@@ -724,6 +837,12 @@ class AssistantSession:
             "=== END CONTEXT STATS ===",
         ])
         return "\n".join(lines)
+
+    def passive_turn_diagnostics(self):
+        """Do not advertise memory-derived turn metadata without a fresh check."""
+        if self._uses_default_memory_store and self._diagnostic_evidence != ():
+            return None
+        return self.last_turn_diagnostics
 
     @staticmethod
     def _format_phase_ms(snapshot, name):
@@ -1164,6 +1283,7 @@ class AssistantSession:
         phase_timings.setdefault("association_ms", 0.0)
         retrieved, visibility_decisions = self._apply_shared_memory_visibility(retrieved)
         raw_memories = [item["memory"] for item in retrieved]
+        self._diagnostic_evidence = self._inherited_replay_stamp(self._replay_stamp(raw_memories))
         memories = (
             sanitize_fictional_relationship_memories(raw_memories, user_text=user_text)
             if self.roleplay_state.active or self.adventure_session.active else raw_memories
@@ -1194,6 +1314,7 @@ class AssistantSession:
         )
         phase_timings["prompt_build_ms"] = round((time.perf_counter() - prompt_started) * 1000, 2)
         self.last_memory_ids = list(plan.selected_memory_ids)
+        self._replay_selection_invalidated = False
         self.trace.record(
             "memory_lookup",
             domain=self.config.domain,
@@ -4548,6 +4669,7 @@ class AssistantSession:
 
     def explain_memory(self, query=None):
         """Return a bounded, provenance-safe explanation payload."""
+        self._revalidate_replay()
         retrieval_items = []
         if self._uses_default_memory_store:
             retrieval_items = (
@@ -4573,7 +4695,9 @@ class AssistantSession:
             custom = [item["memory"] for item in custom_items]
             target_ids = self.last_memory_ids if query is None else [memory["id"] for memory in custom if any(token in (memory.get("summary","")+" "+memory.get("details","")).casefold() for token in query.casefold().split())]
             source_memories = {memory["id"]: {"memory": memory, "evidence": []} for memory in custom if memory["id"] in target_ids}
-        if not target_ids: return {"status": "ambiguous" if query is None else "no_match", "memories": []}
+        if not target_ids:
+            status = "ambiguous" if query is None and not self._replay_selection_invalidated else "no_match"
+            return {"status": status, "memories": []}
         payload=[]
         for memory_id in target_ids[:self.config.max_memories]:
             inspected = source_memories.get(memory_id)
@@ -4595,6 +4719,9 @@ class AssistantSession:
         if explanation["status"] == "ambiguous": return "I am not sure which memory you mean. Which one should I explain?"
         if explanation["status"] == "no_match": return "I do not have an active canonical memory that matches that."
         explanation_json = json.dumps(explanation, ensure_ascii=False)
+        # Explanation evidence bodies lack a replay stamp. Do not retain a
+        # raw trace of them across the next diagnostic/replay boundary.
+        self._diagnostic_evidence = None
         retrieved = [
             {
                 "memory": {"id": item["memory_id"]},
@@ -4654,6 +4781,7 @@ class AssistantSession:
             return ""
         if has_ambiguous_multiline_controls(user_text):
             return MIXED_CONTROL_INPUT_GUIDANCE
+        self._revalidate_replay()
         if self._pending_bulk_proposal_ids is not None:
             if user_text == "approve all":
                 return self._approve_all_pending()
@@ -4739,8 +4867,7 @@ class AssistantSession:
             self.trace.record("model_response", model=self.active_model, status="empty")
             raise RuntimeError("Assistant model returned empty content.")
         self.trace.record("model_response", model=self.active_model, status="ok", response=content)
-        self.messages.extend([{"role": "user", "content": user_text}, {"role": "assistant", "content": content}])
-        self.messages = self.messages[-self.config.max_session_messages:]
+        self._remember_chat_exchange(user_text, content)
         proposal_started = time.perf_counter()
         try:
             if self.last_chat_finish_reason == "length":
@@ -4831,6 +4958,7 @@ def run_interactive(
         ),
     )
     session = application.session
+    revalidate_replay = getattr(session, "_revalidate_replay", lambda: None)
     output_fn("StarFur Assistant (model list/current/use, routing status/probe, tool help/list/status/preview/propose/grant/approve/prepare/execute/artifact/deny/revoke/cancel [trusted local only; sandbox execution disabled], persona list/current/use/inspect, roleplay begin/end/status, adventure list/create/inspect/load/resume/restart/status/events/checkpoints/corrections/correct/retract/state/relationships/knowledge/participants/participant-action/turn/pause/end/unload, remember/forget, memory list/search/inspect/scope, proposal list/inspect/approve/reject/approve all/scope, context stats; quit to exit)")
     while True:
         try:
@@ -4856,6 +4984,7 @@ def run_interactive(
             continue
         except Exception as error:
             output_fn(f"Assistant error: {error}")
+            revalidate_replay()
             session.trace.emit(output_fn)
             continue
         if answer:
@@ -4866,6 +4995,7 @@ def run_interactive(
         stream_started["value"] = False
         if session.last_chat_finish_reason == "length":
             output_fn("Response reached its output limit. Ask for a shorter answer or continue explicitly.")
+        revalidate_replay()
         session.trace.emit(output_fn)
         if len(session.proposals) > proposal_count_before:
             proposal = session.proposals[-1]

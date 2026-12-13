@@ -30,6 +30,14 @@ WSL: 31 focused tests, including the existing M01 expected failure. Typed intent
 
 WSL: 116 focused tests, 115 passes and the existing M01 expected failure. Fake callbacks bind an explicit intent to a grant and selection, recheck before transport and before return, and leave ordinary history, persona state and diagnostics untouched. Interrupted, timed-out and failed streams publish no protected text. No command, API, live provider wiring or installed authorization. Retired the satisfied M03 prerequisites from M04 and M05; neither gate is closed.
 
+### M04 · Ordinary-session memory replay invalidation — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M04 | — | Handle legacy session invalidation: track scope/policy revisions, discard affected context before requests and diagnostic reads; clear conservatively if lineage is unknown. | I: remove the expected-failure marker from the ordinary-session replay test and retire its baseline echo assertion. Prove no echo after forget, scope change, correction, persona switch or eviction; test cached IDs, explanations, errors and debug modes. |
+
+WSL: full provider-free discovery ran 1,924 tests, with one skip. The M01 no-replay test now passes normally. Canonical SQLite replay uses bounded read-only lookups, current visibility and row digests, and transitive in-memory lineage. Forget, correction, scope and selection changes drop dependent history and diagnostics; independent prefix stays. Unknown lineage clears just the affected session. The existing application eviction tests passed. No persisted memory or schema changes, no live model, and no claim of atomic ordering across a concurrent write and provider submission. Custom loader fixtures are not authenticated stores. Retired M04 from M12's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

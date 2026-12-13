@@ -4,6 +4,22 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M04 ordinary-session replay invalidation
+
+WSL baseline 20ca281. Full provider-free discovery ran 1,924 tests, one skipped. Exact verified slice hashes (manifest excluded):
+
+```text
+649599b8b0cf179b85cebed6eab727e71a2bf4d098a6136281f00aa3abb37621 pipeline/assistant.py
+9983c210d404ebaacc04639fe5ada5a66bad343e30dd14fed54e288a4c8f3a86 pipeline/application.py
+aa79d7ffc0e17aca9fa21feda8444ce3b2487d451db93bf3f10a368278f95e97 pipeline/db.py
+deb29d72bc51b2896423fce08355dbee1e26280a6d8358059a0cd1e49c8c52c3 tests/test_memory_session_replay.py
+069d2a7a41fb7c5f1641c50ffd7a62792e990f1ad50c862d9ffc6c3c188c9ec7 ROADMAP.inclusive.md
+74c06a824c804ca2561815a5a9d39dd2d4a589619fcd991471e32b3464a136b7 ROADMAP.completed.md
+94167b304a5cc96b9658f3498a6aba7c807de1a8f385f4fa8df482ac440a97a2 next.steps.md
+20c739e88cccc2ad58d53e8e70794e5ce892a06a62f984ebd0377ba882c9a15c CHANGELOG.md
+969436d3a5dcfd7924ccb2ffa213ee17d47fdbcc63b1df750eae83984f53f45b development.unbacked.md
+```
+
 ## 2026-12-13 — M03 detached historical recall
 
 WSL baseline fb8aa9f. 116 provider-free focused tests: 115 passes and one existing expected failure. Exact slice hashes (manifest excluded):

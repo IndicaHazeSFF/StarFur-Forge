@@ -1847,7 +1847,8 @@ class AssistantApplication:
             provider = getattr(session, "provider", None)
             provider_name = getattr(session, "_provider_name", None) or getattr(provider, "name", None)
             provider_health = self._provider_health_for_session(session)
-            snapshot = getattr(session, "last_turn_diagnostics", None) or {}
+            passive = getattr(session, "passive_turn_diagnostics", None)
+            snapshot = (passive() if callable(passive) else getattr(session, "last_turn_diagnostics", None)) or {}
             phase_timings = dict(snapshot.get("phase_timings") or {})
             latest_turn = None
             if snapshot:

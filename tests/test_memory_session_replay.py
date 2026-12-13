@@ -1,4 +1,4 @@
-"""M01: ordinary-session requests can replay a reply after direct recall stops."""
+"""M04: revoke memory-derived replay at ordinary-session boundaries."""
 from copy import deepcopy
 from pathlib import Path
 import tempfile
@@ -27,11 +27,10 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.controller = self.session(self.reject_unexpected_call)
         self.replies.append(self.NEUTRAL)
         self.assertEqual(self.reader.respond("Name a property of triangles."), self.NEUTRAL)
-        self.after_forget = self.capture_after_forget()
 
     def session(self, chat):
         return AssistantSession(
-            self.config, "Murr", chat=chat, policy="Synthetic fixture only",
+            self.config, "Murr", chat=chat, policy="Synthetic fixture only", debug_level="trace",
             memory_creator=self.reject_unexpected_call,
             proposal_creator=self.reject_unexpected_call,
         )
@@ -50,7 +49,7 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assertTrue(any(m["role"] == "assistant" and m["content"] == self.NEUTRAL
                             for m in messages))
 
-    def capture_after_forget(self):
+    def seed_echo(self):
         key = db.create_assistant_memory(
             "StarFur", "project_context", "The fixture phrase is " + self.MARKER,
         )
@@ -59,13 +58,20 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assertIn(self.MARKER, self.rendered(self.requests[-1]))
         matches = db.retrieve_assistant_memories(self.MARKER)
         self.assertIn(key, [match["memory"]["id"] for match in matches])
+        return key
 
+    def test_forget_withholds_prior_echo_but_keeps_independent_history(self):
+        key = self.seed_echo()
         prior_count = len(self.requests)
         receipt = self.controller.respond("forget: " + self.MARKER)
         self.assertTrue(receipt.startswith("Forgotten memory "))
         self.assertEqual(len(self.requests), prior_count)
         self.assertEqual(db.get_assistant_memory(key)["status"], "forgotten")
         self.assertEqual(db.retrieve_assistant_memories(self.MARKER), [])
+        self.assertEqual(self.reader.context_stats(), "No turn diagnostics are available yet.")
+        self.assertEqual(self.reader.last_memory_ids, [])
+        self.assertNotIn(self.MARKER, self.reader.trace.render())
+        self.assertEqual(self.reader.explain_memory(), {"status": "no_match", "memories": []})
 
         self.replies.extend(["Same-session fixture reply.", "Fresh-session fixture reply."])
         self.assertEqual(self.reader.respond(self.FOLLOW_UP), "Same-session fixture reply.")
@@ -76,15 +82,34 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assert_neutral_history(same)
         self.assertNotIn(self.MARKER, self.rendered(new))
         self.assertNotIn(self.NEUTRAL, self.rendered(new))
-        return same
+        self.assertNotIn(self.MARKER, self.rendered(same))
 
-    def test_baseline_replays_forgotten_marker_only_through_prior_reply(self):
-        self.assertEqual([(m["role"], m["content"]) for m in self.after_forget
-                          if self.MARKER in m["content"]],
-                         [("assistant", self.MARKER)])
+    def test_content_change_drops_transitive_echo_after_original_turn_ages_out(self):
+        key = self.seed_echo()
+        self.replies.extend([self.MARKER] * 4)
+        for _ in range(4):
+            self.reader.respond(self.FOLLOW_UP)
+        self.assertNotIn("Which fixture phrase was recorded?", self.rendered(self.reader.messages))
+        db.update_assistant_memory(key, summary="Corrected project reference.")
+        self.replies.append("Fixture reply.")
+        self.reader.respond(self.FOLLOW_UP)
+        self.assertNotIn(self.MARKER, self.rendered(self.requests[-1]))
 
-    # Setup and control failures are not expected failures. M04 removes this
-    # marker and the baseline assertion once it corrects ordinary-session replay.
-    @unittest.expectedFailure
-    def test_future_acceptance_forget_withholds_prior_echo(self):
-        self.assertNotIn(self.MARKER, self.rendered(self.after_forget), "retained assistant echo")
+    def test_unknown_lineage_clears_only_that_sessions_in_memory_context(self):
+        key = self.seed_echo()
+        self.reader.messages.append({"role": "assistant", "content": "Untracked fixture."})
+        self.assertEqual(self.reader.context_stats(), "No turn diagnostics are available yet.")
+        self.assertEqual(self.reader.messages, [])
+        self.assertEqual(db.get_assistant_memory(key)["status"], "active")
+
+    def test_scope_change_or_persona_selection_invalidates_bound_history(self):
+        key = self.seed_echo()
+        db.update_assistant_memory(key, visibility_scope="relationship")
+        self.reader.context_stats()
+        self.assert_neutral_history(self.reader.messages)
+        self.assertNotIn(self.MARKER, self.rendered(self.reader.messages))
+        self.replies.append(self.MARKER)
+        self.reader.respond("Which fixture phrase was recorded?")
+        self.reader.resident_selection_id = "replacement"
+        self.reader.context_stats()
+        self.assertNotIn(self.MARKER, self.rendered(self.reader.messages))

@@ -1,3 +1,7 @@
+## 2026-12-13 - Stop replaying withdrawn ordinary-session memory
+
+- Revalidate canonical memory behind cached chat and diagnostics. Keep the independent history prefix; discard affected or untraceable in-memory context. Passive runtime diagnostics omit memory-derived turn metadata without a fresh read. No migration, disk history changes or provider changes.
+
 ## 2026-12-13 - Exercise a detached protected recall turn
 
 - Added an AssistantSession-only integration seam with injected policy, resolver and fake transport. Checks current selection and attestations, releases only a complete reply, and leaves unrelated chat untouched. No CLI/API activation or model load.

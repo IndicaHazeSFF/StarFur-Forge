@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M04**, review the ordinary-session invalidation policy before changing live chat behavior. M03 verified a detached fake-transport turn only. No installed activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M05**, decide the owner-enrollment threat model before implementing an installed identity adapter. M04 passed full WSL discovery. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
-**Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
+**Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
 **Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, two-part Friday **pass**, raw no-history **miss**, and the separate guarded no-history **provider-free pass** (local refusal, no request). Next: operator review of the recording flow; label the deterministic refusal separately from live model dialogue. Installed memory and hosted providers remain outside this gate.
 
@@ -14,7 +14,7 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **M04 policy decision pending:** For ordinary chat, recommend invalidating memory-influenced history when its evidence or scope changes, retaining unrelated turns only when Core can establish independence. When lineage is absent or uncertain, clear the affected session's in-memory transcript and cached diagnostics rather than replaying possibly withdrawn context. This is distinct from deleting historical storage or enabling installed protected recall. Confirm that conservative fallback before wiring it.
+- **M05 security decision pending:** Prefer explicit local enrollment tied to the OS owner, one installation, one store and a fresh session. No shared API/bearer enrollment. This would not protect against malicious code already running as that OS user; isolation from that threat would require a separate principal/broker. Do not enable installed historical recall until this boundary and M06 are accepted.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -39,11 +39,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
-2. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
-3. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
-4. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
-5. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
+1. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
+2. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
+3. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
+4. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
+5. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 
