@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M05**, decide the owner-enrollment threat model before implementing an installed identity adapter. M04 passed full WSL discovery. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M06**, settle how final policy/route revalidation and revocation are ordered against sending the request. M05 verified only the pure owner-enrollment contract. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -14,7 +14,7 @@
 
 ## Live authorizations, blockers and checks — never rotate out
 
-- **M05 security decision pending:** Prefer explicit local enrollment tied to the OS owner, one installation, one store and a fresh session. No shared API/bearer enrollment. This would not protect against malicious code already running as that OS user; isolation from that threat would require a separate principal/broker. Do not enable installed historical recall until this boundary and M06 are accepted.
+- **M06 security decision pending:** Recommend an exclusive, bounded gate shared by revocation and the actual request-body send. Revocation first means zero sends. If send wins, revocation still blocks answer release; no promise to retract sent bytes. A timed-out or uncertain send is not retried; keep unsupported transports disabled. This is a design proposal, not approval to activate or call a model.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -39,11 +39,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
-2. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
-3. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
-4. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
-5. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
+1. **M05 local-owner contract** — 28 provider-free WSL tests passed; no installed enrollment or principal adapter.
+2. **M04 replay invalidation** — 1,924 full WSL tests ran, one skip; the original expected failure now passes. No model used.
+3. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
+4. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
+5. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

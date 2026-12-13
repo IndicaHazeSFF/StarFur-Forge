@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M05 local-owner enrollment contract
+
+WSL baseline c639693. 28 provider-free tests passed. Exact verified slice hashes (manifest excluded):
+
+```text
+34185f30cc72dd78fce562059258af2613a75609167c11b4396be596b54a66ee pipeline/memory_local_owner.py
+4878f3eafc3a64ea208fcc07ed9d5b3a3a4cce663ad919ca58f5409d94ee8445 tests/test_memory_local_owner.py
+ff646ff190d5fa6ac1449665bedf029677cad24ff1b1c00440a550e5bf0a55ab docs/memory-local-owner.md
+a08acaf0bcad6cdf2d26056429c16e11df6c9118e271d9151d439436604d3692 ROADMAP.inclusive.md
+379ca08ae1ee9b2234fddcdabe5d8efdc919380c27e1c12778f29b96dfe6b5cc ROADMAP.completed.md
+d37e0de7f6643d7f5cef3fcd847734e609c3fc8aa7c9eade9ff4e8805d63cb01 next.steps.md
+1379afcc7376def8ea7bc4c47f93cfc4af68cde24e10f47377d014289e069cb6 CHANGELOG.md
+e0e6bad82e99867f4da221006ca3ffa1802e479dbd937a0e43780807632983a3 development.unbacked.md
+```
+
 ## 2026-12-13 — M04 ordinary-session replay invalidation
 
 WSL baseline 20ca281. Full provider-free discovery ran 1,924 tests, one skipped. Exact verified slice hashes (manifest excluded):

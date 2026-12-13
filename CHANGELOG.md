@@ -1,3 +1,7 @@
+## 2026-12-13 - Define local-owner enrollment without activating it
+
+- Added a pure enrollment and session-binding contract, negative tests, and separate Windows/WSL adapter requirements. Same-account hostile code is outside the approved v1 boundary; local terminal flags and shared API requests cannot enroll.
+
 ## 2026-12-13 - Stop replaying withdrawn ordinary-session memory
 
 - Revalidate canonical memory behind cached chat and diagnostics. Keep the independent history prefix; discard affected or untraceable in-memory context. Passive runtime diagnostics omit memory-derived turn metadata without a fresh read. No migration, disk history changes or provider changes.

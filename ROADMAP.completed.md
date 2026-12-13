@@ -38,6 +38,14 @@ WSL: 116 focused tests, 115 passes and the existing M01 expected failure. Fake c
 
 WSL: full provider-free discovery ran 1,924 tests, with one skip. The M01 no-replay test now passes normally. Canonical SQLite replay uses bounded read-only lookups, current visibility and row digests, and transitive in-memory lineage. Forget, correction, scope and selection changes drop dependent history and diagnostics; independent prefix stays. Unknown lineage clears just the affected session. The existing application eviction tests passed. No persisted memory or schema changes, no live model, and no claim of atomic ordering across a concurrent write and provider submission. Custom loader fixtures are not authenticated stores. Retired M04 from M12's prerequisites.
 
+### M05 · Local-owner enrollment contract — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M05 | — | Design an enrolled local owner and OS adapter per installation, store and session; specify who can enroll/revoke and what a compromised same-account process means. | D/F: local terminal flag, UID copied to another installation, dashboard bearer, API, model, persona, RP and adventure cannot enroll or obtain access. |
+
+Roger approved the one-account, one-installation, one-store threat boundary. WSL: 28 focused provider-free tests passed. Synthetic proofs exercise explicit enrolment and opt-in, revocation with a retained revision, invalid and mismatched inputs, and shared/prose/story ingress denial. Windows and WSL adapter requirements are documented; no actual enrollment, OS adapter, persistence, activation or model calls. Retired M05 from M06's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
