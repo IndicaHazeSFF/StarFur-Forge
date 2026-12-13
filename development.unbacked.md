@@ -5,6 +5,10 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
 
 - AGENTS.md
+- pipeline/memory_timeline_store.py
+- pipeline/memory_legacy_binding_store.py
+- pipeline/memory_schema_enablement.py
+- tests/test_memory_schema_enablement.py
 - pipeline/memory_backup_fixture.py
 - tests/test_memory_backup_fixture.py
 - docs/memory-backup-policy.md

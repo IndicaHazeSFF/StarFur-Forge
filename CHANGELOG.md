@@ -1,3 +1,7 @@
+## 2026-12-13 - Separate memory schema inspection from enablement
+
+- Added a disposable read-only schema check and exact-confirmation enablement transaction reusing the existing timeline and legacy DDL. Interrupted changes roll back; old records remain undated unless one exact link is reviewed. No installed startup or migration change.
+
 ## 2026-12-13 - Verify the owner-only memory backup on native Windows
 
 - The native fixture now establishes and checks its own owner-only ACLs, including on the published snapshot and restored file. SQLite WAL, interruption and corruption checks passed on both Windows and WSL. Installed storage remains out of scope.

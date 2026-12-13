@@ -4,6 +4,22 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M09 detached schema enablement
+
+WSL baseline 6fa35d7. 39 provider-free tests passed. Exact verified slice hashes (manifest excluded):
+
+```text
+88abd46eda4aa6b3e4cf6fbd52b4ca4e15454a8edf0e684652cadaaa45924244 pipeline/memory_timeline_store.py
+f2b3375251c2cb4082794423a539d0ff3235f1b970d4ebde68bca25a626bd751 pipeline/memory_legacy_binding_store.py
+572d4c58cc6e3703d11bfaccc41dc1361b10077cd2b555aa988859dc5ceadc71 pipeline/memory_schema_enablement.py
+af0c628e9e6de5c3b333827ff65f275416afe5eb625ac9c729e923f4429d6ff2 tests/test_memory_schema_enablement.py
+45c930832948521a0bd48c06530d342d70a84c5454c4457e04ad2b394b21d8a1 ROADMAP.inclusive.md
+6caff5a0af0ef95795e0ec332b509b15f4ea3a0ce6c4b078adae8eed408b01dc ROADMAP.completed.md
+c37d538b07c800ce94e05c82f47d4ccac455f1dde2c15099a2c53adcfa165f17 next.steps.md
+99eb5e34dbf43ad42efff9a18244660940de5b29de70a565a18759e1e4be78e4 CHANGELOG.md
+19da63d91ed44935d75cd85604ed11faac2857a63768571e4a846354bba9476c development.unbacked.md
+```
+
 ## 2026-12-13 — M08 native backup and restore acceptance
 
 WSL baseline b9fc787. Native Windows: three tests passed. WSL: 25 tests, one native-only skip. Exact slice hashes (manifest excluded):

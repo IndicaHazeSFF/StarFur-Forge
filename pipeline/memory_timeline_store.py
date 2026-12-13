@@ -47,20 +47,25 @@ class MemoryTimelineStore:
     def initialize(self):
         """Explicit adapter setup; no caller does this during app startup."""
         with self._transaction(write=True):
-            self._connection.execute("""
+            self._initialize_in_transaction()
+
+    def _initialize_in_transaction(self):
+        if not self._connection.in_transaction:
+            raise RuntimeError("timeline schema requires an owned transaction")
+        self._connection.execute("""
                 CREATE TABLE IF NOT EXISTS memory_timeline_evidence_v1 (
                     namespace TEXT NOT NULL, fact TEXT NOT NULL, operation TEXT NOT NULL,
                     id TEXT NOT NULL, effective_at TEXT NOT NULL, learned_at TEXT NOT NULL,
                     corrects TEXT, evidence_ref TEXT NOT NULL,
                     PRIMARY KEY (namespace, fact, id), UNIQUE (namespace, fact, operation)
                 )
-            """)
-            self._connection.execute("""
+        """)
+        self._connection.execute("""
                 CREATE TABLE IF NOT EXISTS memory_timeline_forgotten_v1 (
                     namespace TEXT NOT NULL, fact TEXT NOT NULL,
                     PRIMARY KEY (namespace, fact)
                 )
-            """)
+        """)
 
     def _forgotten(self, scope):
         return self._connection.execute(

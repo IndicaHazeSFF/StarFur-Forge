@@ -70,6 +70,14 @@ Native Windows: 7 tests ran, 6 passed and the WSL-only symlink test skipped. WSL
 
 Roger approved the local owner-only one-slot policy and temporary native ACL rehearsal. Three native Windows tests passed, including owner-only ACLs of the published backup and restore files. The same files ran 25 WSL tests (one native-only junction skip). Committed WAL evidence and receipts survived, uncommitted rows did not; corruption and in-place restore were refused, an interrupted replacement kept the earlier snapshot, and a disposable upgrade rolled back. No installed backup area, real data, services, provider call or power-loss durability claim. Retired M08 from M09's prerequisites.
 
+### M09 · Detached schema enablement and one reviewed legacy link — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M09 | — | Reconcile schema creator and startup checks behind a separate enablement action. Keep legacy IDs, sources and unknown dates; admit one reviewed binding on recall or reinforcement. | I/D: old rows remain inspectable; no bulk rewrite. Simulated migration rollback, stale revision, no fallback from hidden history; real enrollment and schema activation require approval. |
+
+WSL: 39 provider-free tests passed. Read-only startup inspection, exact confirmation and in-transaction current policy check, rollback on interrupted second schema write, and rejection of drift or shadow tables. One reviewed link reused the existing atomic linker; legacy IDs, sources and unknown dates stayed intact, with no fallback from hidden history. No installed startup change, real enrollment or schema activation. Retired M09 from M10's prerequisites.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

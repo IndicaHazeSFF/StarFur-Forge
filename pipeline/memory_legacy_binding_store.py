@@ -20,13 +20,18 @@ class LegacyBindingTimelineStore(MemoryTimelineStore):
     def initialize_bindings(self):
         """Explicit additional setup on an already initialized adapter."""
         with self._transaction(write=True):
-            self._connection.execute("""
+            self._initialize_bindings_in_transaction()
+
+    def _initialize_bindings_in_transaction(self):
+        if not self._connection.in_transaction:
+            raise RuntimeError("legacy schema requires an owned transaction")
+        self._connection.execute("""
                 CREATE TABLE IF NOT EXISTS memory_timeline_legacy_bindings_v1 (
                     namespace TEXT NOT NULL, legacy_id INTEGER NOT NULL, fact TEXT NOT NULL,
                     revision TEXT NOT NULL, operation TEXT NOT NULL, evidence_id TEXT NOT NULL,
                     PRIMARY KEY (namespace, legacy_id), UNIQUE (namespace, fact)
                 )
-            """)
+        """)
 
     def _source(self, namespace, key):
         source = self._load_source(self._connection, namespace, key)
