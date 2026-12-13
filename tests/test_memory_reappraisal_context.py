@@ -2,8 +2,13 @@ from contextlib import contextmanager
 from dataclasses import replace
 from datetime import datetime, timezone
 import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
+from pipeline.assistant import AssistantConfig, AssistantSession
+from pipeline.roleplay import RoleplaySessionState
 from pipeline.memory_reappraisal_context import (
     Evidence, HistoricalRecallIntent, ReadBinding, ReadState, ReappraisalSnapshot,
     decide_historical_recall, project_reappraisal,
@@ -235,3 +240,106 @@ class ReappraisalContextTests(unittest.TestCase):
 
         result = self.run_trial(transport)
         self.assertEqual((result.status, result.reply), ("invalid_reply", None))
+
+    def run_session_trial(self, *, outcome="success"):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="sf-m03-")))
+        cfg = AssistantConfig("fixture", root / "persona.md", root / "policy.md",
+                              "personal", 8, 2, "off", "off", adventure_root=root)
+        def forbidden(*args, **kwargs):
+            self.fail("Protected recall touched ordinary session callbacks")
+
+        session = AssistantSession(cfg, "Murr", chat=forbidden, policy="Fixture only",
+                                   memory_creator=forbidden, proposal_creator=forbidden,
+                                   stream=True, stream_writer=forbidden)
+        for name in ("_context_plan", "_proposal"):
+            self.enterContext(patch.object(session, name, side_effect=forbidden))
+        self.enterContext(patch.object(session.trace, "record", side_effect=forbidden))
+        neutral = {"role": "assistant", "content": "Unrelated fixture history."}
+        session.messages.append(neutral.copy())
+        runtime = session.persona_runtime_state
+        grant = replace(self.grant, session=session.resident_selection_id,
+                        persona=session.persona_state.persona_id)
+        state = replace(self.state, binding=grant)
+        snapshot = replace(self.snapshot, binding=grant)
+        intent = HistoricalRecallIntent(None if outcome == "clarify" else self.friday, self.friday)
+        calls = []
+        packets = []
+        bound = []
+
+        def read(binding, question):
+            bound.append((binding, question))
+            calls.append("check")
+            if outcome == "revoked" and calls.count("check") == 2:
+                return replace(state, opted_in=False)
+            if outcome == "withdrawn_before_release" and calls.count("check") == 3:
+                return replace(state, opted_in=False)
+            return state
+
+        def resolve(binding, question):
+            bound.append((binding, question))
+            calls.append("resolve")
+            if outcome == "persona_changed":
+                session.resident_selection_id = "changed"
+            return snapshot
+
+        def fragments():
+            yield ReplyEvent("private fragment")
+            if outcome == "timeout":
+                raise TimeoutError
+            if outcome == "interrupt":
+                raise KeyboardInterrupt
+            if outcome == "failure":
+                raise RuntimeError("private exception")
+            yield ReplyEvent(" completed", True)
+
+        @contextmanager
+        def transport(binding, question, packet):
+            bound.append((binding, question))
+            calls.append("open")
+            packets.append(packet)
+            try:
+                yield fragments()
+            finally:
+                calls.append("closed")
+
+        if outcome == "wrong_session":
+            grant = replace(grant, session="wrong-session")
+        if outcome == "roleplay":
+            session.roleplay_state = replace(RoleplaySessionState.inactive(), active=True)
+        result = session.detached_historical_recall(
+            intent, grant=grant, read_state=read, resolve=resolve, open_reply=transport,
+        )
+        self.assertEqual(session.messages, [neutral])
+        self.assertIs(session.persona_runtime_state, runtime)
+        self.assertIsNone(session.last_turn_diagnostics)
+        self.assertTrue(all(b is grant and q is intent for b, q in bound))
+        self.assertTrue(all(not p.replay_exchange and not p.allow_fallback_or_retry for p in packets))
+        return result, calls
+
+    def test_session_publishes_only_one_complete_detached_reply(self):
+        result, calls = self.run_session_trial()
+        self.assertEqual((result.status, result.reply), ("completed", "private fragment completed"))
+        self.assertEqual(calls, ["check", "resolve", "check", "open", "closed", "check"])
+
+    def test_session_never_sends_stale_ambiguous_or_ineligible_request(self):
+        for outcome, status, expected in (
+            ("wrong_session", "no_evidence", []),
+            ("roleplay", "no_evidence", []),
+            ("clarify", "clarify", ["check"]),
+            ("persona_changed", "no_evidence", ["check", "resolve", "check"]),
+            ("revoked", "no_evidence", ["check", "resolve", "check"]),
+        ):
+            with self.subTest(outcome=outcome):
+                result, calls = self.run_session_trial(outcome=outcome)
+                self.assertEqual((result.status, calls), (status, expected))
+                self.assertNotIn("private", result.reply)
+
+    def test_session_discards_partial_or_no_longer_eligible_reply(self):
+        for outcome, status in (("timeout", "timed_out"), ("interrupt", "interrupted"),
+                                ("failure", "failed"), ("withdrawn_before_release", "no_evidence")):
+            with self.subTest(outcome=outcome):
+                result, calls = self.run_session_trial(outcome=outcome)
+                self.assertEqual(result.status, status)
+                self.assertEqual(calls.count("open"), 1)
+                self.assertEqual(calls.count("closed"), 1)
+                self.assertNotIn("private", result.reply or "")

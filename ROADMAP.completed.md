@@ -22,6 +22,14 @@ WSL: 11 focused tests ran (10 passed, 1 expected failure). A second session forg
 
 WSL: 31 focused tests, including the existing M01 expected failure. Typed intent goes through current supplied read attestations and the bounded projection; clarification and indistinguishable denial are local-only. No runtime caller, prose parser, storage, transport, or fallback. Ordinary chat and the raw demo control are unchanged. Retired M02 from M03's prerequisites.
 
+### M03 · Detached AssistantSession protected turn — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M03 | — | Use a detached protected-turn path at the AssistantSession boundary with injected policy, resolver and transport. Bind request, owner, persona and cutoffs; omit prior protected exchanges at insertion. | I: complete answer once; no pair, secondary proposal, mood/skill update, raw trace or partial stream on success, interruption, failure or timeout. Preserve unrelated turns. |
+
+WSL: 116 focused tests, 115 passes and the existing M01 expected failure. Fake callbacks bind an explicit intent to a grant and selection, recheck before transport and before return, and leave ordinary history, persona state and diagnostics untouched. Interrupted, timed-out and failed streams publish no protected text. No command, API, live provider wiring or installed authorization. Retired the satisfied M03 prerequisites from M04 and M05; neither gate is closed.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M03**, integrate a detached protected turn at the AssistantSession boundary with fake policy, resolver and transport; reuse M02 and publish only a complete reply. M04 still owns ordinary-session replay. No installed activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M04**, review the ordinary-session invalidation policy before changing live chat behavior. M03 verified a detached fake-transport turn only. No installed activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Full WSL discovery passed: 1,894 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -13,6 +13,8 @@
 **Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
 
 ## Live authorizations, blockers and checks — never rotate out
+
+- **M04 policy decision pending:** For ordinary chat, recommend invalidating memory-influenced history when its evidence or scope changes, retaining unrelated turns only when Core can establish independence. When lineage is absent or uncertain, clear the affected session's in-memory transcript and cached diagnostics rather than replaying possibly withdrawn context. This is distinct from deleting historical storage or enabling installed protected recall. Confirm that conservative fallback before wiring it.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
 
@@ -37,11 +39,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
-2. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
-3. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
-4. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
-5. **Fundraiser guarded no-history** — 19 focused WSL tests and five-case rehearsal passed; local refusal and zero outbound messages preserve the raw live miss as a separate result.
+1. **M03 detached protected turn** — 116 provider-free WSL tests with one existing replay expected failure. No CLI, API or real-provider caller.
+2. **M02 historical recall decision** — 31 focused WSL tests with the existing replay expected failure. No runtime caller or live provider.
+3. **M01 replay characterization** — 11 focused WSL tests, one expected failure for desired no-echo behavior. No runtime change.
+4. **Roadmap adoption** — inclusive plan now governs; verified rows move to the completed register. No engineering gate closed.
+5. **Memory audit and build order** — 184 focused WSL tests passed; disposable probes exposed replay and recall limits. No runtime change.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

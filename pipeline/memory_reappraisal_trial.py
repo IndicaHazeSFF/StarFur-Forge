@@ -8,7 +8,10 @@ A fresh check here alone cannot guarantee cross-process revocation ordering.
 from dataclasses import dataclass, field
 from itertools import islice
 
-from pipeline.memory_reappraisal_context import project_reappraisal
+from pipeline.memory_reappraisal_context import (
+    HistoricalRecallDecision, decide_historical_recall, project_reappraisal,
+    screen_historical_recall,
+)
 
 
 MAX_REPLY_BYTES = 4096
@@ -36,11 +39,55 @@ def run_reappraisal_trial(
     that yields bounded/deadline-limited ReplyEvents and owns stream cleanup.
     No callbacks for publishing partial text, history, trace or proposals exist.
     """
-    try:
-        packet = project_reappraisal(
+    def prepare():
+        return project_reappraisal(
             grant, at_read=at_read, before_submit=current_state(), snapshot=snapshot,
             effective_as_of=effective_as_of, known_as_of=known_as_of,
         )
+
+    return _complete_protected_reply(prepare, open_reply)
+
+
+def run_detached_recall(intent, *, grant, read_state, resolve, open_reply, selection_is_current):
+    """Run injected callbacks only. The caller must own authority and deadlines."""
+    unavailable = HistoricalRecallDecision("no_evidence")
+
+    def prepare():
+        if not selection_is_current():
+            return unavailable
+        initial = read_state(grant, intent)
+        if not selection_is_current():
+            return unavailable
+        local = screen_historical_recall(intent, grant=grant, at_read=initial)
+        if local is not None:
+            return local
+        snapshot = resolve(grant, intent)
+        fresh = read_state(grant, intent)
+        if not selection_is_current():
+            return unavailable
+        return decide_historical_recall(
+            intent, grant=grant, at_read=initial, before_submit=fresh, snapshot=snapshot,
+        )
+
+    def release_allowed():
+        if not selection_is_current():
+            return False
+        latest = read_state(grant, intent)
+        return (selection_is_current() and
+                screen_historical_recall(intent, grant=grant, at_read=latest) is None)
+
+    return _complete_protected_reply(
+        prepare, lambda packet: open_reply(grant, intent, packet), release_allowed=release_allowed,
+    )
+
+
+def _complete_protected_reply(prepare, open_reply, *, release_allowed=lambda: True):
+    try:
+        packet = prepare()
+        if type(packet) is HistoricalRecallDecision:
+            if packet.disposition != "eligible_packet":
+                return TrialResult(packet.disposition, packet.local_reply)
+            packet = packet.packet
         if packet is None:
             return TrialResult("unavailable")
         parts = []
@@ -62,6 +109,9 @@ def run_reappraisal_trial(
         reply = "".join(parts)
         if not exhausted or not finished or not reply.strip():
             return TrialResult("invalid_reply")
+        if not release_allowed():
+            unavailable = HistoricalRecallDecision("no_evidence")
+            return TrialResult(unavailable.disposition, unavailable.local_reply)
         return TrialResult("completed", reply)
     except (InterruptedError, KeyboardInterrupt):
         return TrialResult("interrupted")

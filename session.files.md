@@ -4,6 +4,22 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M03 detached historical recall
+
+WSL baseline fb8aa9f. 116 provider-free focused tests: 115 passes and one existing expected failure. Exact slice hashes (manifest excluded):
+
+```text
+8dbe20ec0c7676ab5c7e134d280adfc6cbeb6761053a3b27ed0c7182b2117042 pipeline/assistant.py
+a258683c7278c4fed937603d0e0bff7c4e32255635b32fb9c9268e9fcb006aa2 pipeline/memory_reappraisal_context.py
+3ec80d5137cc30cfc0a1fdeaf56702ea63b9608574f99edb02b18201467e2a7f pipeline/memory_reappraisal_trial.py
+5bf6ab42cd3e0b0645d933b7065b5f8b345a660c240d7292cfe72440f7d82830 tests/test_memory_reappraisal_context.py
+48e085b43d0457ae42ce3085ff07e625943088c5c1b629cde8161ea3ba7a00a7 ROADMAP.inclusive.md
+e497d5a3e41c110dea306d8d120b3c6c9a7d67d1ae26a890b1002caa0d2d39b8 ROADMAP.completed.md
+068654f5034f0ff48573d69cabbeb00d27a79fe750fc3ba7d7a1768c680c3c48 next.steps.md
+aa58cd65f9078e3b05475385ea5504ddcdd3940b17ccc1bef0fdea0b752150c5 CHANGELOG.md
+0f984b42f3036305396acbb487d9bf2e30e2b891837f48b89f62f514b4439b5a development.unbacked.md
+```
+
 ## 2026-12-12 — M02 explicit historical recall decision
 
 WSL baseline de0a107. 31 provider-free focused tests: 30 passes and the existing M01 expected failure. Exact slice hashes (excluding this self-referencing manifest):

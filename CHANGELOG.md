@@ -1,3 +1,7 @@
+## 2026-12-13 - Exercise a detached protected recall turn
+
+- Added an AssistantSession-only integration seam with injected policy, resolver and fake transport. Checks current selection and attestations, releases only a complete reply, and leaves unrelated chat untouched. No CLI/API activation or model load.
+
 ## 2026-12-12 - Decide explicit historical recall without a provider
 
 - Added a detached Core decision for an eligible evidence packet, a clarification, or a local refusal. Missing and disallowed evidence are indistinguishable. Ordinary chat and demo controls are unchanged.

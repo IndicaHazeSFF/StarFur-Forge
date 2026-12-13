@@ -187,6 +187,21 @@ def project_reappraisal(
     return ProtectedContext(encoded) if len(encoded) <= MAX_CONTEXT_BYTES else None
 
 
+def screen_historical_recall(
+    intent: HistoricalRecallIntent, *, grant: ReadBinding, at_read: ReadState,
+) -> HistoricalRecallDecision | None:
+    """Return a local decision, or None when a bounded read may be attempted."""
+    if (type(intent) is not HistoricalRecallIntent
+            or not _valid_binding(grant) or not _eligible(at_read, grant)):
+        return HistoricalRecallDecision("no_evidence")
+    cutoffs = (intent.effective_as_of, intent.known_as_of)
+    if any(point is not None and not _utc(point) for point in cutoffs):
+        return HistoricalRecallDecision("no_evidence")
+    if any(point is None for point in cutoffs):
+        return HistoricalRecallDecision("clarify")
+    return None
+
+
 def decide_historical_recall(
     intent: HistoricalRecallIntent | None, *, grant: ReadBinding,
     at_read: ReadState, before_submit: ReadState,
@@ -201,18 +216,11 @@ def decide_historical_recall(
     if intent is None:
         return None
     unavailable = HistoricalRecallDecision("no_evidence")
-    if (
-        type(intent) is not HistoricalRecallIntent
-        or not _valid_binding(grant)
-        or not _eligible(at_read, grant)
-        or not _eligible(before_submit, grant)
-    ):
+    if not _valid_binding(grant) or not _eligible(before_submit, grant):
         return unavailable
-    cutoffs = (intent.effective_as_of, intent.known_as_of)
-    if any(point is not None and not _utc(point) for point in cutoffs):
-        return unavailable
-    if any(point is None for point in cutoffs):
-        return HistoricalRecallDecision("clarify")
+    local = screen_historical_recall(intent, grant=grant, at_read=at_read)
+    if local is not None:
+        return local
     packet = project_reappraisal(
         grant, at_read=at_read, before_submit=before_submit, snapshot=snapshot,
         effective_as_of=intent.effective_as_of, known_as_of=intent.known_as_of,

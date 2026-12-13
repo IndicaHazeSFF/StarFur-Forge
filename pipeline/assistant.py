@@ -25,6 +25,8 @@ from pipeline.db import (
 )
 from pipeline.domains import normalize_domain
 from pipeline.memory_proposal_validation import PROPOSAL_FIELDS, validate_memory_proposal
+from pipeline.memory_reappraisal_context import ReadBinding
+from pipeline.memory_reappraisal_trial import run_detached_recall
 from pipeline.retrieval_debug import RetrievalTrace, normalize_debug_level
 from pipeline.persona import Persona, load_persona, load_persona_state
 from pipeline.context import ContextManager, ContextPlan, estimate_tokens
@@ -4625,6 +4627,23 @@ class AssistantSession:
             raise RuntimeError("Assistant model returned empty content.")
         self._finish_turn_diagnostics(completed=True, response=content, latency_seconds=latency_seconds, proposal={"ran": False, "outcome": "skipped"})
         return content
+
+    def detached_historical_recall(self, intent, *, grant, read_state, resolve, open_reply):
+        """Provider-free integration seam; no CLI/API, authorization or live adapter."""
+        selection = self.resident_selection_id
+        persona = self.persona_state.persona_id
+
+        def selection_is_current():
+            return (
+                type(grant) is ReadBinding and grant.session == selection and grant.persona == persona
+                and self.resident_selection_id == selection and self.persona_state.persona_id == persona
+                and not self.roleplay_state.active and not self.adventure_session.active
+            )
+
+        return run_detached_recall(
+            intent, grant=grant, read_state=read_state, resolve=resolve,
+            open_reply=open_reply, selection_is_current=selection_is_current,
+        )
 
     def respond(self, user_text, *, external_document_context=None):
         # Deterministic commands finish normally; a provider call replaces this

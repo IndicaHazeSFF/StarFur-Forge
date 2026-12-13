@@ -5,6 +5,7 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
 
 - AGENTS.md
+- pipeline/assistant.py
 - tests/test_memory_session_replay.py
 - roadmap.complete.md
 - starfur.context.md
