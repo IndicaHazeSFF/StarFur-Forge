@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-13 — R04 verification
+
+WSL baseline 284fe14. 28 provider-free focused tests passed. Exact slice hashes (manifest excluded):
+
+```text
+0c0c00073e96a781b0c737ff3ff379dfee6f24c1a59e16933b5b6a85d21e2816 pipeline/protected_route_attestation.py
+d6b5da759d6d1f5db77d52ddc355f6c6bc16c1721cc3c1a669281ed8afd39e93 tests/test_protected_route_attestation.py
+b4ca43e5e259b49873fb3ce58c99fc535d6b4e7bbab8da4761ed50871e2c753a ROADMAP.inclusive.md
+e9e3c49b05a51c7d3fa3122360ec706fc915ee7d2106ec0a0b2c8600ca4cd07a ROADMAP.completed.md
+5166a9cc1971f9e8f169ee9cd60d10d53b2ebc04aab1aabb5f7176157821a503 next.steps.md
+e372b1241aecc4cb778c35c15543233157ef2d7fa9179c9bf36b040d15244460 CHANGELOG.md
+44ec9dcde48cacad439528f6107ee87db9dcd950912be311361fc86c28772eb1 development.unbacked.md
+```
+
 ## 2026-12-13 — R01 verification
 
 WSL baseline a4a667d. 125 provider-free focused tests passed. Exact slice hashes (manifest excluded):

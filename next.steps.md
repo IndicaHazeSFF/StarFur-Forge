@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **R04**, require exact local provider and enforced controls before protected disclosure. R01 inventory and offline behavior verified. M13 still needs a separately accepted native/live path. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M13 security/acceptance decision**, review the disposable local terminal path and actual bounded send adapter before live or installed checks. R04 verified Core admission with fake routes only. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -15,6 +15,7 @@
 ## Live authorizations, blockers and checks — never rotate out
 
 - **Approved recovery policy:** a retained backup may contain forgotten bytes. Before use reapply current tombstones; without verified current authority and completeness keep it diagnostic-only. Explicit removal stays separate. Installed activation remains closed.
+- **M13 gate:** recommend a separate default-off owner-only disposable terminal rehearsal before any installed wiring. Keep real protected dispatch disabled until exact local peer, model artifact, control enforcement and M06 actual bounded emission (not queued SDK work) can be attested; require native and operator acceptance separately. Prior model-load permission does not approve installed enrollment, memory reads or migrations.
 - **Installed authority limit:** no installed enrollment, schema enablement, migration or writer routing without separate approval. Future tests may use only provider-free, disposable writer paths. Prompt prose and shared-API commands cannot confer authority.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
@@ -40,11 +41,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **R01 provider inventory** — 125 provider-free WSL tests; checked capability, status and disabled behavior without a probe.
-2. **M12 same-snapshot recall** — 41 provider-free WSL tests, including restart and stale-dispatch denial.
-3. **M11 correction and withdrawal** — 29 provider-free WSL tests; older disposable copy refused forgotten recall after reconciliation.
-4. **M10 exact remember** — 31 provider-free WSL tests; one-shot receipt-bearing write and separate reconciliation. No installed writer.
-5. **M09 detached schema enablement** — 39 provider-free WSL tests; read-only inspection, rollback and one reviewed legacy link. No installed migration.
+1. **R04 protected route gate** — 28 provider-free WSL tests; exact adapter/peer/model/limits checked on fakes, live transport not attested.
+2. **R01 provider inventory** — 125 provider-free WSL tests; checked capability, status and disabled behavior without a probe.
+3. **M12 same-snapshot recall** — 41 provider-free WSL tests, including restart and stale-dispatch denial.
+4. **M11 correction and withdrawal** — 29 provider-free WSL tests; older disposable copy refused forgotten recall after reconciliation.
+5. **M10 exact remember** — 31 provider-free WSL tests; one-shot receipt-bearing write and separate reconciliation. No installed writer.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

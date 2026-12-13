@@ -110,6 +110,14 @@ WSL: 41 focused provider-free tests passed. Verified fresh-process selection, mi
 
 Documented configured profile budgets, capabilities, cancellation and residency, fallback distinctions and the limited meaning of health or lifecycle states across CLI, API, chat, proposals, adventures, annotation and research. WSL: 125 provider-free routing/application tests passed, including offline status and disabled-provider denial. No provider probe or change. Retired the R01 prerequisite from R02, R04.
 
+### R04 · Exact protected route attestation — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| R04 | — | Attest route identity and enforced task controls before dispatch. Start loopback-only, local weights and cloud disabled; reject LAN, proxies, unsupported controls, hosted fallback or ambiguous locality. | F/I: injected second provider passes identical tasks, unknown route denies. No UI or persona selects disclosure policy. |
+
+WSL: 28 focused tests passed. Two explicitly selected fake adapters accepted the same protected task. Changed provider, adapter, model, artifact, endpoint, limits or peer deny; so do missing enforced controls, cloud, DNS, LAN, proxies, redirects, automatic retries and fallback. This is a supplied-evidence contract, not a real transport or attestation of Ollama. No live probes, model calls or ordinary route changes. Retired the R04 prerequisite from M13, T05, J04.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.

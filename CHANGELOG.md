@@ -1,3 +1,7 @@
+## 2026-12-13 - Require exact, local, bounded protected routes
+
+- Added fail-closed admission for trusted transport observations: exact peer, adapter, weights, model, limits and controls. Two fake adapters pass; generic provider health does not authorize protected sends.
+
 ## 2026-12-13 - Inventory provider controls without probing
 
 - Documented task budgets, capability and fallback boundaries, health/status, cancellation and model residency across the existing routes. No runtime change.
