@@ -1,0 +1,9 @@
+# Ordered local disclosure, disposable reference
+
+M06 implements Roger's approved order in a provider-free SQLite fixture. Enrollment, exact store, route, payload and completions remain upstream Core responsibilities. No installed caller, policy migration, new service or real transport is enabled.
+
+- Core binds one request ID to one scope, current policy/route revision and exact bounded request bytes. Commit a one-shot reservation before the first possible send; an interrupted worker cannot restore it. Reservations are private fixture state.
+- Recheck current state under a short exclusive gate shared by the sender and authority changes. Revocation or route change that wins first means zero emission. If the sender wins, the gate is held through bounded actual emission only. No lock spans inference or token streaming. A queued callback or response header is not proof that the request body was sent under the gate.
+- Recheck after a complete validated reply and order actual publication through the same gate. Completing before revoke is not permission to publish after it. The gate does not authenticate a reply, and the prototype's release API assumes an already-validated, exact-request reply from trusted Core.
+- Errors after emission begins are uncertain, not proof of no delivery. Never retry or fall back. If a process dies mid-send, the reservation survives but no sent receipt is committed, so neither resend nor release is possible. The same rule suppresses repeated publication after an uncertain sink.
+- The callbacks in this fixture are trusted and bounded. An installed path must prove actual local emission, a hard bound and cleanup, exact route identity, authority changes sharing the same gate, and no deferred sending. SQLite lock timeouts alone do not enforce callback deadlines. Disable unsupported transports. No ordering guarantee against software bypassing the gate, or claims to retract bytes already emitted.

@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M06 ordered local disclosure
+
+WSL baseline 735b5c2. 34 provider-free tests passed. Exact verified slice hashes (manifest excluded):
+
+```text
+e0e3f72282d8a550920024937760b9a63c41fca8fa1a9ab10e48b4ea64b48b12 pipeline/memory_disclosure_gate.py
+373de62e938d9df6fb6d944af84f13e7b11711dd0b3ddd1eb46ccaecc2533bc8 tests/test_memory_disclosure_gate.py
+71c366bb8f4a0d7215de097466a87f5c11e5e9da96f259d7a70d9a32a168f5a0 docs/memory-disclosure-ordering.md
+9022089f6599ea90672fa9168149f7f0ff3cede295024b92798421cba20e2bc8 ROADMAP.inclusive.md
+e0eeeca04e929cef5c2fbaac134415d5b0c3f378f36c1cbc5d6fdccad6864a4f ROADMAP.completed.md
+8ae90e4a09704f01276baa269be1cf60b271c2c64ecd5b7b8fabfb94c3b0c0db next.steps.md
+4193d8fb3a3e67409b96e01d5453c902d53dcb9016cc6a99610470dd89cdb3e7 CHANGELOG.md
+ac3bf39deb8af340be6a7965182f22023e713b8c1b42dada885807c7320580cf development.unbacked.md
+```
+
 ## 2026-12-13 — M05 local-owner enrollment contract
 
 WSL baseline c639693. 28 provider-free tests passed. Exact verified slice hashes (manifest excluded):

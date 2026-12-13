@@ -1,3 +1,7 @@
+## 2026-12-13 - Prove protected disclosure ordering with disposable processes
+
+- Added a provider-free cross-process fixture for final route/policy rechecks, one-shot send and reply release, revocation and uncertain delivery. Unsupported real transports remain disabled.
+
 ## 2026-12-13 - Define local-owner enrollment without activating it
 
 - Added a pure enrollment and session-binding contract, negative tests, and separate Windows/WSL adapter requirements. Same-account hostile code is outside the approved v1 boundary; local terminal flags and shared API requests cannot enroll.

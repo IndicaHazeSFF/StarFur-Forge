@@ -46,6 +46,14 @@ WSL: full provider-free discovery ran 1,924 tests, with one skip. The M01 no-rep
 
 Roger approved the one-account, one-installation, one-store threat boundary. WSL: 28 focused provider-free tests passed. Synthetic proofs exercise explicit enrolment and opt-in, revocation with a retained revision, invalid and mismatched inputs, and shared/prose/story ingress denial. Windows and WSL adapter requirements are documented; no actual enrollment, OS adapter, persistence, activation or model calls. Retired M05 from M06's prerequisites.
 
+### M06 · Ordered disclosure and revocation — 2026-12-13
+
+| ID | After | Change | Acceptance / limit |
+|---|---|---|---|
+| M06 | — | Define one final policy/route check ordered against irreversible submission. Specify send vs revoke winner, interrupted delivery and a second check before releasing the answer. | D/I: two competing processes, both orders, no later disclosure; no long DB lock across inference, replay or claim of retracting sent bytes. Unsupported ordering stays off. |
+
+Roger approved the bounded actual-send and release order. WSL: 34 focused tests passed. Disposable competing processes verified revoke-first and send-first ordering, route revision changes, denied reply release after revoke, and no resend or release after interruption/crash. The fixture relies on trusted bounded callbacks and does not enforce deadlines for a real transport. No runtime wiring, installed authority, service, or live model. Retired the M06 prerequisite from M07.
+
 ## Baseline through 3ef12ef
 
 The following consolidated milestones predate stable slice IDs. They do not automatically satisfy any new acceptance gate.
