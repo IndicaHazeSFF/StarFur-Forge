@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M13 security/acceptance decision**, review the disposable local terminal path and actual bounded send adapter before live or installed checks. R04 verified Core admission with fake routes only. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M13 operator/transport gate**, review the disposable terminal smoke; prove a real bounded sender separately. The WSL disposable rehearsal passed. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -15,7 +15,7 @@
 ## Live authorizations, blockers and checks — never rotate out
 
 - **Approved recovery policy:** a retained backup may contain forgotten bytes. Before use reapply current tombstones; without verified current authority and completeness keep it diagnostic-only. Explicit removal stays separate. Installed activation remains closed.
-- **M13 gate:** recommend a separate default-off owner-only disposable terminal rehearsal before any installed wiring. Keep real protected dispatch disabled until exact local peer, model artifact, control enforcement and M06 actual bounded emission (not queued SDK work) can be attested; require native and operator acceptance separately. Prior model-load permission does not approve installed enrollment, memory reads or migrations.
+- **M13 gate:** Roger approved the default-off disposable rehearsal, now verified automatically and with a WSL pseudo-terminal. Operator check recorded in user.smokes.md. Live protected requests stay disabled until a real adapter attests exact local peer/model, bounded actual emission and revocation; no installed data, real enrollment or migration. Native and live acceptance are still separate.
 - **Installed authority limit:** no installed enrollment, schema enablement, migration or writer routing without separate approval. Future tests may use only provider-free, disposable writer paths. Prompt prose and shared-API commands cannot confer authority.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.

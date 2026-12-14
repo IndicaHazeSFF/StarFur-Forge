@@ -596,6 +596,19 @@ The standalone demo accepts only these fixed cases. It does not start Assistant 
 
 From the repository root, run `python3 -B -m scripts.fundraiser_memory_demo`. The command owns and removes its temporary SQLite fixture; separate processes seed, reopen and withdraw one source in the same file. Expect different Monday and Friday evidence, a captured fake request with no evidence for the raw no-history control, and no request after withdrawal. The separate guarded no-history case captures no request and prints the fixed local refusal “I don't have a memory of that.” No model or server is started. This checks fixture behavior across a process restart, not generated dialogue or installed chat policy.
 
+### Disposable protected recall rehearsal
+
+From an interactive WSL terminal at the repository root:
+
+```bash
+python3 -B -m scripts.protected_recall_rehearsal --enable-disposable then
+python3 -B -m scripts.protected_recall_rehearsal --enable-disposable now
+python3 -B -m scripts.protected_recall_rehearsal --enable-disposable withdrawn
+python3 -B -m scripts.protected_recall_rehearsal --enable-disposable withdraw-after-send
+```
+
+Expect different fictional readings for `then` and `now`, then zero fake sends for `withdrawn` and one fake send but no protected reply for `withdraw-after-send`. The other fixed cases are `no-history`, `route-swap` and `interrupted`. Each invocation starts with fresh disposable state and reopens that fixture read-only for selection. No paths, arbitrary prompts, server, installed enrollment or provider are accepted. Passing this rehearsal does not attest the real Ollama transport.
+
 Assistant-memory associations are currently an engine/API foundation rather than an interactive command. They link two active assistant memories within one domain using explicit provenance, type, and bounded strength. Retrieval may include one-hop related context only when one endpoint directly matches the user request; `context stats` shows the association contribution in its retrieval reasons. Associations are never inferred or mutated during normal chat.
 
 ## External Web UI API

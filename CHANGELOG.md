@@ -1,3 +1,7 @@
+## 2026-12-13 - Rehearse protected recall in a disposable terminal
+
+- Added an explicit terminal-only fake-transport rehearsal combining exact route, scope, ordered send and complete reply publication. WSL automated and pseudo-terminal checks passed. Native, operator and live transport gates remain open.
+
 ## 2026-12-13 - Require exact, local, bounded protected routes
 
 - Added fail-closed admission for trusted transport observations: exact peer, adapter, weights, model, limits and controls. Two fake adapters pass; generic provider health does not authorize protected sends.

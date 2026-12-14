@@ -4,6 +4,21 @@
 
 No pending copy paths.
 
+## 2026-12-13 — M13 verification
+
+WSL baseline e13c7fd. 33 provider-free tests passed; five WSL pseudo-terminal cases passed. M13 remains open. Exact slice hashes (manifest excluded):
+
+```text
+08a3bba2cca95bd5d0595b431b93f6241542f52de363e7f60e060a86f004ad3d scripts/protected_recall_rehearsal.py
+916ec33b215b162a8ff0a98b76eda28daea54ed63cd81a370ca4788b8525eb9c tests/test_protected_recall_rehearsal.py
+8afe90a2a270b0451cf562b06ebb3a90904b8a40b0e6b2bfe74bcc26f4290e9e docs/COMMANDS.md
+3f90b2a941638573c6777c2444f78fadc308a9b4bc47c140123474f558d3e0f4 user.smokes.md
+e6e3eb835b705b5dad7a9ffa715e89eb8e0c8070e65c594e97d5f0097070cef5 ROADMAP.inclusive.md
+526e73de719fc7ccc0d3eaf89ee9c343bd7ada56b7484cf86bcadbadbec3ea62 next.steps.md
+2ba9980d80cebde169842d4cce627f766b5a70fc3f10ce9635a38f5085c7dd03 CHANGELOG.md
+c0f9cade0beef678e8c16c3976defb6173eb6d73cd1d5d0c882411e175f5f6c9 development.unbacked.md
+```
+
 ## 2026-12-13 — R04 verification
 
 WSL baseline 284fe14. 28 provider-free focused tests passed. Exact slice hashes (manifest excluded):
