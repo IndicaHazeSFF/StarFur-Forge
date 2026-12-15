@@ -1,3 +1,4 @@
+from contextlib import closing
 from dataclasses import replace
 from hashlib import sha256
 import multiprocessing
@@ -11,11 +12,11 @@ from pipeline.memory_disclosure_gate import Disclosure, DisposableDisclosureGate
 
 
 _BODY = b"synthetic protected packet"
-_REQUEST = Disclosure("one-shot", "fixture-scope", 1, "fake-route", sha256(_BODY).hexdigest())
+_REQUEST = Disclosure("one-shot", "fixture-scope", 1, "fake-route", sha256(_BODY).hexdigest(), "a" * 64)
 
 
-def _gate(path):
-    return DisposableDisclosureGate(lambda: sqlite3.connect(path, timeout=4))
+def _gate(path, current_audience=lambda: "a" * 64):
+    return DisposableDisclosureGate(lambda: sqlite3.connect(path, timeout=4), current_audience=current_audience)
 
 
 def _send(path, allow_send, entered, allow_finish, done, mode):
@@ -43,7 +44,7 @@ class MemoryDisclosureGateTests(unittest.TestCase):
         root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="sf-m06-")))
         self.path = root / "fixture.sqlite"
         self.gate = _gate(self.path)
-        self.gate.initialize_fixture(_REQUEST.scope, _REQUEST.route)
+        self.gate.initialize_fixture(_REQUEST.scope, _REQUEST.route, audience=_REQUEST.audience)
         self.ctx = multiprocessing.get_context("spawn")
 
     def start(self, target, *args):
@@ -73,6 +74,46 @@ class MemoryDisclosureGateTests(unittest.TestCase):
         # outside it so a wrongly invoked callback cannot look like a pass.
         self.unexpected += 1
         return False
+
+    def test_changed_audience_between_reservation_and_emission_burns_request(self):
+        self.unexpected = 0
+        observations = iter([_REQUEST.audience, "b" * 64])
+        gate = _gate(self.path, lambda: next(observations))
+        self.assertEqual(gate.send(_REQUEST, _BODY, self.forbidden), "denied")
+        self.assertEqual(self.gate.send(_REQUEST, _BODY, self.forbidden), "denied")
+        self.assertEqual(self.unexpected, 0)
+
+    def test_changed_audience_after_release_claim_cannot_replay_even_if_restored(self):
+        self.unexpected = 0
+        self.assertEqual(self.gate.send(_REQUEST, _BODY, lambda *_: True), "sent")
+        observations = iter([_REQUEST.audience, "b" * 64])
+        gate = _gate(self.path, lambda: next(observations))
+        self.assertEqual(gate.release(_REQUEST, b"fixture answer", self.forbidden), "denied")
+        self.assertEqual(self.gate.release(_REQUEST, b"fixture answer", self.forbidden), "denied")
+        self.assertEqual(self.unexpected, 0)
+
+    def test_matching_foreign_claim_and_observation_cannot_replace_policy_or_receipt(self):
+        self.unexpected = 0
+        other = replace(_REQUEST, audience="b" * 64)
+        foreign = _gate(self.path, lambda: other.audience)
+        self.assertEqual(foreign.send(other, _BODY, self.forbidden), "denied")
+        self.assertEqual(self.gate.send(_REQUEST, _BODY, lambda *_: True), "sent")
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE policy SET audience=?", (other.audience,))
+        self.assertEqual(foreign.release(other, b"fixture answer", self.forbidden), "denied")
+        self.assertNotIn(_REQUEST.audience, repr(_REQUEST))
+        self.assertEqual(self.unexpected, 0)
+
+    def test_absent_invalid_or_failed_observation_never_defaults_to_owner(self):
+        self.unexpected = 0
+        def unavailable():
+            raise RuntimeError("private observation")
+        for observe in (lambda: None, lambda: True, lambda: "bad", unavailable):
+            gate = _gate(self.path, observe)
+            self.assertEqual(gate.send(_REQUEST, _BODY, self.forbidden), "denied")
+        self.assertEqual(self.gate.send(_REQUEST, _BODY, lambda *_: True), "sent")
+        self.assertEqual(_gate(self.path, unavailable).release(_REQUEST, b"reply", self.forbidden), "denied")
+        self.assertEqual(self.unexpected, 0)
 
     def test_revocation_wins_after_sender_is_staged(self):
         self.unexpected = 0

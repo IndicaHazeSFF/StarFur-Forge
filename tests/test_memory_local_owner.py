@@ -3,7 +3,7 @@ import unittest
 
 from pipeline.memory_local_owner import (
     LocalOwnerAttestation, LocalOwnerIdentity, OwnerEnrollment, begin_enrollment_session,
-    enrollment_session_current, propose_enrollment_change,
+    enrollment_session_current, propose_enrollment_change, recall_audience_key,
 )
 
 
@@ -19,6 +19,34 @@ class MemoryLocalOwnerTests(unittest.TestCase):
     def change(self, current, action, **overrides):
         proof = replace(self.proof, **({"confirmed_action": action} | overrides))
         return propose_enrollment_change(current, proof, action=action)
+
+    def test_recall_audience_binds_each_component_even_for_fresh_valid_sessions(self):
+        def key(owner=self.identity, revision=1, session="chat-1", persona="murr", selection="choice-1"):
+            current = OwnerEnrollment(owner, revision, True)
+            proof = replace(self.proof, identity=owner, session=session, confirmed_action="enable_session")
+            bound = begin_enrollment_session(current, proof)
+            return recall_audience_key(bound, current, proof, persona=persona, selection=selection)
+
+        original = key()
+        self.assertRegex(original, r"^[a-f0-9]{64}$")
+        self.assertEqual(original, key())
+        variants = [
+            key(revision=3), key(session="chat-2"), key(persona="other"), key(selection="choice-2"),
+            *(key(owner=replace(self.identity, **{name: value})) for name, value in (
+                ("account_namespace", "distro-2"), ("account", "uid-2"), ("platform", "windows"),
+                ("installation", "install-2"), ("store", "store-2"),
+            )),
+        ]
+        self.assertNotIn(None, variants)
+        self.assertEqual(len(set([original, *variants])), len(variants) + 1)
+        self.assertNotEqual(key(persona="a:b", selection="c"), key(persona="a", selection="b:c"))
+        for invalid in (None, True, "", "a" * 97, "bad\n"):
+            self.assertIsNone(key(persona=invalid))
+            self.assertIsNone(key(selection=invalid))
+        for proof in (replace(self.proof, session="chat-2"), replace(self.proof, ingress="shared_api")):
+            self.assertIsNone(recall_audience_key(
+                self.session, self.current, proof, persona="murr", selection="choice-1",
+            ))
 
     def test_explicit_enroll_opt_in_and_revoke_never_restore_old_session(self):
         self.assertEqual(self.current, OwnerEnrollment(self.identity, 1, True))

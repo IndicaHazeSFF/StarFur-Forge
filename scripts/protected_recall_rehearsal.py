@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from pipeline.memory_disclosure_gate import Disclosure, DisposableDisclosureGate
 from pipeline.memory_local_owner import (
     LocalOwnerAttestation, LocalOwnerIdentity, begin_enrollment_session,
-    enrollment_session_current, propose_enrollment_change,
+    propose_enrollment_change, recall_audience_key,
 )
 from pipeline.memory_reappraisal_context import HistoricalRecallIntent, ReadBinding, ReadState
 from pipeline.memory_reappraisal_trial import ReplyEvent, run_detached_recall
@@ -32,6 +32,9 @@ _CASES = {
     "withdrawn": ("send_denied", 0),
     "withdraw-after-send": ("release_denied", 1),
     "route-swap": ("send_denied", 0),
+    "chat-swap": ("send_denied", 0),
+    "persona-swap": ("send_denied", 0),
+    "reselect-after-send": ("release_denied", 1),
     "interrupted": ("interrupted", 1),
 }
 _SCOPE = "fictional-backup"
@@ -90,16 +93,26 @@ def _run(case, root):
     owner_session = begin_enrollment_session(enrollment, replace(_PROOF, confirmed_action="enable_session"))
     route = _attest(_ROUTE)
     binding = ReadBinding(_OWNER.account, _PROOF.session, "murr", _SCOPE, "1", route.key())
-    gate = DisposableDisclosureGate(connect)
-    gate.initialize_fixture(_SCOPE, route.key())
+    proof = _PROOF
+    persona = "murr"
+    selection = "selection-1"
+
+    def current_audience():
+        return recall_audience_key(owner_session, enrollment, proof, persona=persona, selection=selection)
+
+    audience = current_audience()
+    gate = DisposableDisclosureGate(connect, current_audience=current_audience)
+    gate.initialize_fixture(_SCOPE, route.key(), audience=audience)
     with closing(connect()) as seed:
         _seed(seed, binding, case != "no-history")
 
     def state_from(db, grant):
-        revision, route_key, active = db.execute("SELECT revision, route, active FROM policy").fetchone()
+        revision, route_key, active, allowed = db.execute(
+            "SELECT revision, route, active, audience FROM policy"
+        ).fetchone()
         local = route_key == route.key()
-        return ReadState(replace(grant, policy_revision=str(revision), route_revision=route_key),
-                         "local_terminal", enrollment_session_current(owner_session, enrollment, _PROOF),
+        return ReadState(replace(binding, policy_revision=str(revision), route_revision=route_key),
+                         "local_terminal", allowed == audience == current_audience(),
                          active == 1, True, local)
 
     def state(grant, _):
@@ -125,9 +138,14 @@ def _run(case, root):
 
     @contextmanager
     def open_reply(grant, intent, packet):
-        nonlocal request, send_result
+        nonlocal request, send_result, proof, persona
         body = packet.data.encode("ascii")
-        request = Disclosure("fixture-request", _SCOPE, 1, grant.route_revision, sha256(body).hexdigest())
+        request = Disclosure("fixture-request", grant.timeline, int(grant.policy_revision),
+                             grant.route_revision, sha256(body).hexdigest(), audience)
+        if case == "chat-swap":
+            proof = replace(proof, session="different-session")
+        if case == "persona-swap":
+            persona = "different-persona"
         if case == "withdrawn" and not gate.revoke(scope=_SCOPE, revision=1):
             raise RuntimeError("Fixture withdrawal failed.")
         if case == "route-swap":
@@ -153,7 +171,7 @@ def _run(case, root):
     at = _THEN if case == "then" else _NOW
     result = run_detached_recall(
         HistoricalRecallIntent(at, at), grant=binding, read_state=state, resolve=resolve,
-        open_reply=open_reply, selection_is_current=lambda: owner_session is not None,
+        open_reply=open_reply, selection_is_current=lambda: current_audience() == audience,
     )
     if send_result in ("denied", "unknown"):
         return f"send_{send_result}", sends, None
@@ -161,6 +179,8 @@ def _run(case, root):
         return result.status, sends, None
     if case == "withdraw-after-send" and not gate.revoke(scope=_SCOPE, revision=1):
         raise RuntimeError("Fixture withdrawal failed.")
+    if case == "reselect-after-send":
+        selection = "selection-2"
 
     def publish(_, reply):
         visible.append(reply.decode("utf-8"))

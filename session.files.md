@@ -4,6 +4,27 @@
 
 No pending copy paths.
 
+## 2026-12-15 — M13 audience binding
+
+WSL baseline e62b0c3. 47 provider-free checks and 10 disposable pseudo-terminal cases passed. Roger's four original cases passed separately. No live or installed use. Exact slice hashes (manifest excluded):
+
+```text
+434b9144e704c28c80f858fbf1fea5c89990f46d8b9302230140d921d318751a pipeline/memory_local_owner.py
+8c6b4977ad863f5b74727b17cd85c2dd569bb006f460a3edaf4a8d654ffd356d tests/test_memory_local_owner.py
+e860e647ff48923a9202ae92e549b975684f4704fbb884d5220998f9d854cd15 pipeline/memory_disclosure_gate.py
+55fa444b2e0258fd417c3c1b4ea82ad873b93e6961c42a36a6476aa3513e967d scripts/protected_recall_rehearsal.py
+321695637efea967fc55736eca56b92db4ccb1b5ed6f1c235c3cb225d2e5c477 tests/test_memory_disclosure_gate.py
+6ffbd71e05811b2e4d30940cf5cd974114e4d741fd302ac55338f195cf908ea6 tests/test_protected_recall_rehearsal.py
+82e75fc36bede666121f2854580ecfe6dd359df14314dd23eb80823c3120c077 docs/memory-disclosure-ordering.md
+a7db7d78e2bcb7a677db3dda418087ad2a7e905d1c3bc3a03088cc077bca20fd docs/COMMANDS.md
+af65d151246abf039aa0b01184135ee419485e1fbdf760db47a233b49b0617cc AGENTS.md
+ab23618212e936f36ffc68220bc0db73ac5dcc44739afbefc6c5809bfb3b46a5 starfur.context.md
+41729403333091e98799b3e910d7c70f426455a9b70f2f02e8895a3116875487 user.smokes.md
+6fb1cc276ac0cac80d680079f98b1b5ae8290d3fd56bbe5b4c53f28ca6dc871f ROADMAP.inclusive.md
+2b051c9147f595d04c25542cc8250724bc9ca22f22616823a0efe2856f0e9070 next.steps.md
+9a854defd83e7b3192177d20e91c00515f0d27af3dad643e7f4056ecbd44adc0 CHANGELOG.md
+```
+
 ## 2026-12-13 — M13 verification
 
 WSL baseline e13c7fd. 33 provider-free tests passed; five WSL pseudo-terminal cases passed. M13 remains open. Exact slice hashes (manifest excluded):

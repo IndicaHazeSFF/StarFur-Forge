@@ -25,10 +25,15 @@ class Disclosure:
     revision: int
     route: str
     body_digest: str = field(repr=False)
+    audience: str = field(repr=False)
 
 
 def _key(value):
     return type(value) is str and _KEY.fullmatch(value) is not None
+
+
+def _digest(value):
+    return type(value) is str and _DIGEST.fullmatch(value) is not None
 
 
 def _valid(request):
@@ -36,13 +41,14 @@ def _valid(request):
         type(request) is Disclosure
         and all(_key(v) for v in (request.request_id, request.scope, request.route))
         and type(request.revision) is int and 0 < request.revision < (1 << 63) - 1
-        and type(request.body_digest) is str and _DIGEST.fullmatch(request.body_digest) is not None
+        and _digest(request.body_digest) and _digest(request.audience)
     )
 
 
 class DisposableDisclosureGate:
-    def __init__(self, connect):
+    def __init__(self, connect, *, current_audience):
         self._connect = connect
+        self._current_audience = current_audience
 
     @contextmanager
     def _locked(self):
@@ -50,30 +56,35 @@ class DisposableDisclosureGate:
             db.execute("BEGIN IMMEDIATE")
             yield db
 
-    def initialize_fixture(self, scope, route):
+    def initialize_fixture(self, scope, route, *, audience):
         """Explicit initialization for a fresh disposable database only."""
-        if not _key(scope) or not _key(route):
-            raise ValueError("invalid fixture scope or route")
+        if not _key(scope) or not _key(route) or not _digest(audience):
+            raise ValueError("invalid fixture scope, route or audience")
         with self._locked() as db:
-            db.execute("CREATE TABLE policy (scope TEXT, revision INTEGER, route TEXT, active INTEGER)")
-            db.execute("INSERT INTO policy VALUES (?, 1, ?, 1)", (scope, route))
+            db.execute("CREATE TABLE policy (scope TEXT, revision INTEGER, route TEXT, active INTEGER, audience TEXT NOT NULL)")
+            db.execute("INSERT INTO policy VALUES (?, 1, ?, 1, ?)", (scope, route, audience))
             db.execute("""CREATE TABLE receipt (
                 id TEXT PRIMARY KEY, scope TEXT, revision INTEGER, route TEXT, digest TEXT,
-                sent INTEGER NOT NULL, release_claimed INTEGER NOT NULL
+                audience TEXT NOT NULL, sent INTEGER NOT NULL, release_claimed INTEGER NOT NULL
             )""")
 
-    @staticmethod
-    def _current(db, request):
-        return db.execute("SELECT scope, revision, route, active FROM policy").fetchall() == [
-            (request.scope, request.revision, request.route, 1),
+    def _current(self, db, request):
+        # Trusted current observation, never copied from the pending request.
+        # All changes to the audience must be serialized by the same gate.
+        observed = self._current_audience()
+        if not _digest(observed) or observed != request.audience:
+            return False
+        return db.execute("SELECT scope, revision, route, active, audience FROM policy").fetchmany(2) == [
+            (request.scope, request.revision, request.route, 1, request.audience),
         ]
 
     @staticmethod
     def _bound_receipt(db, request):
         return db.execute(
             """SELECT sent, release_claimed FROM receipt WHERE id=? AND scope=?
-               AND revision=? AND route=? AND digest=?""",
-            (request.request_id, request.scope, request.revision, request.route, request.body_digest),
+               AND revision=? AND route=? AND digest=? AND audience=?""",
+            (request.request_id, request.scope, request.revision, request.route,
+             request.body_digest, request.audience),
         ).fetchone()
 
     def revoke(self, *, scope, revision):
@@ -121,11 +132,12 @@ class DisposableDisclosureGate:
                 if not self._current(db, request):
                     return "denied"
                 db.execute(
-                    "INSERT INTO receipt VALUES (?, ?, ?, ?, ?, 0, 0)",
-                    (request.request_id, request.scope, request.revision, request.route, request.body_digest),
+                    "INSERT INTO receipt VALUES (?, ?, ?, ?, ?, ?, 0, 0)",
+                    (request.request_id, request.scope, request.revision, request.route,
+                     request.body_digest, request.audience),
                 )
             with self._locked() as db:
-                if not self._current(db, request):
+                if not self._current(db, request) or self._bound_receipt(db, request) != (0, 0):
                     return "denied"
                 attempted = True
                 if emit(request, body) is not True:
@@ -151,7 +163,7 @@ class DisposableDisclosureGate:
                     return "denied"
                 db.execute("UPDATE receipt SET release_claimed=1 WHERE id=?", (request.request_id,))
             with self._locked() as db:
-                if not self._current(db, request):
+                if not self._current(db, request) or self._bound_receipt(db, request) != (1, 1):
                     return "denied"
                 attempted = True
                 if publish(request, complete_reply) is not True:

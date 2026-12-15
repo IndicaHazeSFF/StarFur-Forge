@@ -7,6 +7,21 @@ from scripts import protected_recall_rehearsal as rehearsal
 
 
 class ProtectedRecallRehearsalTests(unittest.TestCase):
+    def test_chat_persona_and_return_to_same_persona_cannot_inherit_reply(self):
+        for case, status, sends in (
+            ("chat-swap", "send_denied", 0),
+            ("persona-swap", "send_denied", 0),
+            ("reselect-after-send", "release_denied", 1),
+        ):
+            with self.subTest(case=case):
+                output = []
+                self.assertEqual(rehearsal.run_rehearsal(case, output.append), 0)
+                self.assertEqual(output, [
+                    "Disposable protected recall rehearsal. Fictional data and fake transport only.",
+                    f"Case: {case} | Outcome: {status} | Fake submissions: {sends}",
+                    "No protected reply displayed.",
+                ])
+
     def test_then_now_and_refusals_through_exact_fake_gate(self):
         for case, expected in rehearsal._CASES.items():
             with self.subTest(case=case):

@@ -1,6 +1,8 @@
 # Temporary operator smoke handoff
 
-**PENDING (M13): disposable protected recall terminal rehearsal.** Follow [the four WSL commands](docs/COMMANDS.md#disposable-protected-recall-rehearsal). Confirm the changed fictional reading, then zero sends on early withdrawal and no protected reply on late withdrawal. All output must be labeled fictional/fake. WSL automated and pseudo-terminal checks passed; operator review, native acceptance and bounded real-transport proof are separate. This smoke does not authorize installed access or a live request.
+**PASS (Roger, recorded 2026-12-15): M13 disposable WSL terminal rehearsal.** [Four commands](docs/COMMANDS.md#disposable-protected-recall-rehearsal) on the original fixture: then/now each completed once with different readings; withdrawn denied before sending (0); withdraw-after-send denied release (1). Both denials suppressed the reply. Fictional data and fake transport only. The subsequent audience-binding revision passed automated checks, not a new human review.
+
+**PENDING (M13):** separate native acceptance, bounded real transport and live/owner acceptance. Do not run against installed memory or request live protected generation. No further operator step for the fake WSL cases right now.
 
 **PASS (2026-12-04, Roger-confirmed): synthetic timeline dispatcher.** Roger reported successful timeline status after confirming and refusal on replay. The [terminal procedure](docs/COMMANDS.md#synthetic-timeline-review-developer-smoke) uses in-memory SQLite only; no key, service, model, or real memory is needed. This is not production persistence acceptance.
 

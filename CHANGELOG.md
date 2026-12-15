@@ -1,3 +1,7 @@
+## 2026-12-15 - Bind disposable recall to one chat and persona selection
+
+- Recorded Roger's four-case WSL pass. Added audience checks to the fake send/release fixture, including same-persona reselection and receipt substitution. 47 focused WSL tests and ten pseudo-terminal cases passed. M17 tracks ordinary chat isolation; no installed or live disclosure enabled.
+
 ## 2026-12-13 - Rehearse protected recall in a disposable terminal
 
 - Added an explicit terminal-only fake-transport rehearsal combining exact route, scope, ordered send and complete reply publication. WSL automated and pseudo-terminal checks passed. Native, operator and live transport gates remain open.

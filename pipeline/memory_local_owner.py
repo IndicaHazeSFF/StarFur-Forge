@@ -6,6 +6,8 @@ timeline policy, register ingress or grant permission to open a store.
 """
 
 from dataclasses import dataclass
+from hashlib import sha256
+import json
 import re
 
 
@@ -123,3 +125,21 @@ def enrollment_session_current(bound, current, proof):
         and bound.identity == current.identity == proof.identity
         and bound.enrollment_revision == current.revision and bound.session == proof.session
     )
+
+
+def recall_audience_key(bound, current, proof, *, persona, selection):
+    """Bind an attested session to one Core selection, not a client credential.
+
+    The selection must be freshly issued even when returning to a persona.
+    A caller still needs independent current policy, scope and route checks.
+    """
+    if not (enrollment_session_current(bound, current, proof)
+            and _id(persona) and _id(selection)):
+        return None
+    owner = bound.identity
+    parts = (
+        "historical-recall:v1", owner.platform, owner.account_namespace, owner.account,
+        owner.installation, owner.store, bound.enrollment_revision, bound.session,
+        persona, selection,
+    )
+    return sha256(json.dumps(parts, separators=(",", ":")).encode("ascii")).hexdigest()

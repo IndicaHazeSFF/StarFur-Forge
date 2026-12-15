@@ -24,6 +24,8 @@
 
 ## Core contracts and handoff
 
+- Private conversation content and its derivatives are confined to the originating owner, chat and persona by default. Only explicit, currently authorized memory access may carry selected evidence elsewhere. A shared domain, bearer, matching name or conversation ID alone is never permission. Treat unverified legacy paths as gaps, not assurances. Roger delegates conservative security decisions: explain what changed and why as you act and record the tradeoff. This does not open installed, live, private-data or platform gates.
+
 - The apartment sends its bearer only to the fixed same-origin snapshot and Ambient Presence routes; redirects are refused. Only the separate authenticated direct-loopback POST may activate presence for the existing session and current persona selection. The selection ID is not authority; snapshot reads never activate or apply cues.
 - The public Murr sprite URL serves only the pinned bundled PNG. A manifest is not permission to publish custom art.
 - `pipeline/resident_routine.py` previews authored visual cues from supplied state and step only. It has no action, timing, persistence, permission or scheduler authority; explicit resident actions take precedence.

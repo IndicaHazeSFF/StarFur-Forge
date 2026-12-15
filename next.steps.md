@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M13 operator/transport gate**, review the disposable terminal smoke; prove a real bounded sender separately. The WSL disposable rehearsal passed. No installed protected recall activation. Video only: start in chat; apartment remains the first product milestone.
+**Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
 **Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
 
@@ -15,7 +15,7 @@
 ## Live authorizations, blockers and checks — never rotate out
 
 - **Approved recovery policy:** a retained backup may contain forgotten bytes. Before use reapply current tombstones; without verified current authority and completeness keep it diagnostic-only. Explicit removal stays separate. Installed activation remains closed.
-- **M13 gate:** Roger approved the default-off disposable rehearsal, now verified automatically and with a WSL pseudo-terminal. Operator check recorded in user.smokes.md. Live protected requests stay disabled until a real adapter attests exact local peer/model, bounded actual emission and revocation; no installed data, real enrollment or migration. Native and live acceptance are still separate.
+- **M13 gate:** Roger passed the four original WSL rehearsal cases. The subsequent audience-binding checks passed 47 focused tests and ten fake terminal cases. Live protected requests stay disabled until a real adapter proves exact local peer/model, bounded actual emission, reply binding, publication and revocation. No installed data, real enrollment or migration. Native and live acceptance are separate.
 - **Installed authority limit:** no installed enrollment, schema enablement, migration or writer routing without separate approval. Future tests may use only provider-free, disposable writer paths. Prompt prose and shared-API commands cannot confer authority.
 
 Later memory acceptance: [three separate proofs](docs/living-memory.md#three-separate-proofs-knowledge-skill-and-continuity) and the [brass-key restart test](docs/living-memory.md#the-brass-key-test-one-world-different-witnesses). No private novel is needed.
