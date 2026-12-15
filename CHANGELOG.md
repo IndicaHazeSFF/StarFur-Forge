@@ -1,3 +1,7 @@
+## 2026-12-15 - Clear outgoing chat diagnostics on context switches
+
+- M17a: a fictional marker survived in CLI debug traces across six persona, roleplay and adventure transitions. All six now drop the trace and prior stats, including when returning to the same persona. Only ephemeral chat state is cleared; no saved records changed. 105 focused WSL tests passed; full discovery ran 1,975 with two skips. Shared-domain access and API audience isolation remain open.
+
 ## 2026-12-15 - Bind disposable recall to one chat and persona selection
 
 - Recorded Roger's four-case WSL pass. Added audience checks to the fake send/release fixture, including same-persona reselection and receipt substitution. 47 focused WSL tests and ten pseudo-terminal cases passed. M17 tracks ordinary chat isolation; no installed or live disclosure enabled.

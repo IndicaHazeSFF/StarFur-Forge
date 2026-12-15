@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from pipeline import db
 from pipeline.assistant import AssistantConfig, AssistantSession
+from pipeline.persona_registry import PersonaRegistry, load_persona_package
 
 
 class MemorySessionReplayTests(unittest.TestCase):
@@ -113,3 +114,58 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.reader.resident_selection_id = "replacement"
         self.reader.context_stats()
         self.assertNotIn(self.MARKER, self.rendered(self.reader.messages))
+
+    def test_scope_switch_drops_prior_trace_replay_and_previews_in_only_that_chat(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="sf-m17-")))
+        packages = []
+        for name in ("murr", "nova"):
+            path = root / (name + ".md")
+            path.write_text(f"# {name.title()} Persona\n\nFixture.", encoding="utf-8")
+            packages.append(load_persona_package(path))
+        session = AssistantSession(
+            self.config, packages[0], persona_registry=PersonaRegistry(tuple(packages)),
+            chat=self.fake_chat, policy="Synthetic fixture only", debug_level="trace",
+            memory_creator=self.reject_unexpected_call, proposal_creator=self.reject_unexpected_call,
+        )
+        self.assertIn("Created adventure workspace", session.respond("adventure create Boundary"))
+        other_trace = self.reader.trace.render()
+        other_history = deepcopy(self.reader.messages)
+        for command, expected in (
+            ("persona use nova", "Active persona set to: nova"),
+            ("persona use murr", "Active persona set to: murr"),
+            ("roleplay begin", "Roleplay mode started"),
+            ("roleplay end", "Roleplay mode ended"),
+            ("adventure load Boundary", "Adventure workspace loaded"),
+            ("adventure unload", "Adventure workspace unloaded"),
+        ):
+            with self.subTest(command=command):
+                self.replies.append("Reply " + self.MARKER)
+                session.respond("An ordinary phrase: " + self.MARKER)
+                self.assertIn(self.MARKER, session.trace.render())
+                self.assertIn(self.MARKER, repr(session._replay_marks))
+                session.proposals.append({"summary": self.MARKER})
+                calls = len(self.requests)
+                self.assertIn(expected, session.respond(command))
+                self.assertEqual(len(self.requests), calls)
+                emitted = []
+                session.trace.emit(emitted.append)
+                self.assertNotIn(self.MARKER, repr((emitted, session.trace.events)))
+                self.assertEqual(session.context_stats(), "No turn diagnostics are available yet.")
+                self.assertEqual(session.messages, [])
+                self.assertEqual(session._replay_marks, [])
+                self.assertEqual(session.proposals, [])
+                self.assertEqual(session.last_memory_ids, [])
+                self.assertFalse(session._replay_selection_invalidated)
+                self.replies.append("Next reply.")
+                session.respond(self.FOLLOW_UP)
+                self.assertNotIn(self.MARKER, self.rendered(self.requests[-1]))
+                self.assertEqual(self.reader.messages, other_history)
+                self.assertEqual(self.reader.trace.render(), other_trace)
+
+    def test_failed_transition_does_not_erase_current_conversation(self):
+        before = deepcopy(self.reader.messages)
+        self.assertIn("not active", self.reader.respond("roleplay end"))
+        self.assertEqual(self.reader.messages, before)
+        self.replies.append("Same audience.")
+        self.reader.respond(self.FOLLOW_UP)
+        self.assert_neutral_history(self.requests[-1])

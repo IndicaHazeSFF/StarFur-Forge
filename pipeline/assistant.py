@@ -529,6 +529,19 @@ class AssistantSession:
         self.trace = RetrievalTrace(self.debug_level)
         self._diagnostic_evidence = ()
 
+    def _clear_conversation_context(self):
+        """Discard only this session's outgoing chat view on a scope switch."""
+        self.messages.clear()
+        self._replay_marks.clear()
+        self._clear_replay_diagnostics()
+        # Even the existence of a previous selection is audience-local.
+        self._replay_selection_invalidated = False
+        self._pending_bulk_proposal_ids = None
+        self.proposals.clear()  # CLI preview cache, not the durable proposal store.
+        self._turn_started_at = None
+        self._generation_started_at = None
+        self._first_token_seconds = None
+
     def _revalidate_replay(self):
         """Drop affected replay before request assembly or diagnostic rendering.
 
@@ -1622,10 +1635,7 @@ class AssistantSession:
         self.persona_runtime_state = runtime
         self.persona_state = runtime.persona_state
         self.persona_development_state = runtime.development_state
-        self.messages.clear()
-        self.last_memory_ids = []
-        self._pending_bulk_proposal_ids = None
-        self.last_turn_diagnostics = None
+        self._clear_conversation_context()
         self.trace.record("persona_selected", persona_id=package.persona_id)
         return f"Active persona set to: {package.persona_id}. Recent conversation context was cleared."
 
@@ -1685,8 +1695,7 @@ class AssistantSession:
         self.roleplay_state = state
         self._roleplay_adventure_id = adventure_id if state.active else None
         self._story_session_generation += 1
-        self.messages.clear()
-        self.last_memory_ids = []
+        self._clear_conversation_context()
 
     def _has_active_adventure_roleplay_binding(self):
         """Return whether the mounted workspace owns this roleplay session.
@@ -1801,9 +1810,7 @@ class AssistantSession:
         self.last_adventure_participant_action_generation = None
         self._participant_action_turn_index = 0
         self._participant_action_history = {}
-        self.messages.clear()
-        self.last_memory_ids = []
-        self.last_turn_diagnostics = None
+        self._clear_conversation_context()
         self.last_adventure_turn_generation = None
         self.last_adventure_turn_mutation_generation = None
         self.last_adventure_turn_resource_generation = None
@@ -2367,10 +2374,6 @@ class AssistantSession:
         title = self.adventure_session.record.title if self.adventure_session.active else None
         if self.adventure_session.active:
             self._set_adventure_session(self.adventure_session.unmount())
-        else:
-            self.messages.clear()
-            self.last_memory_ids = []
-            self.last_turn_diagnostics = None
         self._set_roleplay_state(self.roleplay_state.end())
         label = f": {title}" if title else ""
         return f"Adventure session ended{label}. Stored events were preserved; no workspace was deleted or archived."

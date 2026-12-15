@@ -4,6 +4,18 @@
 
 No pending copy paths.
 
+## 2026-12-15 — M17a outgoing session cleanup
+
+WSL baseline 1338806. Six before/after trace checks, 105 focused tests passed; full discovery ran 1,975 with two skips. M17 remains open. Exact slice hashes (manifest excluded):
+
+```text
+1dc5084531ba562ec6c596bfc20a59accccc0023a1145a252c83198b56024e18 pipeline/assistant.py
+bb1de720d07555f019a970938f9ab953ea383af8330fab510266fdfb31967669 tests/test_memory_session_replay.py
+dd61d5cc84ab6c39609087ca6edffa95aa9fe27f0de2612ad44db47cc59e8938 docs/COMMANDS.md
+2e1c52ee86ab69e8fea70b65bc1867fa66ddd3d4da583d8443dea198c21f7c6c next.steps.md
+ec5e815aa77da877b79eebcf29d35d1fd3e2877b7587f61268167e5445a5fcba CHANGELOG.md
+```
+
 ## 2026-12-15 — M13 audience binding
 
 WSL baseline e62b0c3. 47 provider-free checks and 10 disposable pseudo-terminal cases passed. Roger's four original cases passed separately. No live or installed use. Exact slice hashes (manifest excluded):

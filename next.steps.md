@@ -4,13 +4,13 @@
 
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
-**Checkpoint:** Latest full WSL discovery passed: 1,924 tests ran, with one skipped. This closes the ten-check verification cadence; future verified slices get individual subsystem-prefixed furry commits. C8l stays parked.
+**Checkpoint:** M17a cleared outgoing in-memory diagnostics and preview state on persona, roleplay and adventure context transitions. Six synthetic traces reproduced before and were absent after. WSL discovery: 1,975 ran, two skipped. Next: characterize API session reuse and domain-scoped command/retrieval visibility with disposable markers. An API key or conversation label is not a private audience. Do not grant implicit legacy access or break ordinary client continuity silently. C8l stays parked.
 
 **Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, two-part Friday **pass**, raw no-history **miss**, and the separate guarded no-history **provider-free pass** (local refusal, no request). Next: operator review of the recording flow; label the deterministic refusal separately from live model dialogue. Installed memory and hosted providers remain outside this gate.
 
 **Installed security gate remains open:** review actual local owner enrollment and policy-versus-submission ordering before any installed reappraisal wiring. The standalone [synthetic terminal demo](docs/COMMANDS.md#synthetic-reappraisal-demo) is implemented; it uses a fake transport.
 
-**Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). The earlier test showed assistant history can replay retrieved evidence after removal; installed replay has not changed. The fixture returns the visible reply while testing the stricter rule.
+**Replay decision:** Roger approved unconditional withholding of evidence-bearing exchanges in the [synthetic prototype](docs/memory-reuse.plan.md). Ordinary canonical replay now revalidates evidence under M04; that does not authenticate a client, erase already printed output or serialize a real provider send against withdrawal.
 
 ## Live authorizations, blockers and checks — never rotate out
 
@@ -36,6 +36,7 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 ## Verification and backup — never clear on recap rotation
 
 - Historical ten-check batch: `c598d76f042bfc2231228ada13432963e42d9b83` verified on WSL and GitHub main. The later audit and roadmap adoption are local work; use the active unbacked list before any authorized push.
+- M13 disposable audience binding: WSL local commit `1338806`. M17a follows locally; no push authorized this cycle.
 - Cleanup commit `52f8329de0cbcb3b701b9d602ba8dd77e70254bc` verified on WSL and GitHub main. Windows `starfur.rar` restored and matched 10,282 file hashes; it stays private and ignored. Windows and WSL cleanup passed 12 tests each.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 

@@ -477,9 +477,13 @@ Configured persona packages can be inspected and switched for the current sessio
 
     persona assets
 
-Switching clears only the current session's recent conversation context so one
-persona does not inherit another's in-progress chat. It does not modify shared
+Switching clears this session's recent messages, replay bookkeeping, turn
+diagnostics, debug trace and temporary proposal previews. Starting or ending
+roleplay and replacing the mounted adventure context clear the same chat view.
+This does not erase previous terminal output or modify stored proposals, shared
 assistant memories, providers, tools, permissions, or the configuration file.
+Persona selection and conversation IDs are not access controls. Do not share
+one API credential or memory domain between people expecting private chats.
 The stock configuration includes `murr` (the startup persona), `neutral`, and
 `nova`. `persona inspect` is read-only: it displays bounded runtime metadata
 and persona-local development counts, never the full prompt or raw learning
