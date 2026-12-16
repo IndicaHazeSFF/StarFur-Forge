@@ -4793,7 +4793,42 @@ class AssistantSession:
             open_reply=open_reply, selection_is_current=selection_is_current,
         )
 
+    def _shared_chat(self, user_text, external_document_context):
+        """One unowned request: build from an allowlist, never a filtered private plan."""
+        plan = self.context_manager.build_chat(
+            persona_text=self.persona.render_prompt(),
+            policy_text=self.policy,
+            recent_messages=(),
+            retrieved_memories=(),
+            capabilities=(self.capability_manifest.select_for_query(user_text)
+                          if self.capability_manifest is not None else ()),
+            external_document_context=external_document_context,
+            user_text=user_text,
+        )
+        # The route executor writes to per-turn scratch state even on failure.
+        # Do not accumulate it or attach it to another channel's diagnostics.
+        routes = self._current_task_routes
+        started, first = self._generation_started_at, self._first_token_seconds
+        self._current_task_routes = []
+        self._generation_started_at = self._first_token_seconds = None
+        try:
+            content = self._chat_complete(plan.model_messages()).strip()
+            if not content:
+                raise RuntimeError("Assistant model returned empty content.")
+            return content
+        finally:
+            self._current_task_routes = routes
+            self._generation_started_at, self._first_token_seconds = started, first
+
+    def respond_shared(self, user_text, *, external_document_context=None):
+        """Shared ingress: conversation labels cannot authorize private context."""
+        return self._respond(user_text, external_document_context=external_document_context, shared=True)
+
     def respond(self, user_text, *, external_document_context=None):
+        """In-process legacy session. External chat must enter through respond_shared."""
+        return self._respond(user_text, external_document_context=external_document_context, shared=False)
+
+    def _respond(self, user_text, *, external_document_context, shared):
         # Deterministic commands finish normally; a provider call replaces this
         # with its actual reported reason or None when no reason is supplied.
         self.last_chat_finish_reason = "stop"
@@ -4804,33 +4839,35 @@ class AssistantSession:
             return MIXED_CONTROL_INPUT_GUIDANCE
         if is_memory_control(user_text) or is_memory_explanation(user_text):
             return PRIVATE_MEMORY_DENIAL
-        self._revalidate_replay()
+        if not shared:
+            self._revalidate_replay()
         if is_context_stats_request(user_text):
-            return self.context_stats()
+            return "No turn diagnostics are available for shared chat." if shared else self.context_stats()
         if detect_casual_roleplay_start(user_text):
             result = self.roleplay_begin()
-            self.trace.record("roleplay_start", source="casual_explicit_phrase")
+            if not shared:
+                self.trace.record("roleplay_start", source="casual_explicit_phrase")
             return result
         command_result = self.command(user_text)
         if command_result is not None:
-            self.trace.record("command", command=user_text)
+            if not shared:
+                self.trace.record("command", command=user_text)
             return command_result
         direct_help = detect_command_help(user_text)
         if direct_help is not None:
-            self.trace.record("command_help", intent=direct_help.intent, command=user_text)
+            if not shared:
+                self.trace.record("command_help", intent=direct_help.intent, command=user_text)
             return direct_help.render()
         factual_decision = classify_factual_research_request(
             user_text,
             context=FactualResearchContext(
-                roleplay_active=self.roleplay_state.active,
-                adventure_active=self.adventure_session.active,
+                roleplay_active=not shared and self.roleplay_state.active,
+                adventure_active=not shared and self.adventure_session.active,
             ),
         )
         if factual_decision.disposition == "research_required":
-            self.trace.record(
-                "factual_research_required",
-                reason=factual_decision.reason,
-            )
+            if not shared:
+                self.trace.record("factual_research_required", reason=factual_decision.reason)
             return (
                 "That needs verified, source-backed research rather than a model guess. "
                 "Automatic research is not connected to normal chat yet, so I cannot verify it here and "
@@ -4839,6 +4876,8 @@ class AssistantSession:
                 "discovery artifact, explicitly fetch a selected link, then use `tool research` on the "
                 "quarantined source."
             )
+        if shared:
+            return self._shared_chat(user_text, external_document_context)
         previous_memory_ids = list(self.last_memory_ids)
         self._turn_started_at = time.perf_counter()
         plan = self._context_plan(user_text, external_document_context=external_document_context)

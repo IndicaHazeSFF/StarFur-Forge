@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
-from pipeline.assistant import GenerationInterrupted, ProviderCapacityBusyError
+from pipeline.assistant import AssistantSession, GenerationInterrupted, ProviderCapacityBusyError
 from pipeline.command_input import (
     has_ambiguous_multiline_controls, is_context_stats_request, is_memory_control, is_memory_explanation,
 )
@@ -969,6 +969,11 @@ class StarFurHTTPServer(ThreadingHTTPServer):
         self.quiet = quiet
 
 
+class _APIChatSession(AssistantSession):
+    # The compatibility factory also exposes the raw session's respond method.
+    respond = AssistantSession.respond_shared
+
+
 def create_api_session(config_path=None, *, stream=False):
     """Compatibility factory for callers that still need the underlying session."""
     return create_api_application(config_path, stream=stream).session
@@ -980,6 +985,7 @@ def create_api_application(
     """Create the shared assistant application used by the local API server."""
     return create_assistant_application(
         config_path, stream=stream,
+        session_factory=_APIChatSession,
         provider_process_gate_root=provider_process_gate_root,
     )
 

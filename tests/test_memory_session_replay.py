@@ -1,12 +1,13 @@
-"""M04: revoke memory-derived replay at ordinary-session boundaries."""
+"""M04/M17: revalidate local replay and isolate unauthenticated shared turns."""
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from pipeline import db
-from pipeline.api import StarFurAPI
+from pipeline.api import StarFurAPI, create_api_session
 from pipeline.application import AssistantApplication
 from pipeline.command_input import PRIVATE_MEMORY_DENIAL
 from pipeline.assistant import AssistantConfig, AssistantSession
@@ -99,6 +100,112 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assertEqual(db.get_assistant_memory(key)["status"], "active")
         self.assertEqual(len(self.requests), 1)  # setUp only
         self.assertEqual(self.controller.messages, [])
+
+    def test_shared_requests_never_select_legacy_rows_or_replay_by_label(self):
+        key = db.create_assistant_memory(
+            "StarFur", "project_context", "StarFur fixture phrase is " + self.MARKER,
+        )
+        neighbor = db.create_assistant_memory("Other", "project_context", "copperviolet")
+        db.create_assistant_memory_association(key, neighbor, "related", strength=1.0)
+        question = "What is the StarFur fixture phrase?"
+        self.replies.append("Local echo " + self.MARKER)
+        local = AssistantApplication(self.reader)
+        local.respond(question, trusted_local_control=True)
+        local_request = self.rendered(self.requests[-1])
+        self.assertIn(self.MARKER, local_request)
+        self.assertIn("copperviolet", local_request)
+        history = deepcopy(self.reader.messages)
+        diagnostics = self.reader.context_stats()
+        trace = self.reader.trace.render()
+        root = self.config.persona_path.parent
+        packages = []
+        for name in ("murr", "nova"):
+            path = root / (name + ".md")
+            path.write_text(f"# {name.title()} Persona\n\nFixture.", encoding="utf-8")
+            packages.append(load_persona_package(path))
+
+        def fresh():
+            return AssistantSession(
+                replace(self.config, memory_policy="review"), packages[0],
+                persona_registry=PersonaRegistry(tuple(packages)), chat=self.fake_chat,
+                policy="Fixture", debug_level="trace", proposal_creator=self.reject_unexpected_call,
+            )
+
+        with patch.object(AssistantSession, "_retrieve_shared_memories", side_effect=self.reject_unexpected_call), \
+                patch.object(AssistantSession, "_revalidate_replay", side_effect=self.reject_unexpected_call), \
+                patch("pipeline.assistant.select_persona_attention", side_effect=self.reject_unexpected_call), \
+                patch.object(AssistantSession, "_proposal") as proposal:
+            for default in (self.reader, fresh()):  # existing private slot, then a restart
+                app = AssistantApplication(default, session_factory=fresh)
+                api = StarFurAPI(app, api_key="fixture")
+                for label in (None, "chat-a", "chat-b", "chat-a"):
+                    for persona in (None, "nova", "murr") if label else (None,):
+                        with self.subTest(label=label, persona=persona):
+                            if persona:
+                                self.assertIn(persona, app.respond("persona use " + persona, conversation_id=label))
+                            for prompt in (question, "My StarFur preference is lavender.", self.FOLLOW_UP):
+                                self.replies.append("unretained reply")
+                                result = api.complete({
+                                    "messages": [{"role": "user", "content": prompt}],
+                                    "trusted_local_control": True, "conversation_id": label,
+                                })
+                                self.assertEqual(result["content"], "unretained reply")
+                                messages = self.requests[-1]
+                                self.assertEqual([m["role"] for m in messages], ["system", "user"])
+                                self.assertEqual(messages[-1]["content"], prompt)
+                                for forbidden in (self.MARKER, "copperviolet", self.NEUTRAL, "unretained reply"):
+                                    self.assertNotIn(forbidden, self.rendered(messages))
+                            self.assertIn("No turn diagnostics", app.respond("context stats", conversation_id=label))
+                            session = app._session_for(label)
+                            self.assertNotIn("lavender", session.trace.render())
+                            if session is not self.reader:
+                                self.assertEqual((session.messages, session.proposals, session.last_memory_ids), ([], [], []))
+                                self.assertIsNone(session.last_turn_diagnostics)
+            proposal.assert_not_called()
+        self.assertEqual(self.reader.messages, history)
+        self.assertEqual(self.reader.trace.render(), trace)
+        self.assertEqual(self.reader.context_stats(), diagnostics)
+        self.assertEqual(db.list_assistant_memory_proposals(), [])
+
+    def test_shared_stream_never_inherits_operator_writer_or_keeps_failed_reply(self):
+        terminal, received = [], []
+
+        def chat(**kwargs):
+            self.requests.append(deepcopy(kwargs["messages"]))
+            if not kwargs.get("stream"):
+                return {"message": {"content": "single"}}
+            def chunks():
+                yield {"message": {"content": self.MARKER}}
+                raise KeyboardInterrupt()
+            return chunks()
+
+        from pipeline.assistant import GenerationInterrupted
+        session = self.session(chat)
+        session.stream, session.stream_writer = True, terminal.append
+        app = AssistantApplication(session)
+        self.assertEqual(app.respond("Hello."), "single")
+        with self.assertRaises(GenerationInterrupted):
+            app.respond("The fixture is private.", stream_writer=received.append)
+        self.assertEqual(received, [self.MARKER])
+        self.assertEqual(app.respond(self.FOLLOW_UP), "single")
+        self.assertNotIn(self.MARKER, self.rendered(self.requests[-1]))
+        self.assertEqual(terminal, [])
+        self.assertTrue(session.stream)
+        self.assertEqual(session.stream_writer, terminal.append)
+        self.assertEqual(session._current_task_routes, [])
+        self.assertEqual(session.messages, [])
+        self.assertNotIn(self.MARKER, session.trace.render())
+
+    def test_compatibility_api_session_does_not_fall_back_to_private_chat(self):
+        self.config.persona_path.write_text("# Murr Persona\n\nFixture.", encoding="utf-8")
+        with patch("pipeline.application.load_config", return_value=self.config), \
+                patch("pipeline.application.load_policy", return_value="Fixture"), \
+                patch.object(AssistantSession, "_context_plan", side_effect=self.reject_unexpected_call), \
+                patch.object(AssistantSession, "_chat_complete", return_value="fixture") as complete:
+            session = create_api_session()
+            self.assertEqual(session.respond("Hello."), "fixture")
+            self.assertEqual(session.messages, [])
+            complete.assert_called_once()
 
     def test_forget_withholds_prior_echo_but_keeps_independent_history(self):
         key = self.seed_echo()

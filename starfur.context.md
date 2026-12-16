@@ -159,11 +159,11 @@ This reconstruction did not open any production database, adventure workspace, p
 ### Normal resident chat
 
 1. CLI/API enters `AssistantApplication.respond_completion()` with a selected ephemeral session. Per-session locking and request-scoped streaming protect response metadata.
-2. Whole-message framing, pending confirmation, exact commands/help/introspection and Core namespace handling precede generation. Shared chat/API cannot assert trusted-local tool authority.
-3. `AssistantSession.respond()` applies the narrow factual-research classifier. `research_required` returns a deterministic notice; it does not launch research, retrieve memory or ask a model to guess. Unclassified chat is not thereby proven grounded.
-4. The session invokes its retriever; active same-domain memories and one-hop association results pass persona scope/confidence filtering. `ContextManager` assembles policy, persona/behavior, bounded recent history, selected facts/details and any separately authorized document/adventure context.
+2. Framing, local confirmations, commands and help precede generation. Shared chat cannot claim operator rights. Conversational memory explanations are disconnected.
+3. The narrow factual-research classifier can return a deterministic notice without generation. Unclassified chat is not thereby proven grounded.
+4. Shared ordinary requests require `respond_shared`: one turn, authored persona, policy, selected capabilities and optional explicit reviewed document context only. No session replay, implicit memory, derived attention, story context, automatic proposals or shared turn diagnostics. Explicit controls and document review are separate surfaces. The local legacy path still retrieves same-domain facts and one-hop associations under persona scope/confidence filters and uses bounded recent history. These filters are not private audience grants.
 5. Task routing, Focus Mode and provider capacity gate the adapter call. Core consumes completion text and closed finish metadata, not provider reasoning/tool payloads. Stream failure/interruption does not commit a partial turn; a reported output limit skips proposal extraction.
-6. A completed reply enters bounded session history. Eligible user observations may produce validated **pending** memory proposals through the configured writer; the assistant reply is not factual evidence. Nothing is automatically approved as canonical memory.
+6. On the local legacy path only, a completed reply enters bounded session history. Eligible user observations may produce validated **pending** memory proposals through the configured writer; the assistant reply is not factual evidence. Nothing is automatically approved as canonical memory.
 
 ### Memory proposal and correction
 

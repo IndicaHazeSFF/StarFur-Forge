@@ -689,7 +689,7 @@ dismissed candidate cannot be selected again through a different spelling.
 
     {"review_id":"DR-...","query":"What graphics card is in the desktop?","limit":1}
 
-To attach a reviewed document only to one chat turn, add the API extension below to the ordinary `/v1/chat/completions` request. StarFur uses the actual latest user message as the lookup query; the extension intentionally does **not** accept raw text or a client-selected query. The selected chunks are rendered as untrusted reference data, are reported in `context stats`, and do not become conversation history or a memory proposal source.
+To attach a reviewed document only to one chat turn, add the API extension below to the ordinary `/v1/chat/completions` request. StarFur uses the actual latest user message as the lookup query; the extension intentionally does **not** accept raw text or a client-selected query. Selected chunks are untrusted reference data sent to the model for that turn. They do not become chat history or an automatic proposal source. Shared chat does not expose turn diagnostics.
 
     {
       "model":"starfur-assistant",
@@ -746,12 +746,19 @@ setup and the smoke test.
 
 ### API conversation isolation
 
-StarFur keeps **ephemeral** chat state separate only when a client supplies a
-stable conversation identifier. This isolates recent conversation context,
-active model selection, last-selected memory references, and pending command
-confirmations. Requests for the same identifier are serialized; different
-identifiers may run concurrently. An in-flight conversation is never evicted
-mid-request. Canonical SQLite/Chroma memory remains shared and domain-scoped.
+Ordinary shared chat is **single-turn**, even with a stable identifier.
+Only the latest user message is used, with authored persona and policy,
+selected capabilities and any explicitly attached reviewed document packet.
+No implicit memory lookup, association expansion, previous exchanges, runtime
+attention, mounted adventure/roleplay context or automatic proposal extraction.
+Shared `context stats` returns an unavailable notice. The local terminal's
+legacy recall and history are separate; they are not private enrollment.
+
+Identifiers still route explicit controls and model/persona selections.
+Requests for the same identifier are serialized; different identifiers may
+run concurrently. An in-flight slot is never evicted mid-request. Explicit
+document review, adventure commands and runtime snapshots have separate
+boundaries. Do not give mutually untrusted users a shared server or key.
 
 For `POST /v1/chat/completions`, StarFur selects the identifier in this order:
 
@@ -1380,9 +1387,9 @@ resume controls will be explicit rather than silently creating another world.
 **Local Assistant CLI only:** explicit `remember:`, `forget:` (including the
 `this:` forms), memory and proposal management, and bulk confirmation operate
 on the operator's legacy domain. These commands do not enroll a private chat
-or grant a persona access. Shared chat/API requests are refused even with
-a conversation ID. Do not use shared chat for private data: automatic recall
-and proposal extraction are separate, still-open isolation work.
+or grant a persona access. Shared chat/API management requests are refused
+even with a conversation ID. Ordinary shared chat also skips automatic recall
+and proposal extraction. These restrictions do not secure other API routes.
 
 Review pending proposals in the local CLI:
 

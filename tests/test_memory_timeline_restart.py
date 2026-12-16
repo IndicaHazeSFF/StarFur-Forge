@@ -236,7 +236,7 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
 
         before = self.path.read_bytes()
         historical, _ = open_app()
-        historical.respond_completion(then)
+        historical.respond_completion(then, trusted_local_control=True)
         monday = requests[-1][0]["content"]
         self.assertIn("Observed event [backup-request]", monday)
         self.assertIn("interpretation [felt-doubted]", monday)
@@ -245,9 +245,9 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
 
         current, session = open_app()
         state_before = (session.persona_state, session.persona_development_state)
-        current.respond_completion(neutral)
+        current.respond_completion(neutral, trusted_local_control=True)
         for _ in range(2):
-            self.assertEqual(current.respond_completion(now).content, reply_echo)
+            self.assertEqual(current.respond_completion(now, trusted_local_control=True).content, reply_echo)
             friday = requests[-1][0]["content"]
             self.assertIn("Observed event [backup-request]", friday)
             self.assertIn("interpretation [appreciates-backup]", friday)
@@ -263,7 +263,7 @@ class GuiBackupReappraisalFixtureTests(unittest.TestCase):
         after_revocation = self.path.read_bytes()
         different_persona, _ = open_app("persona:other")
         for app, question in ((current, later), (different_persona, then)):
-            app.respond_completion(question)
+            app.respond_completion(question, trusted_local_control=True)
             outbound = "\n".join(message["content"] for message in requests[-1])
             for forbidden in ("backup-request", "felt-doubted", "appreciates-backup",
                               "backup-saved-work", "way back",

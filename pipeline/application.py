@@ -497,14 +497,14 @@ class AssistantApplication:
             return self._active_model_for_session(session)
 
     @contextmanager
-    def _streaming(self, session, stream_writer: Callable[[str], None] | None) -> Iterator[None]:
+    def _streaming(self, session, stream_writer: Callable[[str], None] | None, *, shared=False) -> Iterator[None]:
         """Temporarily route one request through a presentation stream writer."""
-        if stream_writer is None:
+        if stream_writer is None and not shared:
             yield
             return
         old_stream = getattr(session, "stream", False)
         old_writer = getattr(session, "stream_writer", None)
-        session.stream = True
+        session.stream = stream_writer is not None
         session.stream_writer = stream_writer
         try:
             yield
@@ -1429,7 +1429,8 @@ class AssistantApplication:
         with self._locked_tool_slot_for(conversation_id) as slot:
             session = slot.session
             session.last_chat_finish_reason = "stop"
-            with self._streaming(session, stream_writer):
+            shared = not local_operator
+            with self._streaming(session, stream_writer, shared=shared):
                 if local_operator and getattr(session, "_pending_bulk_proposal_ids", None) is not None:
                     content = session.local_memory_control(user_text)
                 elif has_ambiguous_multiline_controls(user_text):
@@ -1438,6 +1439,8 @@ class AssistantApplication:
                     content = session.local_memory_control(user_text) if local_operator else PRIVATE_MEMORY_DENIAL
                 elif is_memory_explanation(user_text):
                     content = PRIVATE_MEMORY_DENIAL
+                elif is_context_stats_request(user_text) and shared:
+                    content = "No turn diagnostics are available for shared chat."
                 elif is_context_stats_request(user_text):
                     reader = getattr(session, "context_stats", None)
                     content = reader() if callable(reader) else "Context diagnostics are unavailable for this session."
@@ -1449,10 +1452,15 @@ class AssistantApplication:
                         )
                     else:
                         content = self._local_tool_control(slot, user_text)
-                elif external_document_context is None:
-                    content = session.respond(user_text)
+                elif shared:
+                    # No fallback to an adapter's history-bearing local responder.
+                    responder = getattr(session, "respond_shared", None)
+                    content = (
+                        responder(user_text, external_document_context=external_document_context)
+                        if callable(responder) else "Isolated shared chat is unavailable for this session."
+                    )
                 else:
-                    content = session.respond(user_text, external_document_context=external_document_context)
+                    content = session.respond(user_text)
                 reason = getattr(session, "last_chat_finish_reason", None)
                 return AssistantResponse(
                     content or "", self._active_model_for_session(session),

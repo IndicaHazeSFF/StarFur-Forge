@@ -5,6 +5,8 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
 
 - AGENTS.md
+- tests/test_api.py
+- tests/test_chat_provider.py
 - pipeline/api.py
 - pipeline/command_input.py
 - tests/test_persona_visibility.py

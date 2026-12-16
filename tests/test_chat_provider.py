@@ -375,7 +375,7 @@ class ChatProviderTests(unittest.TestCase):
                 )
                 app = AssistantApplication(session)
                 with self.assertRaises(ProposalGenerationInterrupted):
-                    app.respond("I prefer jasmine rice.")
+                    app.respond("I prefer jasmine rice.", trusted_local_control=True)
                 self.assertEqual(3 if interrupt_repair else 2, len(provider.calls))
                 self.assertEqual([], writes)
                 self.assertEqual([], session.proposals)

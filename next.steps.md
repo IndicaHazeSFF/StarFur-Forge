@@ -4,7 +4,7 @@
 
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
-**Checkpoint:** M17a/b cleared outgoing diagnostics and hid filtered IDs/counts. M17c closes the reproduced cross-session legacy command leak: local operator management only, no conversational explanation dispatch. WSL discovery ran 1,977 with two skips. **Not private chat yet.** Next: use disposable paired chats to characterize implicit domain recall, association expansion, replay, automatic proposals and derived state in actual requests; prevent unauthenticated use without losing separately authorized recall. No API key/label as authority or legacy backfill. C8l stays parked.
+**Checkpoint:** M17a–c cleared outgoing diagnostics, hid filtered identifiers and separated local administration. M17d makes shared ordinary chat single-turn. Terra's four API requests exposed the synthetic marker 4/4 before, 0/4 after. WSL discovery: 1,981 ran, two skipped. **M17 remains open.** Next: provider-free two-persona local terminal characterization (actual requests, replay, proposals, restart and derived state); distinguish operator inspection from permission for implicit recall. Review explicit document, adventure and snapshot surfaces separately. No shared-key enrollment, label authority, legacy backfill or installed M13. C8l stays parked.
 
 **Fundraiser demo gate:** the [demo sprint](docs/fundraiser-demo.sprint.md) records revised Monday **pass**, two-part Friday **pass**, raw no-history **miss**, and the separate guarded no-history **provider-free pass** (local refusal, no request). Next: operator review of the recording flow; label the deterministic refusal separately from live model dialogue. Installed memory and hosted providers remain outside this gate.
 
@@ -36,7 +36,7 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 ## Verification and backup — never clear on recap rotation
 
 - Historical ten-check batch: `c598d76f042bfc2231228ada13432963e42d9b83` verified on WSL and GitHub main. The later audit and roadmap adoption are local work; use the active unbacked list before any authorized push.
-- M13 disposable audience binding: WSL local commit `1338806`. M17a/b: `0e941fa`, `36528de`; M17c follows locally. No push authorized this cycle.
+- M13 disposable audience binding: WSL local commit `1338806`. M17a–c: `0e941fa`, `36528de`, `bf3f214`; M17d follows locally. No push authorized this cycle.
 - Cleanup commit `52f8329de0cbcb3b701b9d602ba8dd77e70254bc` verified on WSL and GitHub main. Windows `starfur.rar` restored and matched 10,282 file hashes; it stays private and ignored. Windows and WSL cleanup passed 12 tests each.
 - Prior cycle closed with 44 successful required runs. [Copy queue and receipts](session.files.md) · [Exact unbacked paths](development.unbacked.md).
 

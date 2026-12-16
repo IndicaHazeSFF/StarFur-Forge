@@ -47,6 +47,9 @@ class FakeConfig:
 
 
 class FakeSession:
+    def respond_shared(self, text, *, external_document_context=None):
+        return self.respond(text)
+
     def __init__(self, config=None, *args, **kwargs):
         self.config = config or FakeConfig()
         self.active_model = "fake:latest"
@@ -768,14 +771,26 @@ class AssistantApplicationTests(unittest.TestCase):
         self.assertIsNone(session.stream_writer)
         self.assertIn("No local tool requests", app.respond("tool list", trusted_local_control=True))
 
+    def test_missing_shared_adapter_never_falls_back_to_local_generation(self):
+        session = FakeSession()
+        session.respond_shared = None
+        app = AssistantApplication(session)
+        self.assertIn("unavailable", app.respond("Hello"))
+        self.assertIn("unavailable", app.respond("Hello", external_document_context=object(),
+                                                 trusted_local_control=True))
+        self.assertEqual([], session.calls)
+        self.assertEqual("answer", app.respond("Hello", trusted_local_control=True))
+
     def test_explicit_context_diagnostics_bypass_legacy_generation(self):
         session = FakeSession()
         app = AssistantApplication(session)
         for text in ("context stats", "show context stats", "what are my current context stats?"):
-            self.assertEqual("stats", app.respond(text, external_document_context=object()))
+            self.assertIn("No turn diagnostics", app.respond(text, external_document_context=object()))
+            self.assertEqual("stats", app.respond(text, trusted_local_control=True))
         self.assertEqual([], session.calls)
         session.context_stats = None
-        self.assertEqual("Context diagnostics are unavailable for this session.", app.respond("show context stats"))
+        self.assertEqual("Context diagnostics are unavailable for this session.",
+                         app.respond("show context stats", trusted_local_control=True))
         self.assertEqual([], session.calls)
 
     def test_mixed_tool_controls_do_not_consume_or_revoke_existing_authority(self):
@@ -806,9 +821,9 @@ class AssistantApplicationTests(unittest.TestCase):
     def test_shared_diagnostic_request_cannot_detect_or_cancel_local_confirmation(self):
         session = FakeSession()
         app = AssistantApplication(session)
-        self.assertEqual("stats", app.respond("show context stats"))
+        self.assertIn("No turn diagnostics", app.respond("show context stats"))
         session._pending_bulk_proposal_ids = [77]
-        self.assertEqual("stats", app.respond("show context stats"))
+        self.assertIn("No turn diagnostics", app.respond("show context stats"))
         self.assertEqual([77], session._pending_bulk_proposal_ids)
         self.assertEqual([], session.calls)
 

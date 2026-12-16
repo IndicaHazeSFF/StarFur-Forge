@@ -1,3 +1,7 @@
+## 2026-12-16 - Keep legacy memory out of shared chat requests
+
+- M17d: ordinary shared chat now uses only a single turn, with no automatic memory or proposal flow, history replay, private diagnostics or inherited terminal writer. Adapters lacking an isolated responder refuse. The synthetic marker appeared in four of four API requests before the fix and zero afterward. Local fixture recall still included the fact and linked neighbor. WSL discovery: 1,981 ran, two skipped. Local audience binding and explicit document/adventure surfaces remain open.
+
 ## 2026-12-15 - Separate legacy memory administration from chat
 
 - M17b/c: omit filtered memory IDs and counts. Shared chat and direct session commands cannot list, edit or confirm legacy memory/proposals; explicit local operator controls remain available. Conversational evidence explanations are disconnected pending audience and transport checks. Disposable tests cover reused labels, stale review extensions, forged trust and pending confirmations. WSL discovery: 1,977 ran, two skipped. Implicit retrieval and proposal isolation remain open.

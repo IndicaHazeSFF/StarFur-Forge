@@ -30,6 +30,9 @@ class FakeConfig:
 
 
 class FakeSession:
+    def respond_shared(self, text, *, external_document_context=None):
+        return self.respond(text, external_document_context=external_document_context)
+
     def __init__(self):
         self.config = FakeConfig()
         self.active_model = "qwen3:8b"
@@ -232,7 +235,8 @@ class APITests(unittest.TestCase):
             "starfur_document_context": {"review_id": "invalid"},
         })
         self.assertEqual(200, status)
-        self.assertEqual("actual Core snapshot", json.loads(raw)["choices"][0]["message"]["content"])
+        self.assertIn("No turn diagnostics", json.loads(raw)["choices"][0]["message"]["content"])
+        self.assertNotIn(b"actual Core snapshot", raw)
         self.assertEqual([], self.session.calls)
         self.assertEqual([], self.proposal_writes)
 

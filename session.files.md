@@ -4,6 +4,28 @@
 
 No pending copy paths.
 
+## 2026-12-16 — M17d shared chat isolation
+
+WSL baseline bf3f214. 51 focused tests passed; Terra reproduction: 0 of 4 outbound requests contained the fixture marker after isolation. Full provider-free discovery ran 1,981 with two skips after enforcing the adapter contract. No live or installed acceptance. Exact slice hashes (manifest excluded):
+
+```text
+a29a9aec6efc7e965311da870d431d26e1ff5825b5d37dcec394171d274587fb tests/test_application.py
+d0b357f58c9f9fe18fb7e9fbe3ff455cfc5ac06f8981dce26cec3609aefef82d tests/test_api.py
+d927b71d3cb6e7a9df33af8c509a0a32619a2ca1de66bd77b38009429c7ca14b pipeline/assistant.py
+6de8381be96554a35f1c8a17315c3b4d2214c09dec60b0504d1700fb4db7108d pipeline/application.py
+69c0059869b861ddfbea295c9f6130c22b8345c8eb46f0b2462dcf7e6eece2bd pipeline/api.py
+9427b73c5cacaa72f1c69358f9ea119f208b0c360be8e208f7913c9903378628 tests/test_memory_session_replay.py
+9065292a845a40de5073e5b52501c98a38390348ce3da3e0f87c250ca0d3c0d5 tests/test_chat_provider.py
+8bf0e7055637ea7cba5464d14f3be2677e332ecc8834b07d94fb462f44d88ad0 tests/test_memory_timeline_restart.py
+6505fe5eaa99fc3d3a9dc76d32eeed9ed17567572aefcfa2c5f9cdee89f620a6 AGENTS.md
+6df5b4ce03e4ff9f3dc8b7eac97aa5675b1e6938c58bdaeff06b4e3749ae7826 docs/COMMANDS.md
+7ef1953ee806085e9a2dc5f512ebe4b4354da1931f8b7daaa80d70da858db5d2 docs/memory-disclosure-ordering.md
+c1760a57476a11d48ba7e98b38c2a0e3fc20472f32636dc73eb576c8b5d6f846 starfur.context.md
+2dc0fbfa9bed17229f2d85af01c997c94bae6ddb50a9df1ef43f51de5270ca5a next.steps.md
+43ea7fb085eda017cc1f19e91bc3df70e8ca0233f843283b3ee649bac39cb515 CHANGELOG.md
+39ac7aa41129708542666a0693298d9c8aa0ebd71b3eb513b01456b307d1ea52 development.unbacked.md
+```
+
 ## 2026-12-15 — M17c local operator command boundary
 
 WSL baseline 36528de. 155 focused tests passed. First full discovery flagged an obsolete shared-session cancellation expectation; verified separate operator cancellation and shared non-interference. Final provider-free discovery: 1,977 ran, two skipped. No live or installed acceptance. Exact slice hashes (manifest excluded):
