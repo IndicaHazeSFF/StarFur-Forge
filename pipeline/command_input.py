@@ -53,6 +53,32 @@ _EXACT_CONTROLS = frozenset({
     "approve all", "list models", "list personas", "adventures", "quit", "exit",
 })
 _FACT_CONTROL_PREFIXES = ("remember:", "remember this:", "forget:", "forget this:")
+PRIVATE_MEMORY_DENIAL = (
+    "Memory and proposal access is unavailable in chat. "
+    "Use explicit management commands in the trusted local Assistant CLI."
+)
+
+
+def is_memory_control(text: str) -> bool:
+    """Reserve operator requests, including malformed pastes; never repair them."""
+    value = text.strip().casefold().lstrip("\\/").lstrip()
+    words = value.split(maxsplit=2)
+    return (
+        value.startswith(_FACT_CONTROL_PREFIXES)
+        or words == ["approve", "all"]
+        or (bool(words) and words[0] in {"memory", "proposal"}
+            and (len(words) == 1 or words[1] in _CONTROL_VERBS[words[0]]
+                 or words[1].startswith("inspect")))
+    )
+
+
+def is_memory_explanation(text: str) -> bool:
+    value = text.strip().casefold()
+    return value.startswith("what do you remember about") or any(
+        phrase in value for phrase in (
+            "why do you remember", "where did that memory come from", "what made you think that",
+        )
+    )
 
 
 def is_context_stats_request(text: str) -> bool:
@@ -105,5 +131,6 @@ def has_ambiguous_multiline_controls(text: str) -> bool:
 
 
 __all__ = [
+    "PRIVATE_MEMORY_DENIAL", "is_memory_control", "is_memory_explanation",
     "MIXED_CONTROL_INPUT_GUIDANCE", "has_ambiguous_multiline_controls", "is_context_stats_request",
 ]

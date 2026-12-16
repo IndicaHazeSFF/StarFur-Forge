@@ -126,6 +126,7 @@ from pipeline.document_review import DEFAULT_REVIEW_TTL_SECONDS
 from pipeline.capabilities import CapabilityManifest
 from pipeline.command_help import detect_command_help
 from pipeline.command_input import (
+    PRIVATE_MEMORY_DENIAL, is_memory_control, is_memory_explanation,
     MIXED_CONTROL_INPUT_GUIDANCE, has_ambiguous_multiline_controls, is_context_stats_request,
 )
 from pipeline.providers import (
@@ -4318,6 +4319,8 @@ class AssistantSession:
     def command(self, text):
         if has_ambiguous_multiline_controls(text):
             return MIXED_CONTROL_INPUT_GUIDANCE
+        if is_memory_control(text) or is_memory_explanation(text):
+            return PRIVATE_MEMORY_DENIAL
         lowered = text.strip().casefold()
         # A pasted terminal prompt can leave one or more slash characters in
         # front of a reserved command.  Treat that as a malformed Core command,
@@ -4574,6 +4577,21 @@ class AssistantSession:
                 return self.model_use(text.strip()[len("model use"):])
             except RuntimeError as error:
                 return str(error)
+        return None
+
+    def local_memory_control(self, text):
+        """Legacy operator administration only. Never dispatch chat or trace raw input."""
+        text = text.strip()
+        if self._pending_bulk_proposal_ids is not None:
+            if text == "approve all":
+                return self._approve_all_pending()
+            self._pending_bulk_proposal_ids = None
+            return "Bulk approval cancelled."
+        if has_ambiguous_multiline_controls(text):
+            return MIXED_CONTROL_INPUT_GUIDANCE
+        if not is_memory_control(text):
+            return PRIVATE_MEMORY_DENIAL
+        lowered = text.casefold()
         if lowered.startswith("remember this:") or lowered.startswith("remember:"):
             return self.explicit_remember(text.split(":", 1)[1])
         if lowered.startswith("forget this:") or lowered.startswith("forget:"):
@@ -4627,7 +4645,7 @@ class AssistantSession:
                     return f"Rejected {assistant_public_id('proposal', proposal_id, self.config.domain)}."
                 except ValueError as error:
                     return f"Assistant error: {error}"
-        return None
+        return "Unknown or malformed local memory or proposal command."
 
     def _parse_visibility_scope_command(self, text, *, kind):
         parts = text.strip().split()
@@ -4784,12 +4802,9 @@ class AssistantSession:
             return ""
         if has_ambiguous_multiline_controls(user_text):
             return MIXED_CONTROL_INPUT_GUIDANCE
+        if is_memory_control(user_text) or is_memory_explanation(user_text):
+            return PRIVATE_MEMORY_DENIAL
         self._revalidate_replay()
-        if self._pending_bulk_proposal_ids is not None:
-            if user_text == "approve all":
-                return self._approve_all_pending()
-            self._pending_bulk_proposal_ids = None
-            return "Bulk approval cancelled."
         if is_context_stats_request(user_text):
             return self.context_stats()
         if detect_casual_roleplay_start(user_text):
@@ -4804,9 +4819,6 @@ class AssistantSession:
         if direct_help is not None:
             self.trace.record("command_help", intent=direct_help.intent, command=user_text)
             return direct_help.render()
-        introspection = self._memory_introspection(user_text)
-        if introspection is not None:
-            return introspection
         factual_decision = classify_factual_research_request(
             user_text,
             context=FactualResearchContext(

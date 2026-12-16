@@ -24,6 +24,8 @@
 
 ## Core contracts and handoff
 
+- Legacy memory/proposal administration belongs only to the explicit trusted local terminal, without a conversation label or document attachment. Never infer operator rights from chat, API fields or a pending confirmation. Keep conversational evidence explanations disconnected until audience and transport gates pass. This is not owner enrollment or authorization for automatic recall.
+
 - Private conversation content and its derivatives are confined to the originating owner, chat and persona by default. Only explicit, currently authorized memory access may carry selected evidence elsewhere. A shared domain, bearer, matching name or conversation ID alone is never permission. Treat unverified legacy paths as gaps, not assurances. Roger delegates conservative security decisions: explain what changed and why as you act and record the tradeoff. This does not open installed, live, private-data or platform gates.
 
 - The apartment sends its bearer only to the fixed same-origin snapshot and Ambient Presence routes; redirects are refused. Only the separate authenticated direct-loopback POST may activate presence for the existing session and current persona selection. The selection ID is not authority; snapshot reads never activate or apply cues.

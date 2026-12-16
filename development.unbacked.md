@@ -5,6 +5,15 @@
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
 
 - AGENTS.md
+- pipeline/api.py
+- pipeline/command_input.py
+- tests/test_persona_visibility.py
+- tests/test_application.py
+- tests/test_assistant_context_stats.py
+- tests/test_assistant.py
+- tests/test_assistant_bulk_approval.py
+- tests/test_assistant_introspection.py
+- tests/test_roleplay.py
 - scripts/protected_recall_rehearsal.py
 - tests/test_protected_recall_rehearsal.py
 - user.smokes.md

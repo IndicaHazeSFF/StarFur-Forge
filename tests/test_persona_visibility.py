@@ -72,7 +72,7 @@ class SharedMemoryVisibilityPolicyTests(unittest.TestCase):
                         self.assertEqual(a.explain_memory("violet hatch"), denied)
                 self.assertEqual(a.explain_memory(), denied)
                 self.assertEqual(a.explain_memory("violet hatch"), denied)
-                self.assertIn("do not have an active canonical memory", a.respond("Why do you remember that?"))
+                self.assertIn("do not have an active canonical memory", a._memory_introspection("Why do you remember that?"))
                 # Operator inspection is a distinct path; the row is not erased.
                 self.assertIsNotNone(db.inspect_assistant_memory(key))
 

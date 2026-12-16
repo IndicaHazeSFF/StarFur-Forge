@@ -1,3 +1,7 @@
+## 2026-12-15 - Separate legacy memory administration from chat
+
+- M17b/c: omit filtered memory IDs and counts. Shared chat and direct session commands cannot list, edit or confirm legacy memory/proposals; explicit local operator controls remain available. Conversational evidence explanations are disconnected pending audience and transport checks. Disposable tests cover reused labels, stale review extensions, forged trust and pending confirmations. WSL discovery: 1,977 ran, two skipped. Implicit retrieval and proposal isolation remain open.
+
 ## 2026-12-15 - Clear outgoing chat diagnostics on context switches
 
 - M17a: a fictional marker survived in CLI debug traces across six persona, roleplay and adventure transitions. All six now drop the trace and prior stats, including when returning to the same persona. Only ephemeral chat state is cleared; no saved records changed. 105 focused WSL tests passed; full discovery ran 1,975 with two skips. Shared-domain access and API audience isolation remain open.

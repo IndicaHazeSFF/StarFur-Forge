@@ -494,8 +494,8 @@ evidence.
 Each package may declare `minimum_shared_memory_confidence` in
 `config/assistant.json`. After deterministic retrieval, the active persona sees
 only same-domain active memories meeting that threshold. The stock packages use
-`0.0`, preserving existing recall. `context stats` reports bounded visible/hidden
-memory IDs plus the threshold and reason; this setting never rewrites memory or
+`0.0`, preserving existing recall. `context stats` omits identifiers and counts
+for filtered memories; this setting never rewrites memory or
 changes another persona's state.
 
 Packages may also declare `allowed_memory_scopes` as `null` (unrestricted) or a
@@ -1377,7 +1377,14 @@ resume controls will be explicit rather than silently creating another world.
 
 `what is loaded?` is a read-only conversational alias for `adventure status`.
 
-When a factual turn produces a proposal, review it in chat:
+**Local Assistant CLI only:** explicit `remember:`, `forget:` (including the
+`this:` forms), memory and proposal management, and bulk confirmation operate
+on the operator's legacy domain. These commands do not enroll a private chat
+or grant a persona access. Shared chat/API requests are refused even with
+a conversation ID. Do not use shared chat for private data: automatic recall
+and proposal extraction are separate, still-open isolation work.
+
+Review pending proposals in the local CLI:
 
     proposal list
     proposal inspect <id>
@@ -1386,7 +1393,7 @@ When a factual turn produces a proposal, review it in chat:
     proposal approve all
     proposal scope <id> <scope|type-derived>
 
-`proposal approve all` previews all pending proposals in the active domain and shows low-confidence warnings. It only proceeds when the next input is exactly `approve all`; any other input cancels the batch. Approval preserves normal provenance and reports individual results.
+`proposal approve all` previews all pending proposals in the active domain and shows low-confidence warnings. Only the next local operator command can confirm with exactly `approve all`; another local command cancels. Shared confirmations are refused. Approval preserves normal provenance and reports individual results.
 
 Inspect approved memories:
 
@@ -1658,7 +1665,7 @@ Semantic and hybrid strategies require explicit temporary Chroma dependencies; d
 Semantic retrieval evaluation uses only a temporary fixture Chroma collection with injected embeddings; production collections are never opened by the benchmark.
 
 
-Conversational introspection recognizes questions such as ?what do you remember about ...??, ?why do you remember that??, and ?where did that memory come from??. Responses use active canonical memory and approved provenance only.
+Conversational memory explanations such as “Why do you remember that?” are disabled pending private audience and transport checks. Use `memory inspect <id>` in the trusted local terminal for direct operator inspection without model generation.
 
 
 Interactive `assistant` responses stream incrementally in the terminal while the complete response remains buffered for history and proposal processing.

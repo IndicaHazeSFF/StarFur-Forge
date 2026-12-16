@@ -803,12 +803,14 @@ class AssistantApplicationTests(unittest.TestCase):
             self.assertEqual("answer", app.respond(text))
             self.assertEqual(text, session.calls[-1][0])
 
-    def test_pending_confirmation_stays_session_owned_for_diagnostic_requests(self):
+    def test_shared_diagnostic_request_cannot_detect_or_cancel_local_confirmation(self):
         session = FakeSession()
-        session._pending_bulk_proposal_ids = [77]
         app = AssistantApplication(session)
-        self.assertEqual("answer", app.respond("show context stats"))
-        self.assertEqual([("show context stats", False)], session.calls)
+        self.assertEqual("stats", app.respond("show context stats"))
+        session._pending_bulk_proposal_ids = [77]
+        self.assertEqual("stats", app.respond("show context stats"))
+        self.assertEqual([77], session._pending_bulk_proposal_ids)
+        self.assertEqual([], session.calls)
 
     def test_request_scoped_streaming_is_restored_after_response(self):
         session = FakeSession()

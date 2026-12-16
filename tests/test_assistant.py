@@ -90,9 +90,9 @@ class AssistantTests(unittest.TestCase):
         # This fake CRUD session has no persisted memory row. Keep the command
         # test independent of the live database used to resolve public IDs.
         with patch("pipeline.assistant.assistant_public_id", return_value="M-007"):
-            self.assertIn("Remembered", session.respond("remember this: I prefer foxes"))
+            self.assertIn("Remembered", session.local_memory_control("remember this: I prefer foxes"))
             self.assertEqual(created[0]["source"], "explicit:user")
-            self.assertIn("Forgotten", session.respond("forget this: foxes"))
+            self.assertIn("Forgotten", session.local_memory_control("forget this: foxes"))
         self.assertEqual(updated[0][1]["status"], "forgotten")
 
     def test_explicit_forget_accepts_compact_memory_reference(self):
@@ -106,7 +106,7 @@ class AssistantTests(unittest.TestCase):
         with patch("pipeline.assistant.resolve_assistant_id", return_value=31) as resolver, \
              patch("pipeline.assistant.get_assistant_memory", return_value={"id": 31, "status": "active"}), \
              patch("pipeline.assistant.assistant_public_id", return_value="M-031"):
-            self.assertEqual(session.respond("forget this: M-031"), "Forgotten memory M-031.")
+            self.assertEqual(session.local_memory_control("forget this: M-031"), "Forgotten memory M-031.")
         resolver.assert_called_once_with("M-031", "memory", "personal")
         self.assertEqual(updated, [((31,), {"domain": "personal", "status": "forgotten"})])
 
@@ -116,7 +116,7 @@ class AssistantTests(unittest.TestCase):
         session = AssistantSession(config, "Persona", chat=lambda **kwargs: {"message": {"content": "unused"}}, memory_updater=lambda *args, **kwargs: updates.append((args, kwargs)))
         with patch("pipeline.assistant.resolve_assistant_id", return_value=31), \
              patch("pipeline.assistant.get_assistant_memory", return_value={"id": 31, "status": "forgotten"}):
-            self.assertEqual(session.respond("forget this: M-031"), "No active matching memory found.")
+            self.assertEqual(session.local_memory_control("forget this: M-031"), "No active matching memory found.")
         self.assertEqual(updates, [])
 
     def test_explicit_visibility_scope_commands_do_not_call_model_or_change_history(self):
@@ -142,15 +142,15 @@ class AssistantTests(unittest.TestCase):
                 proposal_ref = db.assistant_public_id("proposal", proposal_id)
                 self.assertEqual(
                     f"Set {memory_ref} visibility scope to: roleplay.",
-                    session.respond(f"memory scope {memory_ref} roleplay"),
+                    session.local_memory_control(f"memory scope {memory_ref} roleplay"),
                 )
                 self.assertEqual(
                     f"Set {proposal_ref} visibility scope to: roleplay.",
-                    session.respond(f"proposal scope {proposal_ref} roleplay"),
+                    session.local_memory_control(f"proposal scope {proposal_ref} roleplay"),
                 )
                 self.assertEqual("roleplay", db.get_assistant_memory(memory_id)["visibility_scope"])
                 self.assertEqual("roleplay", db.get_assistant_memory_proposal(proposal_id)["visibility_scope"])
-                self.assertIn("Unknown assistant-memory scope", session.respond(f"memory scope {memory_ref} guessed"))
+                self.assertIn("Unknown assistant-memory scope", session.local_memory_control(f"memory scope {memory_ref} guessed"))
                 self.assertEqual([], calls)
                 self.assertEqual([], session.messages)
             finally:

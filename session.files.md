@@ -4,6 +4,31 @@
 
 No pending copy paths.
 
+## 2026-12-15 — M17c local operator command boundary
+
+WSL baseline 36528de. 155 focused tests passed. First full discovery flagged an obsolete shared-session cancellation expectation; verified separate operator cancellation and shared non-interference. Final provider-free discovery: 1,977 ran, two skipped. No live or installed acceptance. Exact slice hashes (manifest excluded):
+
+```text
+cea3d752df77cb0a28123742839247e967a34cb75c166d310d82f26dfd3f40b1 tests/test_assistant_context_stats.py
+32c7488e74c9b488b45647b644695a86b77e551c3f9bf1ae70ce290815286a9a tests/test_application.py
+5c0c3c0bbb8301c086ca1bb1c048b4be5c41da75130224178ca70b538d653655 pipeline/assistant.py
+613dcbfc29ef3494c9175334fe5023c763f36448469adb797bd3c8da513deb0d pipeline/application.py
+d5656d8427e2f58ec7c02fa42e963a5a86456355443af4373b5c00ae2e3f1b08 pipeline/api.py
+c3feda7b6ab391c779ebf6edb6678fc20e1603ccaceda76c7084afc4c52f68f7 pipeline/command_input.py
+ef5f2dde267136797676ced70d557b99e6077649cf482ad37839f767c748f680 tests/test_assistant.py
+8db682bec09c4ad9866fbea0f95cadd8d40b3a392b0644b2cbd0da8f58489088 tests/test_assistant_bulk_approval.py
+f2cccb9169e07585f821ac0db964cb6adc5c776650624e71440c15b2b0855bee tests/test_memory_session_replay.py
+2e14b5376712c1685859a27de9b44ee68e11173372d0c4d82386d9774d6feec2 tests/test_roleplay.py
+adc981b6a75552447f757d796e86c9596a6ea796cd233d0954c26be7f48aca99 tests/test_assistant_introspection.py
+b9825d942a0208e51cc904c48ebe79f5aa94048107557c95b49973a27d7a3664 tests/test_persona_visibility.py
+a31ffadd7f2b8fa2a6710dbce2e010509fd14dfbda477def587be8b97fcca17b AGENTS.md
+2ac9c1092e0740b0314eb6716f8f12b9e8270c1e8765a898a49ffd5d2d4eef8b docs/COMMANDS.md
+d3e748e52a39984f017ea8d9fd45c0c87f4e376c8ac4623c576e461c612d1422 docs/memory-disclosure-ordering.md
+fb4a104baddf6d0967f3f63e5e4d146209f11f60a6000a2519d0e5cf1d6304b5 next.steps.md
+496ef2ddb1e634398c133b864964c0ce4e966138ed07edfa0a0e4966ece8bbbd CHANGELOG.md
+9a9b92f6a40f87e26886902be76e917ccaf57875decfe0c2d07a32da23601987 development.unbacked.md
+```
+
 ## 2026-12-15 — M17b diagnostic minimization
 
 WSL baseline 0e941fa. 32 focused provider-free tests passed. Domain-scoped memory listing remains shared; M17 remains open. Exact slice hashes (manifest excluded):

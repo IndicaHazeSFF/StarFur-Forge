@@ -8,6 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.modules.setdefault("ollama", types.ModuleType("ollama"))
 
 from pipeline import db
+from pipeline.application import AssistantApplication
+from pipeline.command_input import PRIVATE_MEMORY_DENIAL
 from pipeline.assistant import AssistantConfig, AssistantSession
 
 
@@ -46,33 +48,50 @@ class BulkApprovalTests(unittest.TestCase):
         first = self.proposal("Likes tea")
         second = self.proposal("Likes coffee", confidence=0.4)
         session = self.session()
-        preview = session.respond("proposal approve all")
+        preview = session.local_memory_control("proposal approve all")
         self.assertIn("Pending proposals in domain personal", preview)
         self.assertIn("P-", preview)
         self.assertIn("low confidence", preview)
         self.assertIn('Type "approve all" to continue', preview)
         self.assertEqual(db.list_assistant_memories(), [])
-        self.assertEqual(session.respond("approve All"), "Bulk approval cancelled.")
+        self.assertEqual(session.local_memory_control("approve All"), "Bulk approval cancelled.")
         self.assertEqual(db.list_assistant_memories(), [])
-        session.respond("proposal approve all")
-        result = session.respond("approve all")
+        session.local_memory_control("proposal approve all")
+        result = session.local_memory_control("approve all")
         self.assertIn("Approved 2 proposal(s).", result)
         self.assertEqual(len(db.list_assistant_memories()), 2)
         self.assertEqual(db.get_assistant_memory_proposal(first)["status"], "approved")
         self.assertEqual(db.get_assistant_memory_proposal(second)["status"], "approved")
 
+    def test_shared_confirmation_cannot_use_an_operator_preview(self):
+        key = self.proposal("StarFur test proposal")
+        session = self.session()
+        app = AssistantApplication(session)
+        local = {"trusted_local_control": True}
+        self.assertIn("StarFur test proposal", app.respond("proposal approve all", **local))
+        self.assertEqual(app.respond("approve all"), PRIVATE_MEMORY_DENIAL)
+        self.assertEqual(session.respond("approve all"), PRIVATE_MEMORY_DENIAL)
+        self.assertEqual(db.get_assistant_memory_proposal(key)["status"], "pending")
+        self.assertEqual(app.respond("context stats", **local), "Bulk approval cancelled.")
+        self.assertIn("malformed", app.respond("approve all", **local))
+        self.assertEqual(db.get_assistant_memory_proposal(key)["status"], "pending")
+        app.respond("proposal approve all", **local)
+        self.assertEqual(app.respond("timeline status", **local), "Bulk approval cancelled.")
+        app.respond("proposal approve all", **local)
+        self.assertIn("Approved 1 proposal", app.respond("approve all", **local))
+
     def test_preview_is_domain_scoped_and_empty_is_safe(self):
         personal = self.proposal("Personal fact")
         other = self.proposal("Other project fact", domain="project:demo")
         session = self.session()
-        preview = session.respond("proposal approve all")
+        preview = session.local_memory_control("proposal approve all")
         self.assertIn("Personal fact", preview or "")
         self.assertNotIn("Other project fact", preview or "")
-        session.respond("approve all")
+        session.local_memory_control("approve all")
         self.assertEqual(db.get_assistant_memory_proposal(personal)["status"], "approved")
         self.assertEqual(db.get_assistant_memory_proposal(other, domain="project:demo")["status"], "pending")
         self.assertEqual(len(db.list_assistant_memories(domain="personal")), 1)
-        self.assertEqual(session.respond("proposal approve all"), "No pending assistant proposals.")
+        self.assertEqual(session.local_memory_control("proposal approve all"), "No pending assistant proposals.")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,9 @@ from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
 from pipeline.assistant import GenerationInterrupted, ProviderCapacityBusyError
-from pipeline.command_input import has_ambiguous_multiline_controls, is_context_stats_request
+from pipeline.command_input import (
+    has_ambiguous_multiline_controls, is_context_stats_request, is_memory_control, is_memory_explanation,
+)
 from pipeline.adventure_import import AdventureImportError, AdventureImportLog
 from pipeline.adventure_registry import AdventureNotFoundError, AdventureRegistry
 from pipeline.application import AssistantApplication, ConversationNotFoundError, create_assistant_application
@@ -526,7 +528,8 @@ class StarFurAPI:
         reserves documented command namespaces rather than attempting to parse
         arbitrary natural language at the API boundary.
         """
-        if has_ambiguous_multiline_controls(user_text) or is_context_stats_request(user_text):
+        if (has_ambiguous_multiline_controls(user_text) or is_context_stats_request(user_text)
+                or is_memory_control(user_text) or is_memory_explanation(user_text)):
             return True
         lowered = user_text.casefold()
         if lowered in {"context stats", "approve all", "list personas", "list models"}:

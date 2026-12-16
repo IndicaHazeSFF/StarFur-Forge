@@ -88,7 +88,7 @@ class RoleplaySessionTests(unittest.TestCase):
         )
         session.respond("roleplay begin")
         with patch("pipeline.assistant.assistant_public_id", return_value="M-001"):
-            session.respond("remember this: Story fact")
+            session.local_memory_control("remember this: Story fact")
         self.assertEqual("roleplay", created[-1]["visibility_scope"])
 
     def test_bound_roleplay_guidance_respects_supplied_adventure_history(self):

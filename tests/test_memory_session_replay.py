@@ -6,6 +6,9 @@ import unittest
 from unittest.mock import patch
 
 from pipeline import db
+from pipeline.api import StarFurAPI
+from pipeline.application import AssistantApplication
+from pipeline.command_input import PRIVATE_MEMORY_DENIAL
 from pipeline.assistant import AssistantConfig, AssistantSession
 from pipeline.persona_registry import PersonaRegistry, load_persona_package
 
@@ -61,10 +64,46 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assertIn(key, [match["memory"]["id"] for match in matches])
         return key
 
+    def test_legacy_operator_access_is_not_a_chat_or_api_capability(self):
+        key = db.create_assistant_memory("StarFur", "project_context", self.MARKER)
+        app = AssistantApplication(self.controller, session_factory=lambda: self.session(self.reject_unexpected_call))
+        api = StarFurAPI(app, api_key="fixture")
+        self.assertIn(self.MARKER, app.respond("memory list", trusted_local_control=True))
+        self.assertNotIn(self.MARKER, self.controller.trace.render())
+        with patch.object(api, "document_review_command", side_effect=self.reject_unexpected_call), \
+                patch.object(api, "_chat_document_context", side_effect=self.reject_unexpected_call), \
+                patch.object(self.controller, "_revalidate_replay", side_effect=self.reject_unexpected_call):
+            for command in (
+                "memory list", "memory search cobalt", f"memory inspect {key}", "MEMORY\tLIST",
+                f"memory scope {key} roleplay", "remember this: test", "forget: " + self.MARKER,
+                "proposal list", "proposal inspect 1", "proposal scope 1 roleplay",
+                "proposal approve 1", "proposal reject 1", "proposal approve all", "approve all",
+                "What do you remember ABOUT StarFur?", "Why do you remember this?",
+                "Where did that memory come from?", "What made you think that?", r"\memory list",
+            ):
+                with self.subTest(command=command):
+                    for session in (self.controller, self.reader):
+                        self.assertEqual(session.respond(command), PRIVATE_MEMORY_DENIAL)
+                        self.assertEqual(session.command(command), PRIVATE_MEMORY_DENIAL)
+                    for label in (None, "a", "b", "a"):
+                        result = api.complete({
+                            "messages": [{"role": "user", "content": command}],
+                            "trusted_local_control": True, "conversation_id": label,
+                            "starfur_document_review": {"action": "list"},
+                            "starfur_document_context": {"review_id": "stale"},
+                        })
+                        self.assertEqual(result["content"], PRIVATE_MEMORY_DENIAL)
+        for kwargs in ({"conversation_id": "a"}, {"external_document_context": {}}):
+            self.assertEqual(app.respond("memory list", trusted_local_control=True, **kwargs), PRIVATE_MEMORY_DENIAL)
+        self.assertEqual(app.respond("Why do you remember this?", trusted_local_control=True), PRIVATE_MEMORY_DENIAL)
+        self.assertEqual(db.get_assistant_memory(key)["status"], "active")
+        self.assertEqual(len(self.requests), 1)  # setUp only
+        self.assertEqual(self.controller.messages, [])
+
     def test_forget_withholds_prior_echo_but_keeps_independent_history(self):
         key = self.seed_echo()
         prior_count = len(self.requests)
-        receipt = self.controller.respond("forget: " + self.MARKER)
+        receipt = self.controller.local_memory_control("forget: " + self.MARKER)
         self.assertTrue(receipt.startswith("Forgotten memory "))
         self.assertEqual(len(self.requests), prior_count)
         self.assertEqual(db.get_assistant_memory(key)["status"], "forgotten")

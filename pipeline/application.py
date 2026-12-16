@@ -28,6 +28,7 @@ from pipeline.assistant import (
 )
 from pipeline.capabilities import CapabilityManifest, CapabilityRegistry, build_core_capability_registry
 from pipeline.command_input import (
+    PRIVATE_MEMORY_DENIAL, is_memory_control, is_memory_explanation,
     MIXED_CONTROL_INPUT_GUIDANCE, has_ambiguous_multiline_controls, is_context_stats_request,
 )
 from pipeline.db import upsert_assistant_memory_proposal
@@ -1405,7 +1406,13 @@ class AssistantApplication:
             raise TypeError("trusted_local_control must be a boolean")
         words = user_text.strip().split(maxsplit=1)
         timeline_control = bool(words) and words[0].casefold() == "timeline"
+        local_operator = trusted_local_control and conversation_id is None and external_document_context is None
         if self._synthetic_timeline_control is not None or timeline_control:
+            if self._synthetic_timeline_control is None and local_operator:
+                # Even a refused timeline command interrupts a local confirmation.
+                with self._locked_session_for(None) as session:
+                    if getattr(session, "_pending_bulk_proposal_ids", None) is not None:
+                        return AssistantResponse(session.local_memory_control(user_text), "synthetic-no-provider", "stop")
             # This fixture is intentionally fail-closed for every other request;
             # no slot, provider, regular command handler, or database is needed.
             if has_ambiguous_multiline_controls(user_text):
@@ -1423,9 +1430,15 @@ class AssistantApplication:
             session = slot.session
             session.last_chat_finish_reason = "stop"
             with self._streaming(session, stream_writer):
-                if has_ambiguous_multiline_controls(user_text):
+                if local_operator and getattr(session, "_pending_bulk_proposal_ids", None) is not None:
+                    content = session.local_memory_control(user_text)
+                elif has_ambiguous_multiline_controls(user_text):
                     content = MIXED_CONTROL_INPUT_GUIDANCE
-                elif is_context_stats_request(user_text) and getattr(session, "_pending_bulk_proposal_ids", None) is None:
+                elif is_memory_control(user_text):
+                    content = session.local_memory_control(user_text) if local_operator else PRIVATE_MEMORY_DENIAL
+                elif is_memory_explanation(user_text):
+                    content = PRIVATE_MEMORY_DENIAL
+                elif is_context_stats_request(user_text):
                     reader = getattr(session, "context_stats", None)
                     content = reader() if callable(reader) else "Context diagnostics are unavailable for this session."
                 elif self._is_tool_control_namespace(user_text):

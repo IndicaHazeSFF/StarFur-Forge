@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.modules.setdefault("ollama", types.ModuleType("ollama"))
 
+from pipeline.application import AssistantApplication
 from pipeline.assistant import (
     AssistantConfig,
     AssistantSession,
@@ -71,13 +72,17 @@ class ContextStatsTests(unittest.TestCase):
             self.assertEqual(text, session.messages[-2]["content"])
         self.assertEqual(3, len(calls))
 
-    def test_valid_read_only_request_still_cancels_pending_bulk_confirmation(self):
+    def test_only_operator_read_only_request_cancels_pending_bulk_confirmation(self):
         session = AssistantSession(
             self.config(), "Persona", chat=lambda **_kwargs: self.fail("must not generate"),
             memory_loader=lambda **_kwargs: [], policy="Policy",
         )
         session._pending_bulk_proposal_ids = [77]
-        self.assertEqual("Bulk approval cancelled.", session.respond("show context stats"))
+        self.assertEqual("No turn diagnostics are available yet.", session.respond("show context stats"))
+        self.assertEqual([77], session._pending_bulk_proposal_ids)
+        self.assertEqual("Bulk approval cancelled.", AssistantApplication(session).respond(
+            "show context stats", trusted_local_control=True,
+        ))
         self.assertIsNone(session._pending_bulk_proposal_ids)
 
     def config(self, *, policy="off", max_memories=3):
