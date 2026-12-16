@@ -1,3 +1,7 @@
+## 2026-12-16 - Record a future persona social space
+
+- Documented the exploratory persona-exclusive Bar and inter-persona collaborative learning, including owner controls, privacy boundaries, untrusted information and evaluation. No active roadmap or implementation change.
+
 ## 2026-12-16 - Keep legacy memory out of shared chat requests
 
 - M17d: ordinary shared chat now uses only a single turn, with no automatic memory or proposal flow, history replay, private diagnostics or inherited terminal writer. Adapters lacking an isolated responder refuse. The synthetic marker appeared in four of four API requests before the fix and zero afterward. Local fixture recall still included the fact and linked neighbor. WSL discovery: 1,981 ran, two skipped. Local audience binding and explicit document/adventure surfaces remain open.

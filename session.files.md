@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-16 — Future persona social learning
+
+WSL baseline 9ac340a; documentation-only. Exact verified slice hashes:
+
+```text
+86276b78d05ee799504a186bc53fab85ad495315d7b9dbf066401630ae9aea00 docs/future-persona-social-learning.md
+cb3dbb7ebda5c589a77d58aea2778b7414382ce6d73b2900419185e617e56b81 CHANGELOG.md
+d77d30a02bee6eb76f83073c0d69202b4d8d963b29644f25959086d0bdf5eed8 development.unbacked.md
+```
+
 ## 2026-12-16 — M17d shared chat isolation
 
 WSL baseline bf3f214. 51 focused tests passed; Terra reproduction: 0 of 4 outbound requests contained the fixture marker after isolation. Full provider-free discovery ran 1,981 with two skips after enforcing the adapter contract. No live or installed acceptance. Exact slice hashes (manifest excluded):
