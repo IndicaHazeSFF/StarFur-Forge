@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-16 — IP01–IP14 social learning plan
+
+WSL baseline c041325. Planning only; no study, model, service or operator test. Verified identical copies, whitespace, 120 active / 14 completed unique IDs, resolved acyclic dependencies, no Markdown file links and unchanged prior roadmap text and completion register. SHA-256:
+
+```
+8ee2553e5b66f2476e5d7ee610e6c5030fc371a4b7448e39983c851d28341f22  ROADMAP.inclusive.md
+33b93a7a4831a50be54e943b70b7c34b8473e8e3de8ccbe0cb1a3d7ff431bc45  docs/future-persona-social-learning.md
+25f3794e944df632df25470c14f536c5279ada8a48c7fea35555280127ec7949  CHANGELOG.md
+```
+
 ## 2026-12-16 — Future persona social learning
 
 WSL baseline 9ac340a; documentation-only. Exact verified slice hashes:

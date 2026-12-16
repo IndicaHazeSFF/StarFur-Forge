@@ -1,6 +1,6 @@
 # Future concept: persona-exclusive social learning
 
-**Status:** Long-term exploratory concept, not an active roadmap item or authorization to implement. No change to current priorities, networking, permissions, or development dependencies is implied.
+**Status:** Concept rationale only. The self-contained IP01–IP14 roadmap lane is the sole planning sequence. This is not implementation, network, disclosure or research-participant authorization. Current priorities are unchanged.
 
 ## Persona-exclusive social environment
 
@@ -28,4 +28,4 @@ Compare identical models with and without collaborative learning; measure before
 
 Possible later connections include Godot apartments, Steam Workshop personas and environments, autonomous interests, adventures, community events, and offline continuity. Identical distributed personas might develop distinct interests, knowledge, relationships, and behavior through different experiences. These are possibilities, not current features.
 
-Prerequisites include mature memory, authenticated ownership, persona development, governed disclosure, bounded autonomous activities, and an appropriately designed shared infrastructure. No implementation work, new infrastructure, or roadmap dependency follows without separate authorization.
+Offline research can use fictional personas and frozen evidence without a shared service. Real visits require mature memory, authenticated ownership, persona development, governed disclosure, bounded autonomous activities and a separately approved transport. A successful experiment does not authorize deployment.

@@ -1,3 +1,7 @@
+## 2026-12-16 - Plan verified peer learning before networked visits
+
+- Added optional IP01–IP14 to the self-contained roadmap. Separate social encounters, independent fact checking, reviewed admission and held-out skill transfer. Networked visits and any pilot remain separately gated; M17 and apartment priorities are unchanged.
+
 ## 2026-12-16 - Record a future persona social space
 
 - Documented the exploratory persona-exclusive Bar and inter-persona collaborative learning, including owner controls, privacy boundaries, untrusted information and evaluation. No active roadmap or implementation change.
