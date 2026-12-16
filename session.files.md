@@ -4,6 +4,18 @@
 
 No pending copy paths.
 
+## 2026-12-15 — M17b diagnostic minimization
+
+WSL baseline 0e941fa. 32 focused provider-free tests passed. Domain-scoped memory listing remains shared; M17 remains open. Exact slice hashes (manifest excluded):
+
+```text
+06c533a498ed852dd82cd3f413ed68d7c34c10ceaaeace71d5c3521ef02a65b3 pipeline/assistant.py
+84e0c88494ae3c618ad33f713518c684de07432f45ae45a8ec06d0e3f350982b tests/test_persona_visibility.py
+f91cdd5ae19dd4b3ec690c8f713d45dc4b7007ada9b32d082ecc40e68bfb31c4 docs/COMMANDS.md
+e89e465ef80adabe0f95c63d26570c5f0e5e5205785052566fbb4cc48dac296d next.steps.md
+729bd34f0ba9fa9151b65e59f222e33feab30a5ea34dfa11a6ef77c8ebfa7fd4 CHANGELOG.md
+```
+
 ## 2026-12-15 — M17a outgoing session cleanup
 
 WSL baseline 1338806. Six before/after trace checks, 105 focused tests passed; full discovery ran 1,975 with two skips. M17 remains open. Exact slice hashes (manifest excluded):

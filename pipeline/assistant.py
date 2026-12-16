@@ -664,9 +664,9 @@ class AssistantSession:
                 "visible": allowed,
                 "reason": f"confidence: {confidence_reason}; scope: {scope_decision['reason']}",
             })
-            decision["public_id"] = self._display_memory_id(memory)
-            decisions.append(decision)
             if allowed:
+                decision["public_id"] = self._display_memory_id(memory)
+                decisions.append(decision)
                 visible.append(item)
         return visible, decisions
 

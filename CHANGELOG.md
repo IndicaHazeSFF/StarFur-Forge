@@ -3307,3 +3307,7 @@
 - Robustness: invalid UTF-8, lone surrogates and excessive JSON nesting fail with content-free errors. Unknown remote-model/host extensions still deny; no network, service inspection, execution evidence or public processing is connected.
 - Verification: expanded provider-free contracts include a documentation-shaped response and malformed optional metadata. This is one corrective slice, not ten implementation slices.
 
+## 2026-12-15 - Hide rejected memory details from persona diagnostics
+
+- M17b filters persona-rejected memory IDs, confidence, scopes and counts before turn diagnostics. 32 focused provider-free WSL tests passed. This does not authorize or isolate shared-domain commands.
+

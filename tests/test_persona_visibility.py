@@ -229,9 +229,11 @@ class SharedMemoryVisibilityPolicyTests(unittest.TestCase):
         self.assertNotIn("Hidden fact", model_calls[-1]["messages"][0]["content"])
         self.assertEqual([1], session.last_memory_ids)
         stats = session.context_stats()
-        self.assertIn("Shared-memory visibility: murr, threshold 0.80; 1/2 visible", stats)
-        self.assertIn("Hidden memory IDs: M-002", stats)
-        self.assertIn("M-002 confidence=0.600 hidden", stats)
+        self.assertIn("Shared-memory visibility: murr, threshold 0.80; 1/1 visible", stats)
+        self.assertNotIn("M-002", stats)
+        self.assertNotIn("0.600", stats)
+        self.assertNotIn("M-002", repr(session.last_turn_diagnostics))
+        self.assertNotIn("Hidden fact", repr(session.trace.events))
         self.assertEqual("no_match", session.explain_memory("hidden")["status"])
 
     def test_active_persona_scope_filter_preserves_only_allowed_memory_types(self):
@@ -261,8 +263,9 @@ class SharedMemoryVisibilityPolicyTests(unittest.TestCase):
         self.assertNotIn("Personal hardware", model_calls[-1]["messages"][0]["content"])
         self.assertEqual([1], session.last_memory_ids)
         stats = session.context_stats()
-        self.assertIn("Hidden memory IDs: M-002", stats)
-        self.assertIn("scope: personal (denied)", stats)
+        self.assertNotIn("M-002", stats)
+        self.assertNotIn("scope: personal", stats)
+        self.assertNotIn("M-002", repr(session.last_turn_diagnostics))
         self.assertEqual("no_match", session.explain_memory("hardware")["status"])
 
     def test_active_persona_uses_explicit_scope_before_type_fallback(self):

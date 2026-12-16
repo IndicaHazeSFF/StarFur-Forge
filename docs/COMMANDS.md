@@ -484,6 +484,8 @@ This does not erase previous terminal output or modify stored proposals, shared
 assistant memories, providers, tools, permissions, or the configuration file.
 Persona selection and conversation IDs are not access controls. Do not share
 one API credential or memory domain between people expecting private chats.
+Turn diagnostics omit memories rejected by the active persona's visibility
+policy, including their IDs and counts. This is not per-chat authorization.
 The stock configuration includes `murr` (the startup persona), `neutral`, and
 `nova`. `persona inspect` is read-only: it displays bounded runtime metadata
 and persona-local development counts, never the full prompt or raw learning
