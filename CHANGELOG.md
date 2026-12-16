@@ -1,3 +1,7 @@
+## 2026-12-16 - Plan resident routing and personal skill adapters
+
+- Added optional R07–R16 and G06–G13: minimum sufficient inference, specialist handoffs, backend caching, reversible LoRA skills and separately gated weight experiments. Identity, private history and universe canon stay external. No training, model load, deployment or priority change.
+
 ## 2026-12-16 - Plan verified peer learning before networked visits
 
 - Added optional IP01–IP14 to the self-contained roadmap. Separate social encounters, independent fact checking, reviewed admission and held-out skill transfer. Networked visits and any pilot remain separately gated; M17 and apartment priorities are unchanged.

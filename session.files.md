@@ -4,6 +4,15 @@
 
 No pending copy paths.
 
+## 2026-12-16 — R07–R16 and G06–G13 planning
+
+WSL baseline de3b183. Documentation only; no runtime or operator test. Verified exact sync, whitespace, 138 active / 14 completed unique IDs, resolved acyclic dependencies, no Markdown links and unchanged earlier roadmap text and completion register. SHA-256:
+
+```
+f204ec993fdf8e465f72ad84c7f2347112d9eeccae670c70c9bf28ad9fc92942  ROADMAP.inclusive.md
+74e008782f85ddced4598023cc7ce3a50941344965333c3a19800fd5f9c1c45b  CHANGELOG.md
+```
+
 ## 2026-12-16 — IP01–IP14 social learning plan
 
 WSL baseline c041325. Planning only; no study, model, service or operator test. Verified identical copies, whitespace, 120 active / 14 completed unique IDs, resolved acyclic dependencies, no Markdown file links and unchanged prior roadmap text and completion register. SHA-256:
