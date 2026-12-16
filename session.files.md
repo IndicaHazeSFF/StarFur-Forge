@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-16 — M17e local persona characterization
+
+WSL baseline 191e179; exact copies and whitespace verified. 48 focused tests passed (memory_session_replay, persona_selection, persona_visibility, assistant_proposals, assistant_context_stats; ResourceWarning as error). Separate synthetic requests, six fresh readers and duplicate probe found open privacy gaps; no runtime fix or live data. SHA-256:
+
+```
+a7c3c4f05051e5812b131cb6d2e1bb960e04c582f6345204fad45b70308f71bc  tests/test_memory_session_replay.py
+fdc68ba515db3c4b9c91a2ed4d104b8e0c68227667c1df1b64649ca1105187cd  next.steps.md
+ec1c2da21599a1fbc8baf274f6b3cc348c00ea1b4cf997885ae3311db8fee35f  CHANGELOG.md
+```
+
 ## 2026-12-16 — X07–X10 volunteer computing
 
 WSL baseline 622143e. Documentation only; verified exact copies, whitespace, 142 active / 14 completed unique IDs, acyclic resolved dependencies, no Markdown links, unchanged earlier roadmap and completion register. SHA-256:

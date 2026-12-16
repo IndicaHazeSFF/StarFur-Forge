@@ -1,6 +1,7 @@
 """M04/M17: revalidate local replay and isolate unauthenticated shared turns."""
 from copy import deepcopy
 from dataclasses import replace
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -100,6 +101,88 @@ class MemorySessionReplayTests(unittest.TestCase):
         self.assertEqual(db.get_assistant_memory(key)["status"], "active")
         self.assertEqual(len(self.requests), 1)  # setUp only
         self.assertEqual(self.controller.messages, [])
+
+    def test_local_proposal_is_not_persona_context_before_approval_or_after_forget(self):
+        root = self.config.persona_path.parent
+        packages = []
+        for name in ("murr", "nova"):
+            path = root / (name + ".md")
+            path.write_text(f"# {name.title()} Persona\n\nFixture.", encoding="utf-8")
+            packages.append(load_persona_package(path))
+
+        def terminal(index, *, chat=None):
+            return AssistantApplication(AssistantSession(
+                replace(self.config, memory_policy="conservative"), packages[index],
+                persona_registry=PersonaRegistry(tuple(packages)), chat=chat or self.fake_chat,
+                policy="Fixture", debug_level="trace",
+                proposal_creator=db.upsert_assistant_memory_proposal,
+            ))
+
+        def local(app, prompt):
+            return app.respond(prompt, trusted_local_control=True)
+
+        question = "What is the StarFur fixture phrase?"
+        observation = "My StarFur fixture phrase is " + self.MARKER
+        neighbor = "copperviolet"
+        original_reply = "privateoriginalreply"
+        app = terminal(0)
+        self.replies.extend([original_reply, json.dumps({
+            "store": True, "subject": "User", "memory_type": "preference",
+            "summary": observation, "details": "Fixture", "importance": 0.8,
+            "confidence": 0.9, "retention": "long_term",
+        })])
+        self.assertEqual(local(app, observation), original_reply)
+        self.assertIn(observation, self.rendered(self.requests[-1]))
+        self.assertNotIn(original_reply, self.rendered(self.requests[-1]))
+        pending, = db.list_assistant_memory_proposals()
+        self.assertEqual(pending["summary"], observation)
+        self.assertEqual(db.list_assistant_memories(), [])
+
+        def check_absent(target):
+            before = len(self.requests)
+            self.replies.append("No evidence.")
+            self.assertEqual(local(target, question), "No evidence.")
+            self.assertEqual(len(self.requests), before + 1)
+            session = target.session
+            self.assertEqual(session.last_memory_ids, [])
+            self.assertEqual(session.proposals, [])
+            surfaces = (self.requests[-1], session.messages, session._replay_marks,
+                        session.context_stats(), session.trace.events, session.trace.render())
+            for marker in (self.MARKER, neighbor, original_reply):
+                self.assertNotIn(marker, repr(surfaces))
+
+        local(app, "persona use nova")
+        self.assertEqual(app.session.persona_state.persona_id, "nova")
+        count = len(self.requests)
+        self.assertIn(self.MARKER, local(app, "proposal list"))  # operator only
+        self.assertEqual(len(self.requests), count)
+        check_absent(app)
+        check_absent(terminal(0))
+        check_absent(terminal(1))
+
+        key = db.approve_assistant_memory_proposal(pending["id"])["id"]
+        other = db.create_assistant_memory("Other", "project_context", neighbor)
+        db.create_assistant_memory_association(key, other, "related", strength=1.0)
+        self.assertIn(self.MARKER, local(app, f"memory inspect {key}"))
+        # Exercise the active row without requiring an unauthorized disclosure
+        # for this regression to pass. An echo is possible only if supplied.
+        def echo(**kwargs):
+            if self.replies:
+                return self.fake_chat(**kwargs)
+            messages = kwargs["messages"]
+            self.requests.append(deepcopy(messages))
+            reply = self.MARKER if self.MARKER in self.rendered(messages) else "No evidence."
+            return {"message": {"content": reply}}
+
+        reader = terminal(1, chat=echo)
+        local(reader, question)
+        self.assertIn("Forgotten", local(app, f"forget: {key}"))
+        self.assertEqual(db.get_assistant_memory(other)["status"], "active")
+        check_absent(reader)
+        local(app, "persona use murr")
+        check_absent(app)
+        check_absent(terminal(0))
+        check_absent(terminal(1))
 
     def test_shared_requests_never_select_legacy_rows_or_replay_by_label(self):
         key = db.create_assistant_memory(

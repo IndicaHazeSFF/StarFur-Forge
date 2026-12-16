@@ -1,3 +1,9 @@
+## 2026-12-16 - M17e: characterize legacy local recall across personas
+
+- Disposable WSL SQLite, injected fake chat, one personal domain, Murr and Nova. After a proposed fixture phrase was approved and linked to an unrelated neighbor, a matching question selected both rows on switch, switch back and two new sessions (4/4). No previous chat reply was present in those requests. Both IDs were selected and trace mode retained the marker. A follow-up replayed the new reply locally; the separate proposal request did not contain that reply.
+- Six separate reader processes (two personas × pending, approved, forgotten): marker, linked text and trace marker present for both approved reads only. Forgetting the direct row removed this route to the neighbor, not the neighbor itself. Identical synthetic observations from separate persona sessions also reused one pending proposal ID; second outcome was duplicate_evidence. Operator inspection is not consent for any of these implicit paths.
+- Added regression coverage for pending/forgotten exclusion, switch, fresh session, operator inspection and derived history. 48 focused provider-free WSL tests passed. The approved exposure and cross-persona deduplication are open findings, not expected behavior to preserve. No runtime change, installed store, model, schema change or live authorization.
+
 ## 2026-12-16 - Plan optional volunteer research computing
 
 - Added future-only X07–X10: explicit installation opt-in, idle resource limits, closed-fixture rehearsals and independently verified volunteer results. No service, download or participant enrollment authorized.
