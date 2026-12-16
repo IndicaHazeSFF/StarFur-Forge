@@ -4,6 +4,15 @@
 
 No pending copy paths.
 
+## 2026-12-16 — X07–X10 volunteer computing
+
+WSL baseline 622143e. Documentation only; verified exact copies, whitespace, 142 active / 14 completed unique IDs, acyclic resolved dependencies, no Markdown links, unchanged earlier roadmap and completion register. SHA-256:
+
+```
+ee7109cd5f33d71735107aecabf53203a76ab0b71ab00b062cf5e1e0d48850f6  ROADMAP.inclusive.md
+fdc929d339fe29d75d69f4a1746333d5ec50509bbec7ee52ca0f1d0f2f1e8f5c  CHANGELOG.md
+```
+
 ## 2026-12-16 — R07–R16 and G06–G13 planning
 
 WSL baseline de3b183. Documentation only; no runtime or operator test. Verified exact sync, whitespace, 138 active / 14 completed unique IDs, resolved acyclic dependencies, no Markdown links and unchanged earlier roadmap text and completion register. SHA-256:

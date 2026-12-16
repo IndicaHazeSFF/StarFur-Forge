@@ -1,3 +1,7 @@
+## 2026-12-16 - Plan optional volunteer research computing
+
+- Added future-only X07–X10: explicit installation opt-in, idle resource limits, closed-fixture rehearsals and independently verified volunteer results. No service, download or participant enrollment authorized.
+
 ## 2026-12-16 - Plan resident routing and personal skill adapters
 
 - Added optional R07–R16 and G06–G13: minimum sufficient inference, specialist handoffs, backend caching, reversible LoRA skills and separately gated weight experiments. Identity, private history and universe canon stay external. No training, model load, deployment or priority change.
