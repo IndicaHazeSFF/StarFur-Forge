@@ -2,6 +2,8 @@
 
 ## Active cycle
 
+- pipeline/nemotron_qwen_plan.py
+- tests/test_nemotron_qwen_plan.py
 - docs/nemotron-qwen-benchmark.sprint.md
 - docs/future-persona-social-learning.md
 

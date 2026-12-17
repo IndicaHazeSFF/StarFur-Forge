@@ -4,6 +4,17 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Benchmark schedule foundation
+
+WSL baseline e7826b4; exact queued copies and whitespace verified. Two provider-free schedule tests passed. This is not a runnable benchmark; live model calls remain pending.
+
+```
+344bb205d088c13cd8fd14f0fa46985dda491bd3d3623d82272f1b56a093128f  pipeline/nemotron_qwen_plan.py
+d105e646f5b0a5d981a650c1a1dfef93d798a873efe1bf70e8eb0405fa689cae  tests/test_nemotron_qwen_plan.py
+78d98bd29545fd50918ad3bf2a030a4fa0fd474cde7c360cd1c6c9e759b95045  CHANGELOG.md
+70fc583b9a6bb44e23db0cc5c664671cbc0566743ab69798ff4945487603f593  development.unbacked.md
+```
+
 ## 2026-12-17 — Nemotron / Qwen benchmark protocol
 
 WSL baseline 4aaf684; documentation only. Exact copies and whitespace checked. Plan checker corrected to include optional list entries; NQ0–8, counts and module paths verified. In-memory prechunking: 969/967 characters, two chunks each. No benchmark, model, database or routing change. SHA-256:

@@ -3345,3 +3345,7 @@
 
 - M17b filters persona-rejected memory IDs, confidence, scopes and counts before turn diagnostics. 32 focused provider-free WSL tests passed. This does not authorize or isolate shared-domain commands.
 
+## 2026-12-17 - Prepare paired benchmark schedule
+
+- Added a provider-free fixed 76-cell schedule with explicit counterbalanced order and per-stage caps. This is groundwork only: no runner, prompts, isolation, scores or model execution.
+
