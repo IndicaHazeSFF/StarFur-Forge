@@ -1,3 +1,7 @@
+## 2026-12-17 - Plan the Nemotron and Qwen resident benchmark
+
+- Defined a paired, synthetic-only sprint to distinguish useful speed from missed facts, test Murr's changing interpretation and compare task-specific routing against either model alone. Planning only; no benchmark result, default change or M17 authorization.
+
 ## 2026-12-16 - M17e: characterize legacy local recall across personas
 
 - Disposable WSL SQLite, injected fake chat, one personal domain, Murr and Nova. After a proposed fixture phrase was approved and linked to an unrelated neighbor, a matching question selected both rows on switch, switch back and two new sessions (4/4). No previous chat reply was present in those requests. Both IDs were selected and trace mode retained the marker. A follow-up replayed the new reply locally; the separate proposal request did not contain that reply.

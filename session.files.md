@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Nemotron / Qwen benchmark protocol
+
+WSL baseline 4aaf684; documentation only. Exact copies and whitespace checked. Plan checker corrected to include optional list entries; NQ0–8, counts and module paths verified. In-memory prechunking: 969/967 characters, two chunks each. No benchmark, model, database or routing change. SHA-256:
+
+```
+5d80f03fe518b4d168d00690d1d388e22b5091fb2612f7281ac30b6f550addbc  docs/nemotron-qwen-benchmark.sprint.md
+1cc8c04aea95793448deee9f953c47f351f7c9372d84e0ff162be32027b6bebc  development.unbacked.md
+dc44c377a323c53c2d0434f1dbaf579a8e3992089eb8149f456cd9bcf7d8a4c6  CHANGELOG.md
+```
+
 ## 2026-12-16 — M17e local persona characterization
 
 WSL baseline 191e179; exact copies and whitespace verified. 48 focused tests passed (memory_session_replay, persona_selection, persona_visibility, assistant_proposals, assistant_context_stats; ResourceWarning as error). Separate synthetic requests, six fresh readers and duplicate probe found open privacy gaps; no runtime fix or live data. SHA-256:

@@ -2,6 +2,7 @@
 
 ## Active cycle
 
+- docs/nemotron-qwen-benchmark.sprint.md
 - docs/future-persona-social-learning.md
 
 Latest verified backup: `52f8329de0cbcb3b701b9d602ba8dd77e70254bc`. Exact unbacked reappraisal, demo, audit and roadmap adoption paths:
