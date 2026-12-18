@@ -4,6 +4,10 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Benchy declared request controls
+
+Parent 8c871fa; exact copies and 35 provider-free WSL tests passed. Declared support is not provider attestation. Replay binding and full request parity remain open. No model calls or push.
+
 ## 2026-12-18 — Benchy BY04b ordering
 
 Parent 20a338c; exact copies verified, 27 focused provider-free tests passed. Full 92-slot order checked; replay evidence binding and request parity remain open. No model calls or push.

@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY04b: reject incompatible request controls
+
+- Fictional plan previews now reject profiles lacking the fixed 4096 context, disabled-thinking control or adventure structured-output capability. Declared capabilities remain unverified claims.
+
 ## 2026-12-18 - Benchy BY04b: preserve original campaign order
 
 - Grouped replay and equal-evidence cases per model and scheduled diagnostics after both main packs. Added a 92-slot order regression. Replay still blocked; no model calls.

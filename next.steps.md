@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY04b ordering fixed; replay-mask binding and request parity remain open, then BY06a result contract before executor integration. BY03 host inspection needs review. Roger alone approves and dictates model additions; no model discovery, suggestion or download. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
+**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY04b ordering and declared control compatibility fixed; replay-mask binding and request parity remain open, then BY06a result contract before executor integration. BY03 host inspection needs review. Roger alone approves and dictates model additions; no model discovery, suggestion or download. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
 
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 

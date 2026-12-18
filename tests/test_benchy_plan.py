@@ -56,3 +56,16 @@ class PlannerTests(unittest.TestCase):
                 build_plan(self.models[:2], categories, call_limit=limit)
         with self.assertRaises(ValueError):
             build_plan((replace(self.models[0], output_limit=100),), ("chat",), call_limit=100)
+
+    def test_missing_request_controls_are_rejected_without_host_access(self):
+        model = self.models[0]
+        profile = replace(model.profile, context_size=2048)
+        for candidate, category in (
+                (replace(model, profile=profile), "chat"),
+                (replace(model, thinking_modes=("on",)), "chat"),
+                (replace(model, structured=False), "adventure")):
+            with self.subTest(category=category), patch("socket.socket", side_effect=AssertionError):
+                with self.assertRaises(ValueError):
+                    build_plan((candidate,), (category,), call_limit=100)
+        # Unstructured chat need not require a structured decoder.
+        self.assertEqual(8, len(build_plan((replace(model, structured=False),), ("chat",), call_limit=8)))

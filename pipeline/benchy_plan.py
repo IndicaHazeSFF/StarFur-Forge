@@ -54,6 +54,13 @@ def build_plan(profiles, categories, *, call_limit):
                 mode, cases, cap = CATEGORIES[category]
                 if cap > profile.output_limit:
                     raise ValueError("category exceeds profile output limit")
+                # The frozen v1 wire uses a 4096-token context and think=False.
+                # NQ2 alone uses Core's structured response schema. A profile is
+                # a claim, not proof that the provider implements these controls.
+                if profile.profile.context_size < 4096 or "off" not in profile.thinking_modes:
+                    raise ValueError("profile lacks frozen request controls")
+                if category == "adventure" and not profile.structured:
+                    raise ValueError("profile lacks structured output support")
                 for case in cases:
                     cells.append(PlannedCase(pack, category, mode, case,
                                              profile.identifier, cap,
