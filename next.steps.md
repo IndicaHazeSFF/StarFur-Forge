@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY04a fake schedule; BY04 replay-mask binding and exact ordering parity remain open. BY03 host inspection needs review. Roger alone approves and dictates model additions; no model discovery, suggestion or download. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
+**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY04b next, then BY06a result contract before executor integration; BY04 replay-mask binding and exact ordering parity remain open. BY03 host inspection needs review. Roger alone approves and dictates model additions; no model discovery, suggestion or download. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
 
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
@@ -44,11 +44,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **BY03a selected claims** — 31 focused WSL tests; no provider access or attestation.
-2. **BY02 catalog** — 37 focused WSL tests; synthetic declarations only.
-3. **BY01 contracts** — 99 focused WSL tests; original fake matrix fingerprint unchanged. Metadata eligibility only.
-4. **Paired local screen** — 22891bf, 76 main + 16 diagnostic calls, verified unload. No default change.
-5. **Nemo/Qwen plan** — frozen fictional scenarios, scoring gates and balanced packs.
+1. **Benchy expansion plan** — twelve future suites, E12–E15. No implementation or live approval.
+2. **BY04a preview** — a4ba3a4, 33 provider-free tests. Replay blocked.
+3. **BY03a selected claims** — 31 focused WSL tests; no provider access or attestation.
+4. **BY02 catalog** — 37 focused WSL tests; synthetic declarations only.
+5. **BY01 contracts** — 99 focused WSL tests; original fake matrix fingerprint unchanged. Metadata eligibility only.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

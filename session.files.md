@@ -4,6 +4,17 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Expanded Benchy plan
+
+Parent a4ba3a4. Twelve suites; 149 active and 14 completed rows checked for unique IDs and valid acyclic active dependencies. Documentation only, no push.
+
+```
+b93b9382aa6a65fe06bd3055cfad8e2e8560198f4e41566a36d745f85c21845c  docs/benchy.sprint.md
+0bc7c21c0d02bb8ad2e212346b6e99a5d201f3b219c42f65d3d1e2c3770179f6  ROADMAP.inclusive.md
+4c8cde7b2c8af88058c240fc48942064dff1a0f12efea4ead166aa8c3bb0e4ae  CHANGELOG.md
+93e2aa6ae8dba1d722b5ecad8220a7fed7aee1414bb8885f2bd962d53a528e61  next.steps.md
+```
+
 ## 2026-12-18 — Benchy BY04a schedule
 
 WSL parent a5ce86b; exact queued copies verified; 33 focused provider-free tests passed. Replay remains blocked and full original request parity remains open. Commit records hashes; no push.

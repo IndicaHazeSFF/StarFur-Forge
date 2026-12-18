@@ -1,3 +1,7 @@
+## 2026-12-18 - Plan expanded Benchy evaluation
+
+- Adopted twelve future suites and separate model, Core, human and operational findings. Frozen v1 unchanged; no new runs or permissions.
+
 ## 2026-12-18 - Benchy BY04a: fictional campaign preview
 
 - Added immutable bounded category schedules, two-model reversed and three-model rotated ordering, and blocked replay by default. No execution, discovery or authorization. Full parity and reviewed masks remain open.
