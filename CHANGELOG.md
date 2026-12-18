@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY04b: preserve original campaign order
+
+- Grouped replay and equal-evidence cases per model and scheduled diagnostics after both main packs. Added a 92-slot order regression. Replay still blocked; no model calls.
+
 ## 2026-12-18 - Plan expanded Benchy evaluation
 
 - Adopted twelve future suites and separate model, Core, human and operational findings. Frozen v1 unchanged; no new runs or permissions.

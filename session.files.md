@@ -4,6 +4,10 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Benchy BY04b ordering
+
+Parent 20a338c; exact copies verified, 27 focused provider-free tests passed. Full 92-slot order checked; replay evidence binding and request parity remain open. No model calls or push.
+
 ## 2026-12-18 — Expanded Benchy plan
 
 Parent a4ba3a4. Twelve suites; 149 active and 14 completed rows checked for unique IDs and valid acyclic active dependencies. Documentation only, no push.

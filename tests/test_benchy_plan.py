@@ -32,6 +32,23 @@ class PlannerTests(unittest.TestCase):
         with self.assertRaises(Exception):
             cells[0].status = "approved"
 
+    def test_original_full_matrix_order_including_diagnostics(self):
+        categories = ("chat", "adventure", "interpretation", "document",
+                      "replay", "equal-evidence", "document-probe", "burst")
+        cells = build_plan(self.models[:2], categories, call_limit=92)
+        expected = []
+        for phase, modes in ((0, ("NQ1", "NQ2", "NQ3", "NQ4", "recall")),
+                             (1, ("suffix", "burst"))):
+            for pack in (1, 2):
+                order = ("model1", "model2") if pack == 1 else ("model2", "model1")
+                for mode in modes:
+                    cases = {"NQ1": range(1, 5), "NQ2": range(1, 5), "NQ3": range(1, 4),
+                             "NQ4": range(1, 3), "recall": range(1, 7),
+                             "suffix": range(1, 3), "burst": (1, 3)}[mode]
+                    for model in order:
+                        expected.extend((pack, mode, model, case) for case in cases)
+        self.assertEqual(expected, [(c.pack, c.mode, c.model_id, c.case) for c in cells])
+
     def test_limits_and_invalid_inputs_fail_closed(self):
         for categories, limit in ((("chat",), 15), (("chat", "chat"), 100),
                                   (("unknown",), 100), (["chat"], 100), (("chat",), True)):

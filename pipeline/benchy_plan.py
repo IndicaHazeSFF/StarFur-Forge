@@ -35,10 +35,23 @@ def build_plan(profiles, categories, *, call_limit):
     else:
         second = profiles[1:] + profiles[:1]
     cells = []
-    for pack, ordered in ((1, profiles), (2, second)):
-        for category in categories:
-            mode, cases, cap = CATEGORIES[category]
-            for profile in ordered:
+    # Coverage replay and equal-evidence controls were one six-case model
+    # batch in the original runner. Diagnostics ran only after main packs.
+    batches = []
+    for phase in (False, True):
+        chosen = tuple(c for c in categories if (c in ("document-probe", "burst")) == phase)
+        for pack, ordered in ((1, profiles), (2, second)):
+            seen = set()
+            for category in chosen:
+                mode = CATEGORIES[category][0]
+                if mode in seen:
+                    continue
+                seen.add(mode)
+                batches.append((pack, ordered, tuple(c for c in chosen if CATEGORIES[c][0] == mode)))
+    for pack, ordered, group in batches:
+        for profile in ordered:
+            for category in group:
+                mode, cases, cap = CATEGORIES[category]
                 if cap > profile.output_limit:
                     raise ValueError("category exceeds profile output limit")
                 for case in cases:
