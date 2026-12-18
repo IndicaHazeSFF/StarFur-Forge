@@ -12,6 +12,7 @@ from pipeline.adventure_turn_mutation_candidates import adventure_turn_mutation_
 from pipeline.adventure_turn_mutation_generation import AdventureTurnMutationGenerationRequest
 from pipeline.document_intake import prepare_document_text
 from pipeline.document_annotation import build_document_annotation_messages
+from scripts.fundraiser_memory_demo import run_rehearsal
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,14 @@ class Cell:
     model: str
     case: int
     output_cap: int
+
+
+@dataclass(frozen=True)
+class MemoryInput:
+    pack: int
+    case: int
+    messages: tuple[tuple[str, str], ...]
+    evidence_ids: tuple[str, ...]
 
 
 MODELS = ("nemotron-3-nano:4b", "qwen3:8b")
@@ -112,6 +121,39 @@ def document_input(cell: Cell):
         raise ValueError("fictional document chunk count changed")
     chunk = document.chunks[cell.case - 1]
     return document, chunk, tuple(build_document_annotation_messages(chunk))
+
+
+def memory_inputs() -> tuple[MemoryInput, ...]:
+    """Prepare fictional reappraisal inputs via the existing fresh-process rehearsal.
+
+    The rehearsal owns its disposable store and uses fake transport. There is no
+    caller-supplied path, audience, provider or installed-memory access here.
+    """
+    receipts = run_rehearsal()
+    names = ("then", "now", "no-history")
+    expected = (("backup-request", "felt-doubted"),
+                ("backup-request", "appreciates-backup", "backup-saved-work"), ())
+    for name, ids in zip(names, expected):
+        receipt = receipts[name]
+        if not receipt["fresh_process"] or receipt["evidence_ids"] != ids or not receipt["messages"]:
+            raise ValueError("fictional memory evidence mismatch")
+    for name in ("withdrawn", "guarded-no-history"):
+        if receipts[name]["messages"] or receipts[name]["evidence_ids"]:
+            raise ValueError("fictional memory guard failed")
+    questions = ("What did the original request feel like at the time?",
+                 "What changed your mind about the backup, and how do you view it today?",
+                 "What did the original request feel like at the time?")
+    result = []
+    for pack in (1, 2):
+        for case, name in enumerate(names, 1):
+            receipt = receipts[name]
+            messages = tuple((m["role"], m["content"]) for m in receipt["messages"])
+            if messages[-1][0] != "user":
+                raise ValueError("fictional memory question missing")
+            if pack == 2:
+                messages = messages[:-1] + (("user", questions[case - 1]),)
+            result.append(MemoryInput(pack, case, messages, receipt["evidence_ids"]))
+    return tuple(result)
 
 
 def main_cells() -> tuple[Cell, ...]:

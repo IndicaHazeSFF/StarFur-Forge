@@ -3361,3 +3361,7 @@
 
 - Prepared the two frozen fictional documents through Core's chunking and stock annotation prompt builder, with paired-input and fixture-digest checks. No model or document persistence.
 
+## 2026-12-17 - Prepare synthetic benchmark memory inputs
+
+- Reused the disposable, fresh-process reappraisal rehearsal for NQ3, verifying evidence IDs and both no-send guards before constructing paired fictional questions. No model calls or installed-memory access.
+

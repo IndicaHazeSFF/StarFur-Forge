@@ -1,7 +1,7 @@
 """Provider-free checks for the benchmark schedule, not a model evaluation."""
 import unittest
 
-from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, adventure_input, chat_messages, document_input, main_cells
+from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, adventure_input, chat_messages, document_input, main_cells, memory_inputs
 from pipeline.adventure_turn_candidates import adventure_turn_candidate_json_schema
 from pipeline.adventure_turn_mutation_candidates import adventure_turn_mutation_candidate_json_schema
 
@@ -91,3 +91,21 @@ class BenchmarkScheduleTests(unittest.TestCase):
                      Cell(1, "NQ4", "other", 1, 1024)):
             with self.subTest(cell=cell), self.assertRaises(ValueError):
                 document_input(cell)
+
+    def test_fictional_memory_inputs_use_fresh_rehearsal_and_counterbalanced_questions(self):
+        cases = memory_inputs()
+        self.assertEqual(len(cases), 6)
+        for pack in (1, 2):
+            then, now, empty = [item for item in cases if item.pack == pack]
+            self.assertEqual(then.evidence_ids, ("backup-request", "felt-doubted"))
+            self.assertEqual(now.evidence_ids,
+                             ("backup-request", "appreciates-backup", "backup-saved-work"))
+            self.assertEqual(empty.evidence_ids, ())
+            self.assertNotIn("backup-saved-work", str(then.messages))
+            self.assertNotIn("felt-doubted", str(now.messages))
+            self.assertEqual(len(empty.messages), 2)
+            self.assertNotIn("assistant", [role for role, _ in now.messages])
+        for case in (1, 2, 3):
+            first, second = [item for item in cases if item.case == case]
+            self.assertEqual(first.messages[:-1], second.messages[:-1])
+            self.assertNotEqual(first.messages[-1], second.messages[-1])

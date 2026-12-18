@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Synthetic reappraisal benchmark inputs
+
+WSL baseline 812372b; exact copies verified. Thirteen provider-free reappraisal and benchmark tests passed. No model calls or installed-memory access; benchmark runner and controls remain incomplete.
+
+```
+2e2dd850020e4f68692263b2feac62d63eb745ccf6c4de773b5eabfd60ae7b06  pipeline/nemotron_qwen_plan.py
+35d96a47ae8292b1a38737559d7e0a05fdb4e324dd01ae53c25beea13348a97d  tests/test_nemotron_qwen_plan.py
+917d107003b28da50ebdf7b3faa281f2bb3a696a4cdad29903947ac01dbaa711  CHANGELOG.md
+```
+
 ## 2026-12-17 — Paired document fixtures
 
 WSL baseline a3935db; exact copies verified. Twenty-four provider-free benchmark, document quality and Core adventure tests passed. No model calls or document persistence; benchmark runner and controls remain incomplete.
