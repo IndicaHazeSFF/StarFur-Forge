@@ -139,21 +139,29 @@ def _shared_control_mismatches(evidence):
     return incompatible
 
 
-def evaluate_model_scaling_comparison(
-    evidence: list[ModelComparisonEvidence] | tuple[ModelComparisonEvidence, ...],
-) -> ModelComparisonDecision:
-    """Accept only complete, matched declarations; never rank results or run work."""
+def comparison_control_issues(evidence):
+    """Return missing and mismatched declarations before an experiment's axis rules.
+
+    Internal comparison building block, never a positive eligibility decision.
+    Context, model identity and the allowed intervention belong to the caller.
+    """
     if not isinstance(evidence, (list, tuple)) or not 2 <= len(evidence) <= MAX_SCALING_PROFILES:
         raise ValueError("comparison requires two to 32 evidence records")
     if not all(isinstance(item, ModelComparisonEvidence) for item in evidence):
         raise ValueError("comparison evidence is invalid")
+    return _missing_metadata(evidence), _shared_control_mismatches(evidence)
+
+
+def evaluate_model_scaling_comparison(
+    evidence: list[ModelComparisonEvidence] | tuple[ModelComparisonEvidence, ...],
+) -> ModelComparisonDecision:
+    """Accept only complete, matched declarations; never rank results or run work."""
+    missing, incompatible = comparison_control_issues(evidence)
     configurations = {(item.manifest.model_profile.provider, item.manifest.model_profile.model,
         item.manifest.model_profile.quantization, item.model_fingerprint) for item in evidence}
-    missing = _missing_metadata(evidence)
     if missing:
         return ModelComparisonDecision("insufficient_metadata", tuple(sorted(missing)),
             len(evidence), len(configurations))
-    incompatible = _shared_control_mismatches(evidence)
     if len(configurations) < 2:
         incompatible.add("no_model_variation")
     if len({item.manifest.model_profile.context_size for item in evidence}) != 1:

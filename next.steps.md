@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY02 next: pure validated profile registry with a third fictional model, no discovery or execution. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
+
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
 **M17 remains open.** M17a–d cleared outgoing diagnostics, restricted administration and isolated shared ordinary chat. M17e found that both local personas still receive approved legacy facts and linked rows on fresh lookup after restart; identical observations also share a pending ID and duplicate status. See the 2026-12-16 changelog. Next: gate implicit legacy lookup before ranking/expansion on the actual local chat path; without verified owner/chat/persona authority, withhold it. Keep explicit operator inspection separate. Then isolate automatic proposal extraction/persistence and its diagnostics; review document, adventure and snapshot surfaces separately. No label authority, shared-key enrollment, legacy backfill or installed M13. C8l stays parked.
@@ -42,11 +44,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **M17e characterization** — 48 focused WSL tests; synthetic local isolation gaps above, not an isolation pass.
-2. **X07–X10 plan** — optional volunteer research, explicit opt-in.
-3. **R07–R16 / G06–G13 plan** — routing and removable skill adapters.
-4. **IP01–IP14 plan** — offline mentorship before any network decision.
-5. **M17d shared isolation** — synthetic API exposure 4/4 before, 0/4 after; WSL discovery ran 1,981 with two skips.
+1. **BY01 contracts** — 99 focused WSL tests; original fake matrix fingerprint unchanged. Metadata eligibility only.
+2. **Paired local screen** — 22891bf, 76 main + 16 diagnostic calls, verified unload. No default change.
+3. **Nemo/Qwen plan** — frozen fictional scenarios, scoring gates and balanced packs.
+4. **M17e characterization** — 48 focused WSL tests; synthetic local isolation gaps above, not an isolation pass.
+5. **X07–X10 plan** — optional volunteer research, explicit opt-in.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 

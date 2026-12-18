@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY01: freeze the fictional screen and comparison rules
+
+- Added the reusable Benchy sprint, E09–E11 and provider-free category/receipt contracts. Compare stock packages, Core revisions or stock versus one adapter separately. Incomplete schedules, changed evidence or mixed controls cannot establish a matched result. No registry, model run, training, history write or dashboard yet.
+
 ## 2026-12-17 - Run paired fictional comparison batches
 
 - Completed 76 main and 16 diagnostic local calls after the 49-test fake gate. Both models answered 4/4 equal-evidence controls; stock reviewable coverage and timeline behavior did not support a default switch. Verified idle via API, CLI and GPU recovery. Human voice review pending; see docs/nemotron-qwen-benchmark.results.md.

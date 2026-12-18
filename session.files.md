@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Benchy BY01 contracts
+
+WSL parent 22891bf1e4e74873555bd12c73f8b87a1e114778; Windows and WSL matched before edits (first three paths new). 99 focused provider-free tests passed with ResourceWarning as error, including the original frozen fake matrix. Roadmap IDs and active dependencies checked. No live run or push. Content hashes below; handoff and queue hashes recorded by the slice commit.
+
+```
+a2bbe9509cef87341fc9b2669fa638c787a9b8b3dee8e60ae7ba2f8bb5cb7b9c  docs/benchy.sprint.md
+9dfe69fc3265462cd454f7fe37db021e753ad4f3923a044019722e5e2dd1fc61  pipeline/benchy.py
+b800209203508312007de7ca59a5fe33a782dd8dc5747e4669d0384d7583e2bd  tests/test_benchy.py
+a9bf248139d7fa867512be3eb7e5b01482b03df77cd1161f9b8d82afda12d520  pipeline/benchmark_comparison.py
+f796450ad0da3cb5db8a621e277b769c0bcec609c7e44520530dba2e1f16bf16  ROADMAP.inclusive.md
+18075b025ca8edd5e778a12acad9d4d4764b8c26b34e9c3c5e924e25241d550f  CHANGELOG.md
+fae7c24d994e565a33cfa3462f65abf1e2403018e26b195a841724f3aebc12bf  development.unbacked.md
+```
+
 ## 2026-12-17 — Paired fictional model screen
 
 WSL baseline 33bbb9f; verified exact copies. Fixed CLI environment before any generation, 49 provider-free tests passed. 92 unique live receipts verified including 42 matched pairs and four intentional replay differences. Final API and CLI empty, GPU 3192 MiB. No installed memory or routing change. Optional voice review outstanding.
