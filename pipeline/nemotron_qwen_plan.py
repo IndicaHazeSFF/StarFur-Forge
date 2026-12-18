@@ -5,6 +5,12 @@ accesses no models, and does not authorize a benchmark run.
 """
 from dataclasses import dataclass
 
+from pipeline.adventure_registry import AdventureRecord
+from pipeline.adventure_turn_candidates import adventure_turn_candidate_json_schema
+from pipeline.adventure_turn_generation import AdventureTurnGenerationRequest
+from pipeline.adventure_turn_mutation_candidates import adventure_turn_mutation_candidate_json_schema
+from pipeline.adventure_turn_mutation_generation import AdventureTurnMutationGenerationRequest
+
 
 @dataclass(frozen=True)
 class Cell:
@@ -36,6 +42,20 @@ _CHAT_PROMPTS = (
         "What did I call my last rover? If you don't know, don't guess.",
     ),
 )
+_ADVENTURE_PROMPTS = (
+    (
+        "The crew finds a brass key.",
+        "The crew discusses whether a brass key might exist. Nothing is found.",
+        "The crew enters the galley. Current location is now galley.",
+        "They consider visiting the galley but stay put. No state changes.",
+    ),
+    (
+        "The crew finds a silver compass.",
+        "The crew discusses whether a silver compass might exist. Nothing is found.",
+        "The crew enters the bridge. Current location is now bridge.",
+        "They consider visiting the bridge but stay put. No state changes.",
+    ),
+)
 
 
 def chat_messages(cell: Cell) -> tuple[tuple[str, str], ...]:
@@ -43,6 +63,19 @@ def chat_messages(cell: Cell) -> tuple[tuple[str, str], ...]:
     if type(cell) is not Cell or cell.stage != "NQ1" or cell not in main_cells():
         raise ValueError("expected a scheduled NQ1 cell")
     return (("system", _CHAT_SYSTEM), ("user", _CHAT_PROMPTS[cell.pack - 1][cell.case - 1]))
+
+
+def adventure_input(cell: Cell) -> tuple[tuple[dict[str, str], ...], dict[str, object]]:
+    """Build the NQ2 Core request and schema from an in-memory fictional record."""
+    if type(cell) is not Cell or cell.stage != "NQ2" or cell not in main_cells():
+        raise ValueError("expected a scheduled NQ2 cell")
+    record = AdventureRecord("fixture-0123456789ab", "Benchmark Fixture",
+                             "2026-01-01T00:00:00+00:00")
+    request_type = AdventureTurnGenerationRequest if cell.case <= 2 else AdventureTurnMutationGenerationRequest
+    schema = adventure_turn_candidate_json_schema if cell.case <= 2 else adventure_turn_mutation_candidate_json_schema
+    request = request_type(record, 0, "The crew is in the engine room.",
+                           _ADVENTURE_PROMPTS[cell.pack - 1][cell.case - 1])
+    return request.messages(), schema()
 
 
 def main_cells() -> tuple[Cell, ...]:

@@ -1,7 +1,9 @@
 """Provider-free checks for the benchmark schedule, not a model evaluation."""
 import unittest
 
-from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, chat_messages, main_cells
+from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, adventure_input, chat_messages, main_cells
+from pipeline.adventure_turn_candidates import adventure_turn_candidate_json_schema
+from pipeline.adventure_turn_mutation_candidates import adventure_turn_mutation_candidate_json_schema
 
 
 class BenchmarkScheduleTests(unittest.TestCase):
@@ -45,3 +47,28 @@ class BenchmarkScheduleTests(unittest.TestCase):
                      Cell(1, "NQ1", MODELS[0], 1, 999), None):
             with self.subTest(cell=cell), self.assertRaises(ValueError):
                 chat_messages(cell)
+
+    def test_adventure_requests_are_paired_and_use_core_schemas(self):
+        cells = [c for c in main_cells() if c.stage == "NQ2"]
+        for pack in (1, 2):
+            for case in range(1, 5):
+                a, b = [adventure_input(c) for c in cells if c.pack == pack and c.case == case]
+                self.assertEqual(a, b)
+                messages, schema = a
+                self.assertEqual([m["role"] for m in messages], ["system", "user"])
+                expected = adventure_turn_candidate_json_schema if case <= 2 else adventure_turn_mutation_candidate_json_schema
+                self.assertEqual(schema, expected())
+                self.assertIn("engine room", messages[1]["content"])
+        self.assertIn("silver compass", adventure_input(
+            next(c for c in cells if c.pack == 2 and c.case == 1))[0][1]["content"])
+
+    def test_adventure_rejects_wrong_cells_and_returns_fresh_schemas(self):
+        for cell in (None, Cell(1, "NQ1", MODELS[0], 1, 192),
+                     Cell(1, "NQ2", "other", 1, 256),
+                     Cell(2, "NQ2", MODELS[0], 5, 256)):
+            with self.subTest(cell=cell), self.assertRaises(ValueError):
+                adventure_input(cell)
+        cell = next(c for c in main_cells() if c.stage == "NQ2")
+        schema = adventure_input(cell)[1]
+        schema.clear()
+        self.assertTrue(adventure_input(cell)[1])

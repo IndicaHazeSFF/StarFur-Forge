@@ -3353,3 +3353,7 @@
 
 - Added immutable fictional NQ1 messages and fail-closed schedule validation. Paired inputs are tested identical across models. No model calls, scores, store, transport or live benchmark.
 
+## 2026-12-17 - Prepare paired adventure benchmark requests
+
+- Constructed NQ2 fictional inputs using Core's existing ordinary and typed mutation request and schema boundaries. Provider-free checks verify paired inputs and fresh schemas; no adventure state or model calls.
+
