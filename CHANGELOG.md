@@ -3349,3 +3349,7 @@
 
 - Added a provider-free fixed 76-cell schedule with explicit counterbalanced order and per-stage caps. This is groundwork only: no runner, prompts, isolation, scores or model execution.
 
+## 2026-12-17 - Freeze paired everyday-chat fixtures
+
+- Added immutable fictional NQ1 messages and fail-closed schedule validation. Paired inputs are tested identical across models. No model calls, scores, store, transport or live benchmark.
+

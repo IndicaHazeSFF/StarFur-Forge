@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Paired everyday-chat fixtures
+
+WSL baseline a4b5df7; exact copies verified. Four provider-free schedule and fixture tests passed. No model calls; remaining benchmark runner and controls are not complete.
+
+```
+bf81e553a619c2736603b957f49e8dfe171a0cd5ac3c003aafadb69a4a4ac701  pipeline/nemotron_qwen_plan.py
+3fd0a8a05e1e112acc397e42805a31263b34f94a195971be3d3d3bf23e2e5c48  tests/test_nemotron_qwen_plan.py
+093efea5b6378fab5a73a1b36ed04398f61e2e1387495597d87cc510a0ba7ed8  CHANGELOG.md
+```
+
 ## 2026-12-17 — Benchmark schedule foundation
 
 WSL baseline e7826b4; exact queued copies and whitespace verified. Two provider-free schedule tests passed. This is not a runnable benchmark; live model calls remain pending.
