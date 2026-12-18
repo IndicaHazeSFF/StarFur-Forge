@@ -2,6 +2,9 @@
 
 ## Active cycle
 
+- pipeline/benchy_catalog.py
+- tests/test_benchy_catalog.py
+
 - docs/benchy.sprint.md
 - pipeline/benchy.py
 - pipeline/benchmark_comparison.py

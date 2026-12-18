@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY02: inert fictional model catalog
+
+- Added bounded immutable local model declarations with pinned package/template digests, capabilities and resource classes. Three synthetic models validated; no discovery, approval or provider access.
+
 ## 2026-12-18 - Benchy BY01: freeze the fictional screen and comparison rules
 
 - Added the reusable Benchy sprint, E09–E11 and provider-free category/receipt contracts. Compare stock packages, Core revisions or stock versus one adapter separately. Incomplete schedules, changed evidence or mixed controls cannot establish a matched result. No registry, model run, training, history write or dashboard yet.

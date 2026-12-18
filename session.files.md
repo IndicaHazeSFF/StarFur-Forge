@@ -4,6 +4,10 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Benchy BY02 catalog
+
+WSL parent 08320f8; exact queued copies verified. 37 provider-free tests passed; no discovery or model access. Commit records content hashes; no push.
+
 ## 2026-12-18 — Benchy BY01 contracts
 
 WSL parent 22891bf1e4e74873555bd12c73f8b87a1e114778; Windows and WSL matched before edits (first three paths new). 99 focused provider-free tests passed with ResourceWarning as error, including the original frozen fake matrix. Roadmap IDs and active dependencies checked. No live run or push. Content hashes below; handoff and queue hashes recorded by the slice commit.

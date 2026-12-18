@@ -1,7 +1,7 @@
 # Benchy — reusable local model screening and history
 
 2026-12-18 · Engineering sprint under E01–E05 and E09–E11. Not a second roadmap.
-BY01 is the provider-free foundation. Next: BY02 with synthetic declarations only.
+BY01 and BY02 are provider-free foundations. Next: BY03 with mocked observations only.
 No automatic continuation into discovery, installed reads, downloads, browser writes,
 training or live calls. M17 remains the product priority; this parallel evaluation
 lane neither needs private data nor opens M13. The apartment does not depend on it.
