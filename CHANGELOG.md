@@ -1,3 +1,8 @@
+## 2026-12-17 - Run paired fictional comparison batches
+
+- Completed 76 main and 16 diagnostic local calls after the 49-test fake gate. Both models answered 4/4 equal-evidence controls; stock reviewable coverage and timeline behavior did not support a default switch. Verified idle via API, CLI and GPU recovery. Human voice review pending; see docs/nemotron-qwen-benchmark.results.md.
+- Added a developer-only Nemo/Qwen harness with a fake default, fixed local model pins, disposable SQLite replay by authored fact index, single-send checks, and bounded unload verification. No installed memory, automatic approval of generated text, or routing changes.
+
 ## 2026-12-17 - Plan the Nemotron and Qwen resident benchmark
 
 - Defined a paired, synthetic-only sprint to distinguish useful speed from missed facts, test Murr's changing interpretation and compare task-specific routing against either model alone. Planning only; no benchmark result, default change or M17 authorization.

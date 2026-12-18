@@ -2,6 +2,11 @@
 
 ## Active cycle
 
+- docs/nemotron-qwen-benchmark.results.md
+- docs/nemotron-qwen-blind-review.md
+- docs/nemotron-qwen-benchmark.cells.jsonl
+- scripts/nemotron_qwen_bench.py
+- tests/test_nemotron_qwen_bench.py
 - pipeline/nemotron_qwen_plan.py
 - tests/test_nemotron_qwen_plan.py
 - docs/nemotron-qwen-benchmark.sprint.md

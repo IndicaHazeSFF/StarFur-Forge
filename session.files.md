@@ -4,6 +4,20 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Paired fictional model screen
+
+WSL baseline 33bbb9f; verified exact copies. Fixed CLI environment before any generation, 49 provider-free tests passed. 92 unique live receipts verified including 42 matched pairs and four intentional replay differences. Final API and CLI empty, GPU 3192 MiB. No installed memory or routing change. Optional voice review outstanding.
+
+```
+e49ca9ab20c5eec771485c483a100993beb4aac9fbd5e910f77b1f8dcc76ee8c  docs/nemotron-qwen-benchmark.results.md
+73a79b1ddf99ae69bd4f3f5824fcb0f4cd534ae09ae94a290b5fa3a1c138ed52  docs/nemotron-qwen-blind-review.md
+75c1277be9e27547cab2d13f24777af49a4ca7a3db76d5d7d2573e79ea30a6d9  docs/nemotron-qwen-benchmark.cells.jsonl
+b84eed44d9a51fcd6b071d7990389618799d3bf42bfb0034211a0b8b538997fb  scripts/nemotron_qwen_bench.py
+47733f84e1b98b0830ec865f8ff6a1af12d2dd39b899def6c1b66534ec90e433  tests/test_nemotron_qwen_bench.py
+4e18b2e7ee189be7e27d08d01f0aa61072925effe12290ceace2504980919f51  CHANGELOG.md
+00c5234ce625f8ad3ee216e84daa206fa9fb85fe1806d2ff73b054e437b17f74  development.unbacked.md
+```
+
 ## 2026-12-17 — Synthetic reappraisal benchmark inputs
 
 WSL baseline 812372b; exact copies verified. Thirteen provider-free reappraisal and benchmark tests passed. No model calls or installed-memory access; benchmark runner and controls remain incomplete.
