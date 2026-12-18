@@ -1,0 +1,50 @@
+"""Synthetic Benchy schedule previews; no host, execution or authorization."""
+from dataclasses import dataclass
+
+from pipeline.benchy import CATEGORIES
+from pipeline.benchy_catalog import catalog
+
+
+@dataclass(frozen=True)
+class PlannedCase:
+    pack: int
+    category: str
+    mode: str
+    case: int
+    model_id: str
+    output_cap: int
+    status: str
+
+
+def build_plan(profiles, categories, *, call_limit):
+    """Build an immutable schedule; inputs do not imply model approval.
+
+    For two profiles, pack 2 reverses pack 1. For three or more, pack 2
+    rotates by one; this is order diversification, not statistical balance.
+    Replay remains blocked pending a separately reviewed evidence binding.
+    """
+    catalog(profiles)
+    if (type(categories) is not tuple or not categories or
+            any(type(c) is not str or c not in CATEGORIES for c in categories) or
+            len(set(categories)) != len(categories)):
+        raise ValueError("invalid categories")
+    if type(call_limit) is not int or not 1 <= call_limit <= 4096:
+        raise ValueError("invalid call limit")
+    if len(profiles) == 2:
+        second = profiles[::-1]
+    else:
+        second = profiles[1:] + profiles[:1]
+    cells = []
+    for pack, ordered in ((1, profiles), (2, second)):
+        for category in categories:
+            mode, cases, cap = CATEGORIES[category]
+            for profile in ordered:
+                if cap > profile.output_limit:
+                    raise ValueError("category exceeds profile output limit")
+                for case in cases:
+                    cells.append(PlannedCase(pack, category, mode, case,
+                                             profile.identifier, cap,
+                                             "blocked" if category == "replay" else "planned"))
+    if len(cells) > call_limit:
+        raise ValueError("schedule exceeds explicit call limit")
+    return tuple(cells)

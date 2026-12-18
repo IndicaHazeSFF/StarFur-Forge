@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY04a: fictional campaign preview
+
+- Added immutable bounded category schedules, two-model reversed and three-model rotated ordering, and blocked replay by default. No execution, discovery or authorization. Full parity and reviewed masks remain open.
+
 ## 2026-12-18 - Benchy BY03a: mocked selected-model reconciliation
 
 - Compare one selected declaration against synthetic observation claims with closed statuses. No discovery, provider access, attestation or execution; Roger explicitly approves and dictates all model additions. Host inspection remains open.

@@ -4,6 +4,10 @@
 
 No pending copy paths.
 
+## 2026-12-18 — Benchy BY04a schedule
+
+WSL parent a5ce86b; exact queued copies verified; 33 focused provider-free tests passed. Replay remains blocked and full original request parity remains open. Commit records hashes; no push.
+
 ## 2026-12-18 — Benchy BY03a selected claims
 
 WSL parent 43c1570; exact copies verified and 31 provider-free WSL tests passed. Mock declarations are not host verification or execution authority. Roger dictates model additions. Commit records hashes; no push.
