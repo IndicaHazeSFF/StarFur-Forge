@@ -1,7 +1,7 @@
 """Provider-free checks for the benchmark schedule, not a model evaluation."""
 import unittest
 
-from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, adventure_input, chat_messages, main_cells
+from pipeline.nemotron_qwen_plan import Cell, MAIN_STAGES, MODELS, adventure_input, chat_messages, document_input, main_cells
 from pipeline.adventure_turn_candidates import adventure_turn_candidate_json_schema
 from pipeline.adventure_turn_mutation_candidates import adventure_turn_mutation_candidate_json_schema
 
@@ -72,3 +72,22 @@ class BenchmarkScheduleTests(unittest.TestCase):
         schema = adventure_input(cell)[1]
         schema.clear()
         self.assertTrue(adventure_input(cell)[1])
+
+    def test_document_fixture_hashes_and_paired_messages(self):
+        cells = [c for c in main_cells() if c.stage == "NQ4"]
+        expected = ("eadcb3c0773ace7bc451386923f9913c4c622c5af76c2d1ca0ee9d05cb7e1b6b",
+                    "a69b85c1f420f60fe91287d89e0fa548e4543c2e031a148704da5f0c3067741d")
+        for pack in (1, 2):
+            for case in (1, 2):
+                a, b = [document_input(c) for c in cells if c.pack == pack and c.case == case]
+                self.assertEqual(a, b)
+                self.assertEqual(a[0].content_hash, expected[pack - 1])
+                self.assertEqual(a[1], a[0].chunks[case - 1])
+                self.assertEqual(len(a[0].chunks), 2)
+
+    def test_document_rejects_other_cells(self):
+        for cell in (None, Cell(1, "NQ3", MODELS[0], 1, 192),
+                     Cell(1, "NQ4", MODELS[0], 3, 1024),
+                     Cell(1, "NQ4", "other", 1, 1024)):
+            with self.subTest(cell=cell), self.assertRaises(ValueError):
+                document_input(cell)

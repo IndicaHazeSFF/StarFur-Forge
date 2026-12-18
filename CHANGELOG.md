@@ -3357,3 +3357,7 @@
 
 - Constructed NQ2 fictional inputs using Core's existing ordinary and typed mutation request and schema boundaries. Provider-free checks verify paired inputs and fresh schemas; no adventure state or model calls.
 
+## 2026-12-17 - Prepare paired document benchmark inputs
+
+- Prepared the two frozen fictional documents through Core's chunking and stock annotation prompt builder, with paired-input and fixture-digest checks. No model or document persistence.
+

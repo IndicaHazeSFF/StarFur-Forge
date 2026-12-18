@@ -4,6 +4,16 @@
 
 No pending copy paths.
 
+## 2026-12-17 — Paired document fixtures
+
+WSL baseline a3935db; exact copies verified. Twenty-four provider-free benchmark, document quality and Core adventure tests passed. No model calls or document persistence; benchmark runner and controls remain incomplete.
+
+```
+6d67703036b39b3274062361ce1b8058c97ac8c92749ca53d1a7b0dbfcba7d9b  pipeline/nemotron_qwen_plan.py
+b2a2d7d760d4e90d43a43b8b921aafaa897f212251aa51e20fcc21fd0398a3f3  tests/test_nemotron_qwen_plan.py
+7f379e18b1e19902c68ff17ebae7d6eb54c04e0479579f0a4bdf9c5ab6440130  CHANGELOG.md
+```
+
 ## 2026-12-17 — Paired adventure fixtures
 
 WSL baseline 19b9164; exact copies verified. Eighteen provider-free plan and Core adapter tests passed. No model calls or adventure persistence; remaining runner and controls are incomplete.
