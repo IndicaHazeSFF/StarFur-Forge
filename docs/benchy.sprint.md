@@ -1,7 +1,7 @@
 # Benchy — reusable local model screening and history
 
 2026-12-18 · Engineering sprint under E01–E05 and E09–E11. Not a second roadmap.
-BY01 and BY02 are provider-free foundations. Next: BY03 with mocked observations only.
+BY01 and BY02 are provider-free foundations. BY03a compares one selected declaration with mocked claims only; actual local inspection remains open. Roger alone approves and dictates model additions. Benchy will not discover, suggest, download or add models. Next: BY04 fake planning; BY03 host inspection needs its own review.
 No automatic continuation into discovery, installed reads, downloads, browser writes,
 training or live calls. M17 remains the product priority; this parallel evaluation
 lane neither needs private data nor opens M13. The apartment does not depend on it.
@@ -16,7 +16,7 @@ suite, permission, executable or scoring method still needs code review.
 
 ## Ownership and flow
 
-1. **Catalog** declares candidates. An installed tag is not identity or consent.
+1. **Catalog** declares only Roger-approved models. An installed tag is not identity or consent.
    Separate operator-approved profiles from untrusted observations. Match the
    resolved local package and template digests and declared capabilities again
    before execution. No dynamic Python imports, paths, URLs or shell fragments

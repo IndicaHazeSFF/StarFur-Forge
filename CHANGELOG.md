@@ -1,3 +1,7 @@
+## 2026-12-18 - Benchy BY03a: mocked selected-model reconciliation
+
+- Compare one selected declaration against synthetic observation claims with closed statuses. No discovery, provider access, attestation or execution; Roger explicitly approves and dictates all model additions. Host inspection remains open.
+
 ## 2026-12-18 - Benchy BY02: inert fictional model catalog
 
 - Added bounded immutable local model declarations with pinned package/template digests, capabilities and resource classes. Three synthetic models validated; no discovery, approval or provider access.

@@ -2,6 +2,9 @@
 
 ## Active cycle
 
+- pipeline/benchy_inventory.py
+- tests/test_benchy_inventory.py
+
 - pipeline/benchy_catalog.py
 - tests/test_benchy_catalog.py
 

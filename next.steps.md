@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY02 inert catalog passed 37 WSL tests. Next BY03: mocked local inventory reconciliation; no actual host inspection until reviewed. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
+**Benchy side lane (Terra High):** [sprint](docs/benchy.sprint.md) BY03a mocked reconciliation; BY03 host inspection remains open and needs review. Next BY04 fake planning. Roger alone approves and dictates model additions; no model discovery, suggestion or download. BY01 covers comparison declarations only; E01 remains partial. Preserve the original 92-call screen and separate pending [voice review](docs/nemotron-qwen-blind-review.md). No new live, training, service or push approval. This parallel work does not release any M17/M13 gate.
 
 **Adopted:** [active roadmap](ROADMAP.inclusive.md) · [verified completions](ROADMAP.completed.md) · [audit](docs/memory-architecture-audit.md). Next: **M17 ordinary-chat isolation** on provider-free fixtures, before any installed M13 wiring. The [M13 review](docs/memory-disclosure-ordering.md) keeps real transport blocked. Video only: start in chat; apartment remains the first product milestone.
 
@@ -44,11 +44,11 @@ Later memory acceptance: [three separate proofs](docs/living-memory.md#three-sep
 
 ## Last five completed slices (newest first)
 
-1. **BY02 catalog** — 37 focused WSL tests; synthetic declarations only.
-2. **BY01 contracts** — 99 focused WSL tests; original fake matrix fingerprint unchanged. Metadata eligibility only.
-3. **Paired local screen** — 22891bf, 76 main + 16 diagnostic calls, verified unload. No default change.
-4. **Nemo/Qwen plan** — frozen fictional scenarios, scoring gates and balanced packs.
-5. **M17e characterization** — 48 focused WSL tests; synthetic local isolation gaps above, not an isolation pass.
+1. **BY03a selected claims** — 31 focused WSL tests; no provider access or attestation.
+2. **BY02 catalog** — 37 focused WSL tests; synthetic declarations only.
+3. **BY01 contracts** — 99 focused WSL tests; original fake matrix fingerprint unchanged. Metadata eligibility only.
+4. **Paired local screen** — 22891bf, 76 main + 16 diagnostic calls, verified unload. No default change.
+5. **Nemo/Qwen plan** — frozen fictional scenarios, scoring gates and balanced packs.
 
 The earlier seed follow-ups passed the shared 74-test WSL gate.
 
